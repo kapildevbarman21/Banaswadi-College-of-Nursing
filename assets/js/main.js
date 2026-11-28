@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollTop();
   initSearch();
   initInfiniteSlider();
+  initSmoothScroll();
+  initScrollProgress();
+  initScrollReveal();
 });
 
 /* ==========================================================================
@@ -616,4 +619,167 @@ function initInfiniteSlider() {
   }
 
   requestAnimationFrame(render);
+}
+
+/* ==========================================================================
+   11. SMOOTH INERTIAL SCROLL ENGINE (Lenis Momentum Physics)
+   ========================================================================== */
+let globalLenis = null;
+
+function initSmoothScroll() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function setupLenis() {
+    if (typeof Lenis === 'undefined') return;
+
+    globalLenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Luxurious exponential deceleration
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.6,
+      infinite: false
+    });
+
+    function raf(time) {
+      globalLenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Synchronize anchor jumps with Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (href && href.length > 1 && !href.startsWith('#!')) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            globalLenis.scrollTo(target, { offset: -70, duration: 1.3 });
+          }
+        }
+      });
+    });
+
+    // Notify listeners or update progress
+    globalLenis.on('scroll', (e) => {
+      updateScrollProgress(e.progress);
+    });
+  }
+
+  if (typeof Lenis === 'undefined') {
+    const script = document.createElement('script');
+    script.src = 'assets/js/lenis.min.js';
+    script.onload = setupLenis;
+    document.head.appendChild(script);
+  } else {
+    setupLenis();
+  }
+}
+
+/* ==========================================================================
+   12. TOP SCROLL PROGRESS INDICATOR
+   ========================================================================== */
+function initScrollProgress() {
+  let bar = document.querySelector('.global-scroll-progress');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.className = 'global-scroll-progress';
+    bar.innerHTML = '<div class="scroll-progress-fill"></div>';
+    document.body.prepend(bar);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!globalLenis) {
+      const scrollH = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollH > 0 ? window.scrollY / scrollH : 0;
+      updateScrollProgress(progress);
+    }
+  }, { passive: true });
+}
+
+function updateScrollProgress(progress) {
+  const fill = document.querySelector('.scroll-progress-fill');
+  if (fill) {
+    const p = Math.max(0, Math.min(1, progress || 0));
+    fill.style.transform = `scaleX(${p})`;
+  }
+}
+
+/* ==========================================================================
+   13. SCROLL REVEAL & STAGGER MOTION SYSTEM (Inspired by Award-Winning University Designs)
+   ========================================================================== */
+function initScrollReveal() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.scroll-reveal, [data-scroll-reveal]').forEach(el => {
+      el.classList.add('is-revealed');
+    });
+    return;
+  }
+
+  // Auto-tag key layout blocks for smooth entrance reveals
+  const revealSelectors = [
+    '.section-header',
+    '.stat-card',
+    '.program-card',
+    '.feature-card',
+    '.hospital-card',
+    '.notice-card',
+    '.gallery-item',
+    '.alumni-card',
+    '.alumni-slide',
+    '.leadership-card',
+    '.founder-quote-box',
+    '.footer-col'
+  ];
+
+  // Group elements into grid / parent stagger batches
+  const gridSelectors = [
+    '.stats-grid',
+    '.programs-grid',
+    '.features-grid',
+    '.hospitals-grid',
+    '.notice-board-grid',
+    '.gallery-grid',
+    '.alumni-cards-grid',
+    '.footer-grid'
+  ];
+
+  gridSelectors.forEach(gridSel => {
+    document.querySelectorAll(gridSel).forEach(grid => {
+      const children = Array.from(grid.children);
+      children.forEach((child, idx) => {
+        child.classList.add('scroll-reveal');
+        // Cap stagger delay at 6 items
+        const delayIndex = (idx % 6) + 1;
+        child.setAttribute('data-reveal-delay', delayIndex);
+      });
+    });
+  });
+
+  // Tag standalone section headers and cards not inside grids
+  document.querySelectorAll(revealSelectors.join(', ')).forEach(el => {
+    if (!el.classList.contains('scroll-reveal')) {
+      el.classList.add('scroll-reveal');
+    }
+  });
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    root: null,
+    rootMargin: '0px 0px -40px 0px',
+    threshold: 0.1
+  });
+
+  document.querySelectorAll('.scroll-reveal').forEach(el => {
+    observer.observe(el);
+  });
 }

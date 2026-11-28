@@ -4058,3 +4058,85 @@ html, body {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ==========================================================================
+   SCROLL MOTION ENGINE & SMOOTH INERTIAL REVEAL SYSTEM
+   (Inspired by Award-Winning University Designs)
+   ========================================================================== */
+
+/* Lenis Smooth Scroll Core Rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Top Scroll Progress Indicator */
+.global-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  z-index: 99999;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #01923f 0%, #10b981 35%, #e5b73b 75%, #f59e0b 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+  transition: transform 0.08s linear;
+}
+
+/* Scroll-Driven Entrance & Stagger System */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Stagger delay classes for cascading entrance in grids */
+.scroll-reveal[data-reveal-delay="1"] { transition-delay: 0.06s; }
+.scroll-reveal[data-reveal-delay="2"] { transition-delay: 0.14s; }
+.scroll-reveal[data-reveal-delay="3"] { transition-delay: 0.22s; }
+.scroll-reveal[data-reveal-delay="4"] { transition-delay: 0.30s; }
+.scroll-reveal[data-reveal-delay="5"] { transition-delay: 0.38s; }
+.scroll-reveal[data-reveal-delay="6"] { transition-delay: 0.46s; }
+
+/* Reduced motion preference override */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .global-scroll-progress {
+    display: none !important;
+  }
+}
