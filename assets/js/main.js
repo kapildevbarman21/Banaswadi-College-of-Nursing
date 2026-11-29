@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initScrollProgress();
   initScrollReveal();
+  initHallmarksMotion();
 });
 
 /* ==========================================================================
@@ -798,4 +799,91 @@ function initScrollReveal() {
   document.querySelectorAll('.scroll-reveal').forEach(el => {
     observer.observe(el);
   });
+}
+
+
+/* ==========================================================================
+   DISTINCTIVE HALLMARKS SPOTLIGHT MOTION (Studio Freight Legend Style)
+   ========================================================================== */
+function initHallmarksMotion() {
+  const section = document.getElementById('hallmarks');
+  if (!section) return;
+
+  const rows = Array.from(section.querySelectorAll('.hallmark-spotlight-row'));
+  const scrubText = document.getElementById('hallmarksScrubText');
+  const dockStep = document.getElementById('dockActiveStep');
+  const dockTitle = document.getElementById('dockActiveTitle');
+  const dockBar = document.getElementById('dockBarFill');
+
+  if (rows.length === 0) return;
+
+  let ticking = false;
+
+  function updateHallmarksOnScroll() {
+    const vh = window.innerHeight;
+    const focalY = vh * 0.44; // Target focal line in upper-middle viewport
+    const secRect = section.getBoundingClientRect();
+
+    // 1. Scrub lead text reveal when section scrolls into view
+    if (scrubText) {
+      if (secRect.top < vh * 0.72 && secRect.bottom > vh * 0.2) {
+        scrubText.classList.add('active-scrub');
+      } else if (secRect.top > vh * 0.85) {
+        scrubText.classList.remove('active-scrub');
+      }
+    }
+
+    // 2. Determine which row is currently in or closest to the focal zone
+    let activeIndex = 0;
+    let minDistance = Infinity;
+
+    rows.forEach((row, idx) => {
+      const rect = row.getBoundingClientRect();
+      const rowCenter = rect.top + rect.height * 0.5;
+      const dist = Math.abs(rowCenter - focalY);
+
+      if (dist < minDistance) {
+        minDistance = dist;
+        activeIndex = idx;
+      }
+    });
+
+    // 3. Apply spotlight class to active row, dim others
+    rows.forEach((row, idx) => {
+      if (idx === activeIndex) {
+        row.classList.add('in-spotlight');
+      } else {
+        row.classList.remove('in-spotlight');
+      }
+    });
+
+    // 4. Update the sticky progress dock
+    const activeRow = rows[activeIndex];
+    if (activeRow) {
+      const stepNum = activeRow.getAttribute('data-hallmark') || (activeIndex + 1).toString().padStart(2, '0');
+      const title = activeRow.getAttribute('data-title') || '';
+      
+      if (dockStep) dockStep.textContent = stepNum + ' / ' + rows.length.toString().padStart(2, '0');
+      if (dockTitle) dockTitle.textContent = title;
+      if (dockBar) dockBar.style.width = (((activeIndex + 1) / rows.length) * 100) + '%';
+    }
+
+    ticking = false;
+  }
+
+  function requestTick() {
+    if (!ticking) {
+      requestAnimationFrame(updateHallmarksOnScroll);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick, { passive: true });
+
+  if (window.globalLenis && typeof window.globalLenis.on === 'function') {
+    window.globalLenis.on('scroll', requestTick);
+  }
+
+  updateHallmarksOnScroll();
 }

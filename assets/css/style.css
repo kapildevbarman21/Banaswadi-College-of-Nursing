@@ -4880,3 +4880,444 @@ html.lenis, html.lenis body {
     padding: 0.2rem 0.55rem;
   }
 }
+
+/* ==========================================================================
+   DISTINCTIVE HALLMARKS (Studio Freight Split-Column Sticky Motion Showcase)
+   ========================================================================== */
+
+.hallmarks-split-section {
+  background: #f8fafc;
+  position: relative;
+  z-index: 10;
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  box-shadow: 0 24px 60px rgba(7, 26, 54, 0.08);
+  padding: 6rem 0 6.5rem 0;
+}
+
+@keyframes kickerPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(1, 146, 63, 0.5); }
+  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(1, 146, 63, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(1, 146, 63, 0); }
+}
+
+.kicker-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--med-green);
+  display: inline-block;
+  animation: kickerPulse 2s infinite;
+}
+
+.hallmarks-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 4.5rem;
+  align-items: start;
+}
+
+/* Sticky Left Rail */
+.hallmarks-sticky-rail {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+}
+
+.hallmarks-sticky-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.hallmarks-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--med-green-dark);
+  background: rgba(1, 146, 63, 0.08);
+  border: 1px solid rgba(1, 146, 63, 0.25);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+  width: fit-content;
+}
+
+.hallmarks-sticky-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #071a36;
+  line-height: 1.15;
+  margin: 0 0 1.25rem 0;
+  letter-spacing: -0.6px;
+}
+
+.hallmarks-sticky-lead {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0 0 2rem 0;
+}
+
+/* Progress Dock in Sticky Rail */
+.hallmarks-progress-dock {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+}
+
+.dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.dock-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.dock-step {
+  color: var(--med-green-dark);
+  font-weight: 800;
+  font-size: 0.85rem;
+  font-family: 'Outfit', sans-serif;
+}
+
+.dock-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #071a36;
+  margin: 0 0 0.75rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.dock-bar-track {
+  height: 4px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dock-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--med-green), #00c950);
+  border-radius: 4px;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hallmarks-rail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hallmarks-rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 8px;
+  background: #071a36;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.hallmarks-rail-btn:hover {
+  background: var(--med-green-dark);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.hallmarks-rail-btn.secondary {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #071a36;
+}
+
+.hallmarks-rail-btn.secondary:hover {
+  background: #ffffff;
+  border-color: #071a36;
+  color: #071a36;
+}
+
+/* Right Scrolling Column */
+.hallmarks-scroll-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hallmarks-lead-statement {
+  padding: 0 0 2.5rem 0;
+}
+
+.scrub-lead-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.45rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: #94a3b8;
+  margin: 0;
+  transition: color 0.4s ease;
+}
+
+.scrub-lead-text.active-scrub {
+  color: #071a36;
+}
+
+.hallmarks-rows-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Numbered Hallmark Spotlight Row */
+.hallmark-spotlight-row {
+  position: relative;
+  padding: 3.5rem 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.09);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+  opacity: 0.35;
+  transform: translateY(8px) scale(0.985);
+  filter: blur(0.2px);
+}
+
+.hallmark-spotlight-row.in-spotlight {
+  opacity: 1.0;
+  transform: translateY(0) scale(1.0);
+  filter: none;
+}
+
+.row-corner-crosshair {
+  position: absolute;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.row-corner-crosshair.top-left {
+  top: -8px;
+  left: 0;
+}
+
+.row-corner-crosshair.top-right {
+  top: -8px;
+  right: 0;
+}
+
+.hallmark-row-content {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hallmark-row-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.hallmark-index-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.hallmark-spotlight-row.in-spotlight .hallmark-index-tag {
+  color: #ffffff;
+  background: var(--med-green-dark);
+  border-color: var(--med-green-dark);
+  box-shadow: 0 4px 12px rgba(1, 146, 63, 0.25);
+}
+
+.hallmark-row-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #071a36;
+  margin: 0 0 0.85rem 0;
+  letter-spacing: -0.3px;
+}
+
+.hallmark-row-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 0 1.25rem 0;
+}
+
+.hallmark-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hallmark-mini-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+}
+
+.hallmark-mini-tag i {
+  color: var(--med-green);
+  font-size: 0.75rem;
+}
+
+/* Hallmark Card Frame (Right Sub-Column) */
+.hallmark-card-frame {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.hallmark-spotlight-row.in-spotlight .hallmark-card-frame {
+  border-color: rgba(1, 146, 63, 0.3);
+  box-shadow: 0 16px 36px rgba(7, 26, 54, 0.09);
+  transform: translateY(-2px);
+}
+
+.card-frame-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--med-green-dark);
+  background: rgba(1, 146, 63, 0.08);
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.card-frame-metric {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #071a36;
+  line-height: 1.1;
+  margin: 0.5rem 0 0.25rem 0;
+}
+
+.card-frame-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin-bottom: 0.85rem;
+  font-weight: 500;
+}
+
+.card-frame-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.card-frame-strip span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.card-frame-strip span i {
+  color: var(--med-green);
+  font-size: 0.75rem;
+}
+
+/* Responsive Rules */
+@media (max-width: 991px) {
+  .hallmarks-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hallmarks-sticky-rail {
+    position: static;
+  }
+  .hallmark-row-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .hallmark-spotlight-row {
+    padding: 2.75rem 0;
+    opacity: 0.8;
+    transform: none;
+    filter: none;
+  }
+  .hallmark-spotlight-row.in-spotlight {
+    opacity: 1.0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hallmarks-split-section {
+    padding: 4rem 0 4.5rem 0;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+  }
+  .hallmarks-sticky-title {
+    font-size: 1.85rem;
+  }
+  .scrub-lead-text {
+    font-size: 1.15rem;
+  }
+  .hallmark-row-title {
+    font-size: 1.25rem;
+  }
+  .card-frame-metric {
+    font-size: 2rem;
+  }
+}
