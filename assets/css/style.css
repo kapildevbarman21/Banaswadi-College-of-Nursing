@@ -1885,7 +1885,11 @@ button, input, select, textarea {
    ========================================================================== */
 
 .why-choose-section {
-  background: #eaf0f6;
+  background-image: url('../images/why-choose-bg.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 .features-grid {
@@ -4781,9 +4785,13 @@ html.lenis, html.lenis body {
    ========================================================================== */
 
 .hallmarks-split-section {
-  background: #eaf0f6;
   position: relative;
   z-index: 10;
+  background-image: url('../images/why-choose-bg.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   border-bottom-left-radius: 36px;
   border-bottom-right-radius: 36px;
   box-shadow: 0 24px 60px rgba(7, 26, 54, 0.08);
@@ -4825,6 +4833,13 @@ html.lenis, html.lenis body {
 .hallmarks-sticky-inner {
   display: flex;
   flex-direction: column;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2.25rem 2rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 40px rgba(7, 26, 54, 0.1);
 }
 
 .hallmarks-kicker {
@@ -4967,7 +4982,14 @@ html.lenis, html.lenis body {
 }
 
 .hallmarks-lead-statement {
-  padding: 0 0 2.5rem 0;
+  padding: 1.75rem 2.25rem;
+  margin-bottom: 2.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 32px rgba(7, 26, 54, 0.08);
 }
 
 .scrub-lead-text {
@@ -4975,7 +4997,7 @@ html.lenis, html.lenis body {
   font-size: 1.45rem;
   line-height: 1.55;
   font-weight: 600;
-  color: #94a3b8;
+  color: #64748b;
   margin: 0;
   transition: color 0.4s ease;
 }
@@ -4987,21 +5009,30 @@ html.lenis, html.lenis body {
 .hallmarks-rows-stack {
   display: flex;
   flex-direction: column;
+  gap: 1.75rem;
 }
 
-/* Numbered Hallmark Spotlight Row */
+/* Numbered Hallmark Spotlight Row Card */
 .hallmark-spotlight-row {
   position: relative;
-  padding: 4rem 0;
-  border-top: 1px solid rgba(15, 23, 42, 0.09);
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  opacity: 0.32;
+  padding: 2.5rem 2.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(7, 26, 54, 0.07);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  opacity: 0.65;
   transform: translateY(6px) scale(0.985);
 }
 
 .hallmark-spotlight-row.in-spotlight {
   opacity: 1.0;
+  background: rgba(255, 255, 255, 0.98);
   transform: translateY(0) scale(1.0);
+  box-shadow: 0 20px 48px rgba(7, 26, 54, 0.14);
+  border-color: rgba(1, 146, 63, 0.35);
 }
 
 .hallmark-spotlight-row.in-spotlight .row-corner-crosshair {
@@ -5013,6 +5044,22 @@ html.lenis, html.lenis body {
   position: absolute;
   font-family: monospace;
   font-size: 0.85rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.row-corner-crosshair.top-left {
+  top: 14px;
+  left: 16px;
+}
+
+.row-corner-crosshair.top-right {
+  top: 14px;
+  right: 16px;
+}
   font-weight: 700;
   color: #cbd5e1;
   user-select: none;
@@ -5193,8 +5240,8 @@ html.lenis, html.lenis body {
     gap: 1.5rem;
   }
   .hallmark-spotlight-row {
-    padding: 2.75rem 0;
-    opacity: 0.8;
+    padding: 2rem 1.5rem;
+    opacity: 0.9;
     transform: none;
     filter: none;
   }
@@ -5205,9 +5252,17 @@ html.lenis, html.lenis body {
 
 @media (max-width: 768px) {
   .hallmarks-split-section {
-    padding: 4rem 0 4.5rem 0;
+    padding: 3.5rem 0 4rem 0;
     border-bottom-left-radius: 24px;
     border-bottom-right-radius: 24px;
+    background-attachment: scroll;
+    background-position: center center;
+  }
+  .hallmarks-sticky-inner {
+    padding: 1.75rem 1.25rem;
+  }
+  .hallmarks-lead-statement {
+    padding: 1.25rem 1.25rem;
   }
   .hallmarks-sticky-title {
     font-size: 1.85rem;
