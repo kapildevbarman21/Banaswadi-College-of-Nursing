@@ -5050,7 +5050,7 @@ html.lenis, html.lenis body {
 .hero-rotator-headline-wrap {
   position: relative;
   width: 100%;
-  min-height: clamp(5.2rem, 11vw, 8.5rem);
+  min-height: clamp(3.4rem, 6.5vw, 5.2rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5065,16 +5065,16 @@ html.lenis, html.lenis body {
   align-items: center;
   justify-content: center;
   font-family: var(--font-system);
-  font-size: clamp(4.2rem, 9.8vw, 7.5rem);
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
   font-weight: 850;
   line-height: 1.08;
-  letter-spacing: -2px;
+  letter-spacing: -1.2px;
 }
 
 .rotator-text {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%) translateY(28px);
+  transform: translateX(-50%) translateY(22px);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
@@ -5090,7 +5090,7 @@ html.lenis, html.lenis body {
 }
 
 .rotator-text.leaving {
-  transform: translateX(-50%) translateY(-28px);
+  transform: translateX(-50%) translateY(-22px);
   opacity: 0;
   pointer-events: none;
 }
@@ -5160,12 +5160,12 @@ html.lenis, html.lenis body {
 
 @media (max-width: 768px) {
   .hero-rotator-headline {
-    font-size: clamp(2.4rem, 9.5vw, 4.2rem);
-    letter-spacing: -0.8px;
+    font-size: clamp(1.85rem, 7.5vw, 2.75rem);
+    letter-spacing: -0.6px;
     white-space: normal;
   }
   .hero-rotator-headline-wrap {
-    min-height: clamp(3.5rem, 11vw, 5.5rem);
+    min-height: clamp(2.6rem, 9vw, 3.8rem);
   }
   .hero-rotator-sub {
     font-size: 0.9rem;
