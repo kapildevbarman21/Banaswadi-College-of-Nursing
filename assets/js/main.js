@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgress();
   initScrollReveal();
   initHallmarksMotion();
+  initPinReviewsDeck();
 });
 
 /* ==========================================================================
@@ -944,6 +945,30 @@ function initHeroTextRotator() {
       stopRotator();
     } else {
       startRotator();
+    }
+  });
+}
+
+/* ==========================================================================
+   PINTEREST REVIEWS DECK INTERACTION
+   ========================================================================== */
+function initPinReviewsDeck() {
+  const cards = Array.from(document.querySelectorAll('.pin-review-card'));
+  if (cards.length === 0) return;
+
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      const isAlreadyActive = card.classList.contains('is-active');
+      cards.forEach(c => c.classList.remove('is-active'));
+      if (!isAlreadyActive) {
+        card.classList.add('is-active');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.pin-review-card')) {
+      cards.forEach(c => c.classList.remove('is-active'));
     }
   });
 }
