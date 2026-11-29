@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   initStickyHeader();
   initHeroCarousel();
+  initHeroTextRotator();
   initStatsCounters();
   initProgramFilters();
   initGalleryFilters();
@@ -886,4 +887,53 @@ function initHallmarksMotion() {
   }
 
   updateHallmarksOnScroll();
+}
+
+
+/* ==========================================================================
+   HERO TEXT ROTATOR ("Building Leaders." -> "Inspiring Excellence." -> "Shaping Tomorrow.")
+   ========================================================================== */
+function initHeroTextRotator() {
+  const texts = Array.from(document.querySelectorAll('.rotator-text'));
+  if (texts.length < 2) return;
+
+  let currentIndex = 0;
+  let rotatorInterval = null;
+
+  function cycleNextText() {
+    const current = texts[currentIndex];
+    currentIndex = (currentIndex + 1) % texts.length;
+    const next = texts[currentIndex];
+
+    current.classList.remove('active');
+    current.classList.add('leaving');
+
+    next.classList.add('active');
+
+    setTimeout(() => {
+      current.classList.remove('leaving');
+    }, 480);
+  }
+
+  function startRotator() {
+    if (rotatorInterval) clearInterval(rotatorInterval);
+    rotatorInterval = setInterval(cycleNextText, 3400);
+  }
+
+  function stopRotator() {
+    if (rotatorInterval) {
+      clearInterval(rotatorInterval);
+      rotatorInterval = null;
+    }
+  }
+
+  startRotator();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopRotator();
+    } else {
+      startRotator();
+    }
+  });
 }

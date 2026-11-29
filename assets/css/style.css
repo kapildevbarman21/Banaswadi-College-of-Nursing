@@ -5321,3 +5321,191 @@ html.lenis, html.lenis body {
     font-size: 2rem;
   }
 }
+
+
+/* ==========================================================================
+   HERO CENTER ROTATING TEXT SHOWCASE
+   ========================================================================== */
+
+.hero-center-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(7, 26, 54, 0.48) 0%, rgba(7, 26, 54, 0.76) 100%);
+  pointer-events: none;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.hero-center-content {
+  pointer-events: auto;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-rotator-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #86efac;
+  background: rgba(1, 146, 63, 0.28);
+  border: 1px solid rgba(134, 239, 172, 0.4);
+  padding: 0.4rem 1.15rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+
+.hero-kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+}
+
+.hero-rotator-headline-wrap {
+  position: relative;
+  width: 100%;
+  min-height: clamp(3.8rem, 8vw, 5.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.hero-rotator-headline {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.8rem, 6.8vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.2px;
+}
+
+.rotator-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(24px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(7, 26, 54, 0.9);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.rotator-text.active {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rotator-text.leaving {
+  transform: translateX(-50%) translateY(-24px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dot-accent {
+  color: #4ade80;
+}
+
+.hero-rotator-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 680px;
+  margin: 0 0 2rem 0;
+  line-height: 1.6;
+  font-weight: 500;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.hero-rotator-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-hero-courses {
+  background: #01923f;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.9rem 1.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(1, 146, 63, 0.35);
+  transition: all 0.25s ease;
+}
+
+.btn-hero-courses:hover {
+  background: #007a34;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(1, 146, 63, 0.45);
+}
+
+.btn-hero-apply {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.9rem 1.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.btn-hero-apply:hover {
+  background: #ffffff;
+  color: #071a36;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .hero-rotator-headline {
+    font-size: clamp(2rem, 8vw, 3rem);
+    letter-spacing: -0.6px;
+  }
+  .hero-rotator-headline-wrap {
+    min-height: clamp(2.8rem, 9vw, 3.8rem);
+  }
+  .hero-rotator-sub {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-rotator-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .btn-hero-courses,
+  .btn-hero-apply {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem 1.5rem;
+  }
+}
