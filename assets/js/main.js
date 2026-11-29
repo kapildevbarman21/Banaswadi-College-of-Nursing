@@ -899,33 +899,78 @@ function initHallmarksMotion() {
 
 
 /* ==========================================================================
-   HERO TEXT ROTATOR ("Building Leaders." -> "Inspiring Excellence." -> "Shaping Tomorrow.")
+   HERO TEXT ROLL ROTATOR (Motion-Primitives TextRoll 3D Rolling Character Animation)
+   "Building Leaders." -> "Inspiring Excellence." -> "Shaping Tomorrow."
    ========================================================================== */
 function initHeroTextRotator() {
+  const headlineEl = document.querySelector('.hero-rotator-headline');
   const texts = Array.from(document.querySelectorAll('.rotator-text'));
-  if (texts.length < 2) return;
+  if (!headlineEl || texts.length < 2) return;
+
+  // Split each rotator-text into word & character spans with stagger indices
+  texts.forEach((textEl) => {
+    const rawText = textEl.textContent.trim();
+    textEl.innerHTML = ''; // Clear raw text
+    textEl.setAttribute('aria-label', rawText);
+
+    const words = rawText.split(/\s+/);
+    let globalCharIndex = 0;
+
+    words.forEach((word) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'roll-word';
+
+      const chars = Array.from(word);
+      chars.forEach((ch) => {
+        const charBox = document.createElement('span');
+        charBox.className = 'roll-char-box';
+
+        const charInner = document.createElement('span');
+        charInner.className = 'roll-char';
+        if (ch === '.') charInner.classList.add('dot-accent');
+        charInner.textContent = ch;
+        charInner.style.setProperty('--char-index', globalCharIndex);
+        charInner.style.transitionDelay = `${globalCharIndex * 24}ms`;
+
+        charBox.appendChild(charInner);
+        wordSpan.appendChild(charBox);
+        globalCharIndex++;
+      });
+
+      textEl.appendChild(wordSpan);
+    });
+  });
 
   let currentIndex = 0;
   let rotatorInterval = null;
+
+  // Set first text active smoothly
+  requestAnimationFrame(() => {
+    texts[0].classList.add('active');
+  });
 
   function cycleNextText() {
     const current = texts[currentIndex];
     currentIndex = (currentIndex + 1) % texts.length;
     const next = texts[currentIndex];
 
+    // Trigger exit roll for current
     current.classList.remove('active');
     current.classList.add('leaving');
 
+    // Trigger enter roll for next
+    next.classList.remove('leaving');
     next.classList.add('active');
 
+    // Clean up leaving state after animation completes
     setTimeout(() => {
       current.classList.remove('leaving');
-    }, 480);
+    }, 650);
   }
 
   function startRotator() {
     if (rotatorInterval) clearInterval(rotatorInterval);
-    rotatorInterval = setInterval(cycleNextText, 3400);
+    rotatorInterval = setInterval(cycleNextText, 3500);
   }
 
   function stopRotator() {
