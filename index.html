@@ -353,73 +353,94 @@
   <!-- ==========================================================================
        FAST FACTS / KEY METRICS & STATISTICS (Editorial Architectural Style)
        ========================================================================== -->
-  <section class="stats-counter-section fast-facts-section" id="stats">
-    <div class="fast-facts-bg-media">
-      <img src="assets/images/campus-building.jpg" alt="Banaswadi College of Nursing Campus" class="fast-facts-bg-img" loading="lazy">
-      <div class="fast-facts-color-overlay"></div>
-    </div>
-
-    <div class="container fast-facts-container">
-      <!-- Top Title matching reference "Fast facts about ESS" -->
-      <h2 class="fast-facts-header-title">Fast facts about Banaswadi</h2>
-
-      <!-- 4-Column Architectural Table Grid with Category Tabs & Dividing Lines -->
-      <div class="fast-facts-grid-table">
+  <!-- ==========================================================================
+       FAST FACTS / ABOUT BANASWADI (Editorial University Showcase)
+       ========================================================================== -->
+  <section class="fast-facts-editorial-section" id="stats">
+    <div class="container fast-facts-editorial-container">
+      
+      <!-- Top Split Section: Dual Photo Collage + Editorial Story -->
+      <div class="fast-facts-top-layout">
         
-        <!-- Column 1: Academic Excellence -->
-        <div class="fast-facts-column is-active">
-          <div class="fast-facts-tab-bar">
-            <span class="fast-facts-tab-name">Academic Profile</span>
+        <!-- Left: Dual Image Collage with Floating Rotating Stamp Badge -->
+        <div class="fast-facts-collage-wrap">
+          <div class="collage-photo-primary">
+            <img src="assets/images/campus-building.jpg" alt="Banaswadi College of Nursing Heritage Campus" loading="lazy">
           </div>
-          <div class="fast-facts-body">
-            <div class="fast-facts-stat-number">
-              <span class="stat-number" data-target="20">0</span><span class="stat-suffix">+</span>
-            </div>
-            <div class="fast-facts-primary-label">Years of Academic Excellence</div>
-            <div class="fast-facts-secondary-sub">Estd. 2005</div>
+          <div class="collage-photo-secondary">
+            <img src="assets/images/hero-campus-2.jpg" alt="Banaswadi Modern Academic Campus Facilities" loading="lazy">
           </div>
-        </div>
-
-        <!-- Column 2: Direct Hospital Beds -->
-        <div class="fast-facts-column">
-          <div class="fast-facts-tab-bar">
-            <span class="fast-facts-tab-name">Clinical Postings</span>
-          </div>
-          <div class="fast-facts-body">
-            <div class="fast-facts-stat-number">
-              <span class="stat-number" data-target="1000">0</span><span class="stat-suffix">+</span>
-            </div>
-            <div class="fast-facts-primary-label">Direct Hospital Beds</div>
-            <div class="fast-facts-secondary-sub">Dedicated Hands-On Clinical Training</div>
+          <!-- Floating Crimson Circular Rotating Badge -->
+          <div class="collage-stamp-badge" aria-label="Explore Banaswadi College Estd 2005">
+            <svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <path id="badgePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+              <text>
+                <textPath href="#badgePath" class="stamp-text">
+                  • EXPLORE BANASWADI • ESTD. 2005 •
+                </textPath>
+              </text>
+            </svg>
+            <div class="stamp-arrow-center">↗</div>
           </div>
         </div>
 
-        <!-- Column 3: Placement Track Record -->
-        <div class="fast-facts-column">
-          <div class="fast-facts-tab-bar">
-            <span class="fast-facts-tab-name">Career Success</span>
+        <!-- Right: Editorial Header, Narrative, Hollow Year & Action Link -->
+        <div class="fast-facts-editorial-content">
+          <h2 class="fast-facts-editorial-title">
+            ABOUT OUR<br>UNIVERSITY BANASWADI
+          </h2>
+          <p class="fast-facts-editorial-lead">
+            At Banaswadi College of Nursing, we believe in the transformative power of healthcare education and the boundless clinical potential within every individual. Established in 2005, we have been dedicated to fostering clinical inquiry, academic excellence, and a compassionate healing community.
+          </p>
+          <!-- Giant Hollow Outlined Est. Year Typography -->
+          <div class="fast-facts-hollow-est" aria-hidden="true">
+            EST. 2005
           </div>
-          <div class="fast-facts-body">
-            <div class="fast-facts-stat-number">
-              <span class="stat-number" data-target="98.6" data-decimal="true">0.0</span><span class="stat-suffix">%</span>
-            </div>
-            <div class="fast-facts-primary-label">Placement Track Record</div>
-            <div class="fast-facts-secondary-sub">Global Licensure &amp; Career Success</div>
-          </div>
+          <!-- Underlined Burgundy Action Link -->
+          <a href="programs.html" class="fast-facts-programs-link">
+            <span>View Our Programs</span> <span class="arrow-glyph">↗</span>
+          </a>
         </div>
 
-        <!-- Column 4: Worldwide Alumni Network -->
-        <div class="fast-facts-column">
-          <div class="fast-facts-tab-bar">
-            <span class="fast-facts-tab-name">Global Alumni</span>
+      </div>
+
+      <!-- Bottom Metrics Row: 4 Metric Columns with Vertical Dividers -->
+      <div class="fast-facts-metrics-row">
+        
+        <!-- Metric 1: Academic Excellence -->
+        <div class="editorial-metric-col">
+          <div class="editorial-metric-val">
+            <span class="stat-number" data-target="20">0</span><span class="stat-suffix">+</span>
           </div>
-          <div class="fast-facts-body">
-            <div class="fast-facts-stat-number">
-              <span class="stat-number" data-target="5000">0</span><span class="stat-suffix">+</span>
-            </div>
-            <div class="fast-facts-primary-label">Worldwide Alumni Network</div>
-            <div class="fast-facts-secondary-sub">Serving in Top Hospitals Globally</div>
+          <div class="editorial-metric-title">Years of Academic Excellence</div>
+          <div class="editorial-metric-sub">Academic Profile • Estd. 2005</div>
+        </div>
+
+        <!-- Metric 2: Hospital Beds -->
+        <div class="editorial-metric-col">
+          <div class="editorial-metric-val">
+            <span class="stat-number" data-target="1000">0</span><span class="stat-suffix">+</span>
           </div>
+          <div class="editorial-metric-title">Direct Hospital Beds</div>
+          <div class="editorial-metric-sub">Clinical Postings • Hands-On Bedside</div>
+        </div>
+
+        <!-- Metric 3: Placement Track Record -->
+        <div class="editorial-metric-col">
+          <div class="editorial-metric-val">
+            <span class="stat-number" data-target="98.6" data-decimal="true">0.0</span><span class="stat-suffix">%</span>
+          </div>
+          <div class="editorial-metric-title">Placement Track Record</div>
+          <div class="editorial-metric-sub">Career Success • Global Licensure</div>
+        </div>
+
+        <!-- Metric 4: Alumni Network -->
+        <div class="editorial-metric-col">
+          <div class="editorial-metric-val">
+            <span class="stat-number" data-target="5000">0</span><span class="stat-suffix">+</span>
+          </div>
+          <div class="editorial-metric-title">Worldwide Alumni Network</div>
+          <div class="editorial-metric-sub">Global Alumni • Top Hospitals Worldwide</div>
         </div>
 
       </div>

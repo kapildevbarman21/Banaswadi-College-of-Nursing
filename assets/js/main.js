@@ -760,6 +760,7 @@ function initScrollReveal() {
   const revealSelectors = [
     '.section-header',
     '.stat-card',
+    '.editorial-metric-col',
     '.program-card',
     '.feature-card',
     '.hospital-card',
@@ -776,6 +777,7 @@ function initScrollReveal() {
   // Group elements into grid / parent stagger batches
   const gridSelectors = [
     '.stats-grid',
+    '.fast-facts-metrics-row',
     '.programs-grid',
     '.features-grid',
     '.hospitals-grid',

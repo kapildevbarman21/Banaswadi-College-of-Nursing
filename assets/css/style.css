@@ -1138,221 +1138,329 @@ button, input, select, textarea {
 
 
 /* ==========================================================================
-   FAST FACTS SECTION (Editorial Architectural Style - Reference Image Match)
+   FAST FACTS / ABOUT BANASWADI (Editorial University Showcase - Reference Image Match)
    ========================================================================== */
 
-.fast-facts-section {
+.fast-facts-editorial-section {
   position: relative;
-  padding: 5.5rem 0 6rem 0;
+  background: #ffffff;
+  padding: 6rem 0 5.5rem 0;
   overflow: hidden;
-  color: #ffffff;
-  background: #254668;
+  border-top: 1px solid #f0f2f5;
+  border-bottom: 1px solid #f0f2f5;
 }
 
-.fast-facts-bg-media {
-  position: absolute;
-  inset: 0;
+.fast-facts-editorial-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Top Split Grid Layout */
+.fast-facts-top-layout {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 5.5rem;
+  align-items: center;
+}
+
+/* Photo Montage Collage */
+.fast-facts-collage-wrap {
+  position: relative;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
+  max-width: 500px;
+  min-height: 440px;
 }
 
-.fast-facts-bg-img {
+.collage-photo-primary {
+  width: 290px;
+  height: 360px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.collage-photo-primary img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  filter: grayscale(20%) contrast(110%);
+  display: block;
+  transition: transform 0.5s ease;
 }
 
-.fast-facts-color-overlay {
+.fast-facts-collage-wrap:hover .collage-photo-primary img {
+  transform: scale(1.04);
+}
+
+.collage-photo-secondary {
+  position: absolute;
+  top: 150px;
+  left: 190px;
+  width: 270px;
+  height: 250px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+  border: 4px solid #ffffff;
+  z-index: 2;
+}
+
+.collage-photo-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.fast-facts-collage-wrap:hover .collage-photo-secondary img {
+  transform: scale(1.04);
+}
+
+/* Floating Crimson Rotating Circular Stamp Badge */
+@keyframes stampRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.collage-stamp-badge {
+  position: absolute;
+  top: 170px;
+  left: 135px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #85142a;
+  z-index: 4;
+  box-shadow: 0 10px 28px rgba(133, 20, 42, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.collage-stamp-badge:hover {
+  transform: scale(1.08);
+}
+
+.stamp-svg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(54, 88, 124, 0.86) 0%,
-    rgba(38, 68, 98, 0.92) 100%
-  );
+  width: 100%;
+  height: 100%;
+  animation: stampRotate 14s linear infinite;
 }
 
-.fast-facts-container {
+.stamp-text {
+  fill: #ffffff;
+  font-family: var(--font-system);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.stamp-arrow-center {
   position: relative;
   z-index: 2;
-  max-width: 1260px;
-}
-
-/* Header Title (matching "Fast facts about ESS" in reference) */
-.fast-facts-header-title {
-  text-align: center;
-  font-family: var(--font-system);
-  font-size: 1.45rem;
-  font-weight: 600;
   color: #ffffff;
-  letter-spacing: -0.2px;
-  margin: 0 0 3.25rem 0;
-  opacity: 0.95;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-/* 4-Column Architectural Table Grid */
-.fast-facts-grid-table {
+/* Editorial Content Column (Right) */
+.fast-facts-editorial-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.fast-facts-editorial-title {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.18;
+  letter-spacing: -0.5px;
+  margin: 0 0 1.5rem 0;
+  text-transform: uppercase;
+}
+
+.fast-facts-editorial-lead {
+  font-family: var(--font-system);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #555555;
+  max-width: 540px;
+  margin: 0 0 2.25rem 0;
+}
+
+/* Giant Hollow Outlined Est. Year Typography */
+.fast-facts-hollow-est {
+  font-family: var(--font-system);
+  font-size: clamp(3.2rem, 5.2vw, 4.6rem);
+  font-weight: 850;
+  color: transparent;
+  -webkit-text-stroke: 1.6px #d1d5db;
+  letter-spacing: 2.5px;
+  line-height: 1;
+  margin: 0 0 2rem 0;
+  user-select: none;
+}
+
+.fast-facts-programs-link {
+  font-family: var(--font-system);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #85142a;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  border-bottom: 2px solid #85142a;
+  padding-bottom: 2px;
+  transition: all 0.25s ease;
+}
+
+.fast-facts-programs-link:hover {
+  color: #5c0d1c;
+  border-color: #5c0d1c;
+  transform: translateX(3px);
+}
+
+.fast-facts-programs-link .arrow-glyph {
+  font-size: 1.1rem;
+  transition: transform 0.25s ease;
+}
+
+.fast-facts-programs-link:hover .arrow-glyph {
+  transform: translate(2px, -2px);
+}
+
+/* Bottom Metrics Row */
+.fast-facts-metrics-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  position: relative;
+  margin-top: 5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid #eeeeee;
 }
 
-.fast-facts-column {
+.editorial-metric-col {
   display: flex;
   flex-direction: column;
-  position: relative;
-  padding: 0 1.75rem;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  padding: 0 1.5rem;
 }
 
-/* Vertical Dividers between columns (exact match to reference image) */
-.fast-facts-column:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.35);
+.editorial-metric-col:first-child {
+  padding-left: 0;
 }
 
-/* Tab Bar across top of each column */
-.fast-facts-tab-bar {
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
-  margin-bottom: 2.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+.editorial-metric-col:not(:last-child) {
+  border-right: 1px solid #eeeeee;
 }
 
-.fast-facts-tab-name {
-  font-family: var(--font-system);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  letter-spacing: 0.2px;
-  padding: 0.35rem 0.85rem;
-  border-radius: 4px;
-  transition: all 0.25s ease;
-  border: 1px solid transparent;
-}
-
-/* Active Tab Box (exact match to "Student Profile" in reference image) */
-.fast-facts-column.is-active .fast-facts-tab-bar {
-  border-bottom-color: #ffffff;
-}
-
-.fast-facts-column.is-active .fast-facts-tab-name {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.fast-facts-column:hover .fast-facts-tab-name {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-/* Column Body */
-.fast-facts-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* Big Stat Number */
-.fast-facts-stat-number {
-  font-family: var(--font-system);
-  font-size: 3.5rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.05;
-  letter-spacing: -0.8px;
-  margin-bottom: 0.95rem;
+.editorial-metric-val {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.75rem, 3.8vw, 3.5rem);
+  font-weight: 700;
+  color: #85142a;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.85rem;
   display: flex;
   align-items: baseline;
-  justify-content: center;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
 
-.fast-facts-stat-number .stat-number {
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.fast-facts-stat-number .stat-suffix {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin-left: 1px;
-}
-
-/* Uppercase Labels matching reference image */
-.fast-facts-primary-label {
-  font-family: var(--font-system);
-  font-size: 0.8rem;
+.editorial-metric-val .stat-number {
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
-  text-transform: uppercase;
-  letter-spacing: 0.9px;
-  line-height: 1.45;
-  margin-bottom: 0.35rem;
-  max-width: 230px;
+  color: #85142a;
 }
 
-.fast-facts-secondary-sub {
+.editorial-metric-val .stat-suffix {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #85142a;
+  margin-left: 2px;
+}
+
+.editorial-metric-title {
   font-family: var(--font-system);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  line-height: 1.4;
-  max-width: 230px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
 }
 
-@media (max-width: 991px) {
-  .fast-facts-section {
-    padding: 4rem 0 4.5rem;
+.editorial-metric-sub {
+  font-family: var(--font-system);
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .fast-facts-top-layout {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
   }
-  .fast-facts-grid-table {
+  .fast-facts-collage-wrap {
+    margin: 0 auto;
+  }
+  .fast-facts-editorial-content {
+    text-align: center;
+    align-items: center;
+  }
+  .fast-facts-metrics-row {
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 2.75rem;
+    row-gap: 2.5rem;
   }
-  .fast-facts-column:nth-child(2)::after {
-    display: none;
-  }
-  .fast-facts-column {
-    padding: 0 1rem;
-  }
-  .fast-facts-stat-number {
-    font-size: 2.85rem;
+  .editorial-metric-col:nth-child(2) {
+    border-right: none;
   }
 }
 
 @media (max-width: 640px) {
-  .fast-facts-grid-table {
-    grid-template-columns: 1fr;
-    row-gap: 2.5rem;
+  .fast-facts-editorial-section {
+    padding: 4rem 0 3.5rem;
   }
-  .fast-facts-column::after {
-    display: none !important;
+  .fast-facts-collage-wrap {
+    min-height: 360px;
+    max-width: 340px;
   }
-  .fast-facts-tab-bar {
-    margin-bottom: 1.25rem;
+  .collage-photo-primary {
+    width: 220px;
+    height: 280px;
   }
-  .fast-facts-stat-number {
+  .collage-photo-secondary {
+    top: 120px;
+    left: 120px;
+    width: 200px;
+    height: 180px;
+  }
+  .collage-stamp-badge {
+    top: 130px;
+    left: 90px;
+    width: 76px;
+    height: 76px;
+  }
+  .fast-facts-editorial-title {
+    font-size: 2rem;
+  }
+  .fast-facts-hollow-est {
     font-size: 2.75rem;
+  }
+  .fast-facts-metrics-row {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+  .editorial-metric-col {
+    padding: 0;
+    border-right: none !important;
   }
 }
 
