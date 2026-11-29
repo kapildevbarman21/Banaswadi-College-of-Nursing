@@ -5377,11 +5377,11 @@ html.lenis, html.lenis body {
 .hero-rotator-headline-wrap {
   position: relative;
   width: 100%;
-  min-height: clamp(3.8rem, 8vw, 5.8rem);
+  min-height: clamp(4rem, 9vw, 6.5rem);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.25rem;
+  margin: 0;
 }
 
 .hero-rotator-headline {
@@ -5392,10 +5392,10 @@ html.lenis, html.lenis body {
   align-items: center;
   justify-content: center;
   font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.8rem, 6.8vw, 5rem);
+  font-size: clamp(3rem, 7.5vw, 5.5rem);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -1.2px;
+  letter-spacing: -1.5px;
 }
 
 .rotator-text {
