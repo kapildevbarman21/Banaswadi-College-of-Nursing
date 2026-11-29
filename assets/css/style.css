@@ -1138,17 +1138,231 @@ button, input, select, textarea {
 
 
 /* ==========================================================================
-   KEY METRICS & STATISTICS (Prestigious 4-Pillar Showcase with Motion)
+   FAST FACTS SECTION (Editorial Architectural Style - Reference Image Match)
    ========================================================================== */
-.stats-counter-section {
+
+.fast-facts-section {
+  position: relative;
+  padding: 5.5rem 0 6rem 0;
+  overflow: hidden;
+  color: #ffffff;
+  background: #254668;
+}
+
+.fast-facts-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fast-facts-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(20%) contrast(110%);
+}
+
+.fast-facts-color-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(54, 88, 124, 0.86) 0%,
+    rgba(38, 68, 98, 0.92) 100%
+  );
+}
+
+.fast-facts-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1260px;
+}
+
+/* Header Title (matching "Fast facts about ESS" in reference) */
+.fast-facts-header-title {
+  text-align: center;
+  font-family: var(--font-system);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+  margin: 0 0 3.25rem 0;
+  opacity: 0.95;
+}
+
+/* 4-Column Architectural Table Grid */
+.fast-facts-grid-table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+
+.fast-facts-column {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 0 1.75rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Vertical Dividers between columns (exact match to reference image) */
+.fast-facts-column:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Tab Bar across top of each column */
+.fast-facts-tab-bar {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  margin-bottom: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.fast-facts-tab-name {
+  font-family: var(--font-system);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.2px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+/* Active Tab Box (exact match to "Student Profile" in reference image) */
+.fast-facts-column.is-active .fast-facts-tab-bar {
+  border-bottom-color: #ffffff;
+}
+
+.fast-facts-column.is-active .fast-facts-tab-name {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.fast-facts-column:hover .fast-facts-tab-name {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Column Body */
+.fast-facts-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Big Stat Number */
+.fast-facts-stat-number {
+  font-family: var(--font-system);
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: -0.8px;
+  margin-bottom: 0.95rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.fast-facts-stat-number .stat-number {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.fast-facts-stat-number .stat-suffix {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-left: 1px;
+}
+
+/* Uppercase Labels matching reference image */
+.fast-facts-primary-label {
+  font-family: var(--font-system);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  line-height: 1.45;
+  margin-bottom: 0.35rem;
+  max-width: 230px;
+}
+
+.fast-facts-secondary-sub {
+  font-family: var(--font-system);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  line-height: 1.4;
+  max-width: 230px;
+}
+
+@media (max-width: 991px) {
+  .fast-facts-section {
+    padding: 4rem 0 4.5rem;
+  }
+  .fast-facts-grid-table {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2.75rem;
+  }
+  .fast-facts-column:nth-child(2)::after {
+    display: none;
+  }
+  .fast-facts-column {
+    padding: 0 1rem;
+  }
+  .fast-facts-stat-number {
+    font-size: 2.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .fast-facts-grid-table {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+  .fast-facts-column::after {
+    display: none !important;
+  }
+  .fast-facts-tab-bar {
+    margin-bottom: 1.25rem;
+  }
+  .fast-facts-stat-number {
+    font-size: 2.75rem;
+  }
+}
+
+/* Legacy fallback styles for compatibility */
+.stats-counter-section:not(.fast-facts-section) {
   position: relative;
   padding: 4.75rem 0 5rem;
   background: radial-gradient(circle at 50% 15%, #0d2856 0%, #071a36 60%, #030c1c 100%);
-  border-top: 1px solid rgba(243, 198, 76, 0.25);
-  border-bottom: 1px solid rgba(243, 198, 76, 0.25);
   color: #ffffff;
   overflow: hidden;
-  perspective: 1200px;
 }
 
 .stats-ambient-glow {

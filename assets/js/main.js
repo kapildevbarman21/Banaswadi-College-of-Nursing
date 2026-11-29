@@ -175,6 +175,15 @@ function initStatsCounters() {
     });
   }
 
+  // Fast facts column click interaction
+  const fastFactsCols = document.querySelectorAll('.fast-facts-column');
+  fastFactsCols.forEach(col => {
+    col.addEventListener('click', () => {
+      fastFactsCols.forEach(c => c.classList.remove('is-active'));
+      col.classList.add('is-active');
+    });
+  });
+
   // Observe scroll into view
   if ('IntersectionObserver' in window && statsSection) {
     const observer = new IntersectionObserver((entries) => {
