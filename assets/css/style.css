@@ -1473,8 +1473,8 @@ button, input, select, textarea {
 }
 
 .oxford-directory-line {
-  height: 1px;
-  background: #d8dee4;
+  height: 2px;
+  background: #111111;
   width: 100%;
 }
 
@@ -4532,7 +4532,7 @@ html.lenis, html.lenis body {
 .hero-rotator-headline-wrap {
   position: relative;
   width: 100%;
-  min-height: clamp(4rem, 9vw, 6.5rem);
+  min-height: clamp(5.2rem, 11vw, 8.5rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4547,21 +4547,21 @@ html.lenis, html.lenis body {
   align-items: center;
   justify-content: center;
   font-family: var(--font-system);
-  font-size: clamp(3.4rem, 8.2vw, 6rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -1.5px;
+  font-size: clamp(4.2rem, 9.8vw, 7.5rem);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -2px;
 }
 
 .rotator-text {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%) translateY(24px);
+  transform: translateX(-50%) translateY(28px);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
   color: #ffffff;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(7, 26, 54, 0.9);
+  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 60px rgba(7, 26, 54, 0.9);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
 }
 
@@ -4572,7 +4572,7 @@ html.lenis, html.lenis body {
 }
 
 .rotator-text.leaving {
-  transform: translateX(-50%) translateY(-24px);
+  transform: translateX(-50%) translateY(-28px);
   opacity: 0;
   pointer-events: none;
 }
@@ -4642,11 +4642,12 @@ html.lenis, html.lenis body {
 
 @media (max-width: 768px) {
   .hero-rotator-headline {
-    font-size: clamp(3.4rem, 8.2vw, 6rem);
-    letter-spacing: -0.6px;
+    font-size: clamp(2.4rem, 9.5vw, 4.2rem);
+    letter-spacing: -0.8px;
+    white-space: normal;
   }
   .hero-rotator-headline-wrap {
-    min-height: clamp(2.8rem, 9vw, 3.8rem);
+    min-height: clamp(3.5rem, 11vw, 5.5rem);
   }
   .hero-rotator-sub {
     font-size: 0.9rem;
