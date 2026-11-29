@@ -1277,12 +1277,12 @@ button, input, select, textarea {
 }
 
 .fast-facts-editorial-title {
-  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-family: var(--font-system);
+  font-size: clamp(2.2rem, 3.5vw, 3.25rem);
   font-weight: 700;
-  color: #111111;
-  line-height: 1.18;
-  letter-spacing: -0.5px;
+  color: #000000;
+  line-height: 1.12;
+  letter-spacing: -1.2px;
   margin: 0 0 1.5rem 0;
   text-transform: uppercase;
 }
