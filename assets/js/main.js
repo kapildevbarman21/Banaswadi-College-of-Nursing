@@ -218,46 +218,54 @@ function initStatsCounters() {
 }
 
 /* ==========================================================================
-   4. OXFORD-STYLE ACADEMIC DIRECTORY ACCORDION & COURSE DRAWERS
+   4. OXFORD-STYLE ACADEMIC DIRECTORY ACCORDION & COURSE INTERACTIONS
    ========================================================================== */
+window.selectOxfordDept = function(deptKey) {
+  const allRows = document.querySelectorAll('.oxford-dept-row');
+  allRows.forEach(row => {
+    if (row.getAttribute('data-dept') === deptKey) {
+      row.classList.add('active');
+    } else {
+      row.classList.remove('active');
+    }
+  });
+};
+
+window.openOxfordCourseModal = function(deptKey, courseIndex) {
+  const deptRow = document.querySelector(`.oxford-dept-row[data-dept="${deptKey}"]`);
+  let courseTitle = '';
+  if (deptRow) {
+    const items = deptRow.querySelectorAll('.oxford-course-item');
+    if (items[courseIndex]) {
+      const titleSpan = items[courseIndex].querySelector('.oxford-course-name');
+      if (titleSpan) courseTitle = titleSpan.innerText.trim();
+    }
+  }
+
+  // Pre-fill course select in admissionModal if available
+  const courseSelect = document.querySelector('#admissionModal select[name="course"]');
+  if (courseSelect && courseTitle) {
+    for (let opt of courseSelect.options) {
+      const optText = opt.text.toLowerCase();
+      const cLow = courseTitle.toLowerCase();
+      if (optText.includes(cLow) || cLow.includes(optText.split(' ')[0])) {
+        courseSelect.value = opt.value;
+        break;
+      }
+    }
+  }
+
+  // Open admissionModal
+  if (typeof openModal === 'function') {
+    openModal('admissionModal');
+  }
+};
+
 window.toggleDeptAccordion = function(deptKey) {
-  const targetItem = document.querySelector(`.dept-accordion-item[data-dept="${deptKey}"]`);
-  if (!targetItem) return;
-
-  const isCurrentlyActive = targetItem.classList.contains('active');
-  const allItems = document.querySelectorAll('.dept-accordion-item');
-
-  if (isCurrentlyActive) {
-    targetItem.classList.remove('active');
-    const toggleIcon = targetItem.querySelector('.dept-toggle-icon i');
-    if (toggleIcon) toggleIcon.className = 'fa-solid fa-plus';
-  } else {
-    allItems.forEach(item => {
-      item.classList.remove('active');
-      const icon = item.querySelector('.dept-toggle-icon i');
-      if (icon) icon.className = 'fa-solid fa-plus';
-    });
-    targetItem.classList.add('active');
-    const toggleIcon = targetItem.querySelector('.dept-toggle-icon i');
-    if (toggleIcon) toggleIcon.className = 'fa-solid fa-minus';
-  }
+  selectOxfordDept(deptKey);
 };
 
-window.toggleCourseDrawer = function(btn) {
-  const entry = btn.closest('.dept-course-entry');
-  if (!entry) return;
-  const drawer = entry.querySelector('.course-entry-drawer');
-  if (!drawer) return;
-
-  const isOpen = drawer.classList.contains('open');
-  if (isOpen) {
-    drawer.classList.remove('open');
-    btn.classList.remove('active');
-  } else {
-    drawer.classList.add('open');
-    btn.classList.add('active');
-  }
-};
+window.toggleCourseDrawer = function() {};
 
 function initProgramFilters() {
   const filterBtns = document.querySelectorAll('.programs-filter-tabs .filter-btn');
