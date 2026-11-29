@@ -1671,7 +1671,7 @@ button, input, select, textarea {
    ========================================================================== */
 
 .why-choose-section {
-  background: var(--bg-slate);
+  background: #eaf0f6;
 }
 
 .features-grid {
@@ -4042,7 +4042,7 @@ html.lenis, html.lenis body {
    ========================================================================== */
 
 .hallmarks-split-section {
-  background: #f8fafc;
+  background: #eaf0f6;
   position: relative;
   z-index: 10;
   border-bottom-left-radius: 36px;
@@ -4308,7 +4308,7 @@ html.lenis, html.lenis body {
   font-size: 0.95rem;
   font-weight: 800;
   color: #64748b;
-  background: #f1f5f9;
+  background: #ffffff;
   border: 1px solid #e2e8f0;
   width: 36px;
   height: 36px;
