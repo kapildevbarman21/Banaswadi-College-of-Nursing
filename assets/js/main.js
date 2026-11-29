@@ -692,6 +692,7 @@ function initSmoothScroll() {
     // Notify listeners or update progress
     globalLenis.on('scroll', (e) => {
       updateScrollProgress(e.progress);
+      window.dispatchEvent(new CustomEvent('lenisScroll', { detail: e }));
     });
   }
 
@@ -889,6 +890,7 @@ function initHallmarksMotion() {
 
   window.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', requestTick, { passive: true });
+  window.addEventListener('lenisScroll', requestTick, { passive: true });
 
   if (window.globalLenis && typeof window.globalLenis.on === 'function') {
     window.globalLenis.on('scroll', requestTick);

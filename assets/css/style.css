@@ -64,7 +64,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -73,7 +73,8 @@ body {
   color: var(--text-dark);
   background-color: var(--bg-white);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   max-width: 100%;
 }
 
@@ -3280,7 +3281,7 @@ button, input, select, textarea {
 
 /* Prevent any horizontal page overflow */
 html, body {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   max-width: 100vw !important;
   width: 100% !important;
 }
@@ -3725,7 +3726,7 @@ html, body {
 
   /* 10. Global Phone Layout & Zero-Overflow Engine */
   html, body {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     width: 100% !important;
     max-width: 100vw !important;
   }
@@ -4074,9 +4075,12 @@ html.lenis, html.lenis body {
 
 /* Sticky Left Rail */
 .hallmarks-sticky-rail {
+  position: -webkit-sticky;
   position: sticky;
-  top: 110px;
+  top: 96px;
   align-self: start;
+  height: fit-content;
+  z-index: 5;
 }
 
 .hallmarks-sticky-inner {
@@ -4249,18 +4253,21 @@ html.lenis, html.lenis body {
 /* Numbered Hallmark Spotlight Row */
 .hallmark-spotlight-row {
   position: relative;
-  padding: 3.5rem 0;
+  padding: 4rem 0;
   border-top: 1px solid rgba(15, 23, 42, 0.09);
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
-  opacity: 0.35;
-  transform: translateY(8px) scale(0.985);
-  filter: blur(0.2px);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.32;
+  transform: translateY(6px) scale(0.985);
 }
 
 .hallmark-spotlight-row.in-spotlight {
   opacity: 1.0;
   transform: translateY(0) scale(1.0);
-  filter: none;
+}
+
+.hallmark-spotlight-row.in-spotlight .row-corner-crosshair {
+  color: var(--med-green);
+  opacity: 1;
 }
 
 .row-corner-crosshair {
