@@ -216,8 +216,47 @@ function initStatsCounters() {
 }
 
 /* ==========================================================================
-   4. PROGRAMS FILTER TABS & FLUID STAGGER TRANSITIONS
+   4. OXFORD-STYLE ACADEMIC DIRECTORY ACCORDION & COURSE DRAWERS
    ========================================================================== */
+window.toggleDeptAccordion = function(deptKey) {
+  const targetItem = document.querySelector(`.dept-accordion-item[data-dept="${deptKey}"]`);
+  if (!targetItem) return;
+
+  const isCurrentlyActive = targetItem.classList.contains('active');
+  const allItems = document.querySelectorAll('.dept-accordion-item');
+
+  if (isCurrentlyActive) {
+    targetItem.classList.remove('active');
+    const toggleIcon = targetItem.querySelector('.dept-toggle-icon i');
+    if (toggleIcon) toggleIcon.className = 'fa-solid fa-plus';
+  } else {
+    allItems.forEach(item => {
+      item.classList.remove('active');
+      const icon = item.querySelector('.dept-toggle-icon i');
+      if (icon) icon.className = 'fa-solid fa-plus';
+    });
+    targetItem.classList.add('active');
+    const toggleIcon = targetItem.querySelector('.dept-toggle-icon i');
+    if (toggleIcon) toggleIcon.className = 'fa-solid fa-minus';
+  }
+};
+
+window.toggleCourseDrawer = function(btn) {
+  const entry = btn.closest('.dept-course-entry');
+  if (!entry) return;
+  const drawer = entry.querySelector('.course-entry-drawer');
+  if (!drawer) return;
+
+  const isOpen = drawer.classList.contains('open');
+  if (isOpen) {
+    drawer.classList.remove('open');
+    btn.classList.remove('active');
+  } else {
+    drawer.classList.add('open');
+    btn.classList.add('active');
+  }
+};
+
 function initProgramFilters() {
   const filterBtns = document.querySelectorAll('.programs-filter-tabs .filter-btn');
   const cards = document.querySelectorAll('.programs-grid .program-card');
@@ -232,33 +271,10 @@ function initProgramFilters() {
       btn.classList.add('active');
 
       const filter = btn.getAttribute('data-filter');
-      let visibleIndex = 0;
-
       cards.forEach(card => {
         const category = card.getAttribute('data-category');
-        const match = (filter === 'all' || category === filter || (filter === 'management' && category === 'mba'));
-
-        if (match) {
-          card.style.display = 'flex';
-          card.style.opacity = '0';
-          card.style.transform = 'perspective(1200px) rotateX(8deg) translateY(24px) scale(0.95)';
-          card.style.transition = 'opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-
-          const delay = visibleIndex * 50;
-          visibleIndex++;
-
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'perspective(1200px) rotateX(0deg) translateY(0) scale(1)';
-          }, delay);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'perspective(1200px) translateY(18px) scale(0.94)';
-          card.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 220);
-        }
+        const match = (filter === 'all' || category === filter);
+        card.style.display = match ? 'flex' : 'none';
       });
     });
   });

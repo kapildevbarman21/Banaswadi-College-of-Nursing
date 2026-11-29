@@ -1447,116 +1447,639 @@ button, input, select, textarea {
   line-height: 1.6;
 }
 
-/* Programs Section Subtitle - Prestigious Academic Serif Typography */
-.programs-subtitle {
-  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  font-size: 1.32rem;
-  font-style: italic;
-  font-weight: 600;
-  color: #1e293b;
-  line-height: 1.6;
-  max-width: 860px;
-  margin: 0 auto;
-  letter-spacing: 0.15px;
-}
-
-.programs-filter-tabs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-
-.filter-btn {
-  background: #ffffff;
-  border: 1px solid var(--border-light);
-  color: var(--text-dark);
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.55rem 1.25rem;
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
 /* ==========================================================================
-   ACADEMIC OFFERINGS (3D Interactive Tilt & Specular Glare Motion)
+   ACADEMIC OFFERINGS (Oxford-Style Editorial Course Directory)
    ========================================================================== */
 
-.programs-filter-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 2.75rem;
+.academic-directory-section {
+  padding: 5rem 0 5.5rem 0;
+  background: #ffffff;
   position: relative;
-  z-index: 2;
 }
 
-.programs-filter-tabs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-  position: relative;
-  z-index: 2;
+.academic-directory-top {
+  margin-bottom: 2.25rem;
 }
 
-.btn-schedule-trigger {
+.academic-directory-kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(243, 198, 76, 0.12);
-  color: #855d00;
-  border: 1px solid rgba(243, 198, 76, 0.45);
-  padding: 0.55rem 1.35rem;
-  border-radius: var(--radius-full);
-  font-size: 0.825rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(243, 198, 76, 0.15);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--med-green-dark);
+  background: rgba(1, 146, 63, 0.08);
+  border: 1px solid rgba(1, 146, 63, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.75rem;
 }
 
-.btn-schedule-trigger:hover {
+.academic-editorial-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: -1.2px;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.08;
+}
+
+.academic-editorial-divider {
+  height: 1px;
+  background: #e2e8f0;
+  width: 100%;
+}
+
+/* Two-column layout matching user reference */
+.academic-directory-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 3.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+/* Left Editorial Sidebar */
+.academic-directory-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.academic-editorial-lead {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #334155;
+  margin-bottom: 1.75rem;
+  font-weight: 450;
+}
+
+.editorial-trust-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.editorial-trust-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.editorial-trust-chip i {
+  color: var(--med-green);
+  font-size: 0.85rem;
+}
+
+.editorial-trust-chip.gold-chip {
+  background: rgba(203, 160, 58, 0.08);
+  border-color: rgba(203, 160, 58, 0.35);
+  color: #855d00;
+}
+
+.editorial-trust-chip.gold-chip i {
+  color: #cba03a;
+}
+
+.editorial-sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.btn-sidebar-brochure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: #071a36;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.8rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid #071a36;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(7, 26, 54, 0.15);
+}
+
+.btn-sidebar-brochure:hover {
+  background: #0f3b76;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(7, 26, 54, 0.25);
+}
+
+.btn-sidebar-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, var(--med-green) 0%, var(--med-green-dark) 100%);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.8rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(1, 146, 63, 0.25);
+}
+
+.btn-sidebar-apply:hover {
+  background: linear-gradient(135deg, var(--med-green-dark) 0%, #035223 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(1, 146, 63, 0.35);
+}
+
+.sidebar-counselor-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+}
+
+.counselor-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(1, 146, 63, 0.12);
+  color: var(--med-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.counselor-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.counselor-text small {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.counselor-text a {
+  font-size: 0.925rem;
+  font-weight: 800;
+  color: #071a36;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+
+.counselor-text a:hover {
+  color: var(--med-green);
+}
+
+/* Right Column: Oxford-Style Department Directory Accordion */
+.academic-directory-main {
+  min-width: 0;
+}
+
+.academic-departments-accordion {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Collapsed Department Row (Clean, minimal row from user image) */
+.dept-accordion-item {
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+  transition: background 0.25s ease, margin 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dept-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, padding 0.2s ease;
+}
+
+.dept-row-header:hover {
+  background: #f8fafc;
+}
+
+.dept-title-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #071a36;
+  letter-spacing: -0.3px;
+  transition: color 0.2s ease;
+}
+
+.dept-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.dept-meta-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dept-toggle-icon {
+  font-size: 0.9rem;
+  color: #64748b;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.dept-row-header:hover .dept-toggle-icon {
+  color: #071a36;
+  transform: translateY(1px);
+}
+
+/* Active State: Solid Dark Box exactly matching user reference image */
+.dept-accordion-item.active {
+  background: #071a36;
+  color: #ffffff;
+  border-radius: 8px;
+  margin: 0.75rem 0;
+  border-bottom: none;
+  box-shadow: 0 14px 40px rgba(7, 26, 54, 0.2);
+  overflow: hidden;
+}
+
+.dept-accordion-item.active .dept-row-header {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.35rem 1.75rem;
+}
+
+.dept-accordion-item.active .dept-title-text {
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.dept-active-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dept-accordion-item:not(.active) .dept-active-tag {
+  display: none !important;
+}
+
+.dept-active-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+}
+
+.dept-accordion-item.active .dept-meta-badge {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.dept-accordion-item.active .dept-toggle-icon {
+  color: #ffffff;
+}
+
+/* Content Container inside Active Item */
+.dept-accordion-body {
+  display: none;
+}
+
+.dept-accordion-item.active .dept-accordion-body {
+  display: block;
+  animation: fadeInDirectory 0.35s ease;
+}
+
+@keyframes fadeInDirectory {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dept-active-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.25rem;
+  padding: 1.75rem 2rem 2rem 2rem;
+}
+
+/* Left Column inside Active Dark Box: Department Description & Quick Info */
+.dept-active-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding-right: 1.75rem;
+}
+
+.dept-active-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.dept-active-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.dept-active-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dept-active-highlights li i {
+  color: #4ade80;
+  font-size: 0.75rem;
+}
+
+.btn-dept-schedule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(243, 198, 76, 0.15);
+  color: #f3c64c;
+  border: 1px solid rgba(243, 198, 76, 0.4);
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: auto;
+}
+
+.btn-dept-schedule:hover {
   background: #f3c64c;
   color: #071a36;
-  border-color: #f3c64c;
-  box-shadow: 0 4px 14px rgba(243, 198, 76, 0.35);
-  transform: translateY(-2px);
 }
 
-.filter-btn {
-  background: #ffffff;
-  border: 1px solid var(--border-light);
-  color: var(--text-dark);
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.6rem 1.35rem;
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(10, 34, 64, 0.04);
+/* Right Column inside Active Dark Box: List of Courses matching user image */
+.dept-active-right {
+  min-width: 0;
 }
 
-.filter-btn:hover {
-  border-color: var(--primary-navy);
-  color: var(--primary-navy);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(10, 34, 64, 0.08);
+.dept-courses-list {
+  display: flex;
+  flex-direction: column;
 }
 
-.filter-btn.active {
-  background: linear-gradient(135deg, var(--primary-navy) 0%, #153e7e 100%);
+.dept-course-entry {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dept-course-entry:first-child {
+  padding-top: 0;
+}
+
+.dept-course-entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.course-entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.course-entry-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.course-entry-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
   color: #ffffff;
-  border-color: var(--primary-navy);
-  box-shadow: 0 8px 20px -4px rgba(10, 34, 64, 0.35);
-  transform: translateY(-2px);
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.course-entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.course-entry-meta i {
+  opacity: 0.75;
+}
+
+.course-entry-meta .meta-sep {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.course-entry-fee {
+  color: #4ade80 !important;
+  font-weight: 700;
+}
+
+.course-entry-fee small {
+  color: #bbf7d0;
+  font-size: 0.7rem;
+  background: rgba(74, 222, 128, 0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.course-entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.btn-entry-apply {
+  background: linear-gradient(135deg, var(--med-green) 0%, var(--med-green-dark) 100%);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.785rem;
+  font-weight: 700;
+  padding: 0.5rem 1.05rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-entry-apply:hover {
+  background: linear-gradient(135deg, var(--med-green-dark) 0%, #035223 100%);
+  transform: translateY(-1px);
+}
+
+.btn-entry-fee {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.785rem;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-entry-fee:hover,
+.btn-entry-fee.active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #ffffff;
+}
+
+.btn-entry-fee i {
+  font-size: 0.68rem;
+  transition: transform 0.25s ease;
+}
+
+.btn-entry-fee.active i {
+  transform: rotate(180deg);
+}
+
+/* Expandable Inline Fee Drawer */
+.course-entry-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  opacity: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  margin-top: 0;
+}
+
+.course-entry-drawer.open {
+  max-height: 520px;
+  opacity: 1;
+  margin-top: 0.95rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.oxford-fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.775rem;
+}
+
+.oxford-fee-table th {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.oxford-fee-table td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.oxford-fee-table tr.total-row td {
+  font-weight: 800;
+  color: #4ade80;
+  border-bottom: none;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.oxford-fee-note {
+  font-size: 0.725rem;
+  color: #fde047;
+  font-weight: 600;
+  margin-top: 0.55rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.oxford-fee-note i {
+  color: #4ade80;
+}
+
+/* Fallback card styles for any legacy references */
+.programs-filter-wrapper {
+  display: none !important;
 }
 
 .programs-grid {
@@ -4091,42 +4614,76 @@ html, body {
     max-width: 100%;
   }
 
-  /* Course Cards & Actions on Mobile */
-  .program-card-actions {
-    flex-wrap: wrap !important;
+  /* Academic Offerings (Oxford-Style Directory) on Mobile */
+  .academic-editorial-title {
+    font-size: 2.65rem !important;
+    letter-spacing: -0.8px !important;
+  }
+
+  .academic-directory-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2.25rem !important;
+    margin-top: 1.75rem !important;
+  }
+
+  .editorial-trust-chips {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .editorial-sidebar-actions {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .dept-row-header {
+    padding: 1.15rem 0.85rem !important;
+  }
+
+  .dept-title-text {
+    font-size: 1.15rem !important;
+  }
+
+  .dept-accordion-item.active .dept-row-header {
+    padding: 1.15rem 1rem !important;
+  }
+
+  .dept-active-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+    padding: 1.25rem 1rem !important;
+  }
+
+  .dept-active-left {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    padding-right: 0 !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .course-entry-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+  }
+
+  .course-entry-actions {
+    width: 100% !important;
+    display: flex !important;
     gap: 0.5rem !important;
   }
 
-  .btn-card-apply, .btn-card-fee, .btn-card-details {
-    flex: 1 1 auto !important;
+  .btn-entry-apply, .btn-entry-fee {
+    flex: 1 !important;
     text-align: center !important;
     justify-content: center !important;
-    font-size: 0.8rem !important;
-    padding: 0.6rem 0.75rem !important;
   }
 
-  .programs-filter-wrapper {
-    margin-bottom: 2rem !important;
+  .course-entry-drawer {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
   }
 
-  .programs-filter-tabs {
-    gap: 0.4rem !important;
-    justify-content: center !important;
-  }
-
-  .filter-btn {
-    padding: 0.45rem 0.85rem !important;
-    font-size: 0.78rem !important;
-  }
-
-  .btn-schedule-trigger {
-    font-size: 0.82rem !important;
-    padding: 0.6rem 1.1rem !important;
-    margin-top: 0.75rem !important;
-    width: auto !important;
-    max-width: 100% !important;
-    white-space: normal !important;
-    text-align: center !important;
+  .oxford-fee-table {
+    min-width: 275px !important;
   }
 
   .program-fee-drawer {
@@ -4301,5 +4858,25 @@ html.lenis, html.lenis body {
   }
   .global-scroll-progress {
     display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .dept-title-text {
+    font-size: 1.1rem;
+  }
+  .dept-accordion-item.active .dept-title-text {
+    font-size: 1.25rem;
+  }
+  .dept-active-header-left {
+    gap: 0.5rem;
+  }
+  .dept-active-tag {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .dept-meta-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
   }
 }

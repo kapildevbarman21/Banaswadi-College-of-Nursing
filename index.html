@@ -419,710 +419,1143 @@
   </section>
 
   <!-- ==========================================================================
-       EXPLORE ACADEMIC PROGRAMS (Filterable Cards with Curriculum Drawers)
+       ACADEMIC OFFERINGS (Oxford-Style Editorial Course Directory)
        ========================================================================== -->
-  <section class="section-padding" id="programs">
+  <section class="academic-directory-section" id="programs">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-book-open"></i> Academic Offerings</span>
-        <h2 class="section-title">Explore Our Courses</h2>
-        <p class="section-subtitle programs-subtitle">
-          Approved by INC, KSNC, PCI, AICTE &amp; State Boards, affiliated to RGUHS &amp; Bangalore University. Delivering clinical rigor, high-demand industry specializations, and complete fee transparency across healthcare, technology, and management.
-        </p>
+      
+      <!-- Top Section Header -->
+      <div class="academic-directory-top">
+        <h2 class="academic-editorial-title">Courses</h2>
+        <div class="academic-editorial-divider"></div>
       </div>
 
-      <!-- Category Filter Tabs & Master Fee Schedule CTA -->
-      <div class="programs-filter-wrapper">
-        <div class="programs-filter-tabs">
-          <button class="filter-btn active" data-filter="all">All Programs</button>
-          <button class="filter-btn" data-filter="nursing">Nursing</button>
-          <button class="filter-btn" data-filter="pharmacy">Pharmacy</button>
-          <button class="filter-btn" data-filter="paramedical">Paramedical</button>
-          <button class="filter-btn" data-filter="engineering">Engineering</button>
-          <button class="filter-btn" data-filter="mba">MBA Programs</button>
-          <button class="filter-btn" data-filter="management">Management &amp; IT</button>
-          <button class="filter-btn" data-filter="puc">PU College</button>
-        </div>
-        <button class="btn-schedule-trigger" data-open-modal="feeScheduleModal">
-          <i class="fa-solid fa-file-invoice-dollar"></i> View Official Fee Brochure
-        </button>
-      </div>
+      <!-- Two-Column Editorial Directory Layout matching User Reference -->
+      <div class="academic-directory-layout">
+        
+        <!-- Left Editorial Sidebar -->
+        <aside class="academic-directory-sidebar">
+          <p class="academic-editorial-lead">
+            Approved by INC, KSNC, PCI, AICTE &amp; State Boards, affiliated to RGUHS &amp; Bangalore University. Delivering clinical rigor, high-demand industry specializations, and complete fee transparency across healthcare, technology, and management.
+          </p>
 
-      <!-- Programs Grid -->
-      <div class="programs-grid">
-        <!-- 1. B.Sc. Nursing -->
-        <div class="program-card" data-category="nursing">
-          <span class="program-card-badge">INC &amp; KSNC Approved</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/clinical-training.jpg" alt="B.Sc Nursing">
+          <div class="editorial-trust-chips">
+            <div class="editorial-trust-chip"><i class="fa-solid fa-building-columns"></i> Affiliated to RGUHS &amp; Bangalore Univ</div>
+            <div class="editorial-trust-chip"><i class="fa-solid fa-shield-halved"></i> INC &amp; KSNC Approved Nursing</div>
+            <div class="editorial-trust-chip"><i class="fa-solid fa-capsules"></i> PCI Recognized Pharmacy</div>
+            <div class="editorial-trust-chip"><i class="fa-solid fa-microchip"></i> AICTE &amp; VTU Aligned Engineering</div>
+            <div class="editorial-trust-chip gold-chip"><i class="fa-solid fa-file-shield"></i> 100% Fee Transparency</div>
           </div>
-          <div class="program-body">
-            <h3 class="program-title">B.Sc. Nursing (Basic)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">4 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">+2 / PUC with PCB &amp; 45% pass</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹8,50,000 <small>Incl. Food &amp; Stay</small></span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Comprehensive 4-year degree preparing professional nurses with in-depth clinical postings in 1000+ bed hospitals, anatomy &amp; simulation labs, and global licensure (NCLEX/OET) readiness.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <!-- Fee Schedule Drawer -->
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹30,000</td></tr>
-                <tr><td>1st Year Tuition</td><td>₹3,25,000</td></tr>
-                <tr><td>2nd Year Tuition</td><td>₹1,65,000</td></tr>
-                <tr><td>3rd Year Tuition</td><td>₹1,65,000</td></tr>
-                <tr><td>4th Year Tuition</td><td>₹1,65,000</td></tr>
-                <tr><td>Total Package</td><td>₹8,50,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-check"></i> Includes Food &amp; Accommodation for all 4 years.</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 2. General Nursing & Midwifery (GNM) -->
-        <div class="program-card" data-category="nursing">
-          <span class="program-card-badge">KSNC &amp; INC Recognized</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/sim-lab.jpg" alt="GNM Diploma">
+          <div class="editorial-sidebar-actions">
+            <button class="btn-sidebar-brochure" data-open-modal="feeScheduleModal">
+              <i class="fa-solid fa-file-invoice-dollar"></i> View Official Fee Brochure
+            </button>
+            <button class="btn-sidebar-apply" data-open-modal="admissionModal">
+              <i class="fa-solid fa-paper-plane"></i> Apply Online 2027–28
+            </button>
           </div>
-          <div class="program-body">
-            <h3 class="program-title">General Nursing &amp; Midwifery (GNM)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">+2 / PUC (Any Stream, 40%)</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹3,95,000 <small>Incl. Food &amp; Stay</small></span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Practically oriented 3-year clinical diploma focusing on core bedside nursing fundamentals, maternal &amp; child health, emergency triage, and immediate hospital employability.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹20,000</td></tr>
-                <tr><td>1st Year Tuition</td><td>₹1,95,000</td></tr>
-                <tr><td>2nd Year Tuition</td><td>₹90,000</td></tr>
-                <tr><td>3rd Year Tuition</td><td>₹90,000</td></tr>
-                <tr><td>Total Package</td><td>₹3,95,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-check"></i> Includes Food &amp; Accommodation.</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 3. Post Basic B.Sc. Nursing -->
-        <div class="program-card" data-category="nursing">
-          <span class="program-card-badge">RGUHS Affiliated</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/hero-1.webp" alt="Post Basic B.Sc Nursing">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">Post Basic B.Sc. Nursing (P.B.B.Sc)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">GNM Qualified (Registered RN/RM)</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,50,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Fast-track 2-year bachelor program tailored for registered diploma nurses aiming to elevate their academic qualifications to a B.Sc. degree, opening nursing leadership and overseas migration.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹25,000</td></tr>
-                <tr><td>1st Year Tuition</td><td>₹1,55,000</td></tr>
-                <tr><td>2nd Year Tuition</td><td>₹70,000</td></tr>
-                <tr><td>Total Course Fees</td><td>₹2,50,000</td></tr>
-              </table>
+          <div class="sidebar-counselor-card">
+            <div class="counselor-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <div class="counselor-text">
+              <small>Admissions Helpline</small>
+              <a href="tel:+918748970735">+91 87489 70735</a>
             </div>
           </div>
-        </div>
+        </aside>
 
-        <!-- 4. M.Sc. Nursing (5 Specialties) -->
-        <div class="program-card" data-category="nursing">
-          <span class="program-card-badge">Postgraduate Specialization</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/anatomy-lab.jpg" alt="M.Sc Nursing">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">M.Sc. Nursing (5 Specialties)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">B.Sc. / P.B.B.Sc. Nursing Pass</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,20,000 – ₹3,00,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Advanced master’s developing nurse specialists, educators, and clinical researchers in 5 disciplines: Medical Surgical, OBG, Paediatrics, Psychiatry, and Community Health.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Specialty</th><th>1st Yr</th><th>2nd Yr</th><th>Total</th></tr>
-                <tr><td>Medical Surgical</td><td>₹2,00,000</td><td>₹70,000</td><td>₹3,00,000</td></tr>
-                <tr><td>Obstetrics &amp; Gynae (OBG)</td><td>₹1,55,000</td><td>₹70,000</td><td>₹2,50,000</td></tr>
-                <tr><td>Pediatric Nursing</td><td>₹1,45,000</td><td>₹70,000</td><td>₹2,40,000</td></tr>
-                <tr><td>Psychiatric Nursing</td><td>₹1,35,000</td><td>₹70,000</td><td>₹2,30,000</td></tr>
-                <tr><td>Community Health</td><td>₹1,25,000</td><td>₹70,000</td><td>₹2,20,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Admission Fee: ₹30,000 for Med-Surg, ₹25,000 for other branches.</div>
-            </div>
-          </div>
-        </div>
+        <!-- Right Column: Oxford-Style Department Accordion Directory -->
+        <main class="academic-directory-main">
+          <div class="academic-departments-accordion">
 
-        <!-- 5. Bachelor of Pharmacy (B.Pharm) -->
-        <div class="program-card" data-category="pharmacy">
-          <span class="program-card-badge">PCI Approved • 4 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/pharmacy.webp" alt="Bachelor of Pharmacy">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">Bachelor of Pharmacy (B.Pharm)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">4 Years Full-Time</span>
+            <!-- 1. Nursing Sciences (Active by default) -->
+            <div class="dept-accordion-item active" data-dept="nursing">
+              <div class="dept-row-header" onclick="toggleDeptAccordion('nursing')">
+                <div class="dept-active-header-left">
+                  <span class="dept-title-text">Nursing Sciences</span>
+                  <span class="dept-active-tag"><i class="fa-solid fa-shield-halved"></i> INC, KSNC &amp; RGUHS Approved</span>
+                </div>
+                <div class="dept-row-meta">
+                  <span class="dept-meta-badge">4 Programs</span>
+                  <span class="dept-toggle-icon"><i class="fa-solid fa-minus"></i></span>
+                </div>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10+2 with PCB or PCM (min 45%)</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹6,75,000 <small>Incl. Food &amp; Stay</small></span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Premier pharmaceutical degree covering pharmacology, medicinal chemistry, clinical trial management, drug formulation, and industrial manufacturing technologies.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹25,000</td></tr>
-                <tr><td>1st Year Tuition</td><td>₹2,60,000</td></tr>
-                <tr><td>2nd Year Tuition</td><td>₹1,30,000</td></tr>
-                <tr><td>3rd Year Tuition</td><td>₹1,30,000</td></tr>
-                <tr><td>4th Year Tuition</td><td>₹1,30,000</td></tr>
-                <tr><td>Total Package</td><td>₹6,75,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-check"></i> Includes Food &amp; Accommodation for all 4 years.</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 6. B.Pharm Lateral Entry -->
-        <div class="program-card" data-category="pharmacy">
-          <span class="program-card-badge">Direct 2nd Year Entry</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/pharmacy.webp" alt="B.Pharm Lateral Entry">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">B.Pharm (Lateral Entry)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years (Direct 2nd Yr)</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">Pass in D.Pharm (PCI Recognized)</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹4,95,000 <small>Incl. Food &amp; Stay</small></span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Direct entry into the second year of Bachelor of Pharmacy for diploma holders in pharmacy, saving one full academic year and accelerating high-level industry placement.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹20,000</td></tr>
-                <tr><td>1st Year (2nd Yr Direct)</td><td>₹2,25,000</td></tr>
-                <tr><td>2nd Year (3rd Yr)</td><td>₹1,25,000</td></tr>
-                <tr><td>3rd Year (4th Yr)</td><td>₹1,25,000</td></tr>
-                <tr><td>Total Package</td><td>₹4,95,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-check"></i> Includes Food &amp; Accommodation.</div>
-            </div>
-          </div>
-        </div>
+              <div class="dept-accordion-body">
+                <div class="dept-active-layout">
+                  <div class="dept-active-left">
+                    <p class="dept-active-desc">
+                      Premier undergraduate and postgraduate nursing degrees delivering clinical mastery, intensive bedside postings in 1000+ bed teaching hospitals, anatomy simulation, and foreign licensure readiness.
+                    </p>
+                    <ul class="dept-active-highlights">
+                      <li><i class="fa-solid fa-circle-check"></i> 1000+ Bed Hospital Clinical Rotations</li>
+                      <li><i class="fa-solid fa-circle-check"></i> High-Fidelity Patient Simulation Labs</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Global NCLEX-RN &amp; OET Training</li>
+                    </ul>
+                    <button class="btn-dept-schedule" data-open-modal="feeScheduleModal" onclick="switchFeeTab('nursing', this)">
+                      <i class="fa-solid fa-receipt"></i> Full Nursing Fee Schedule
+                    </button>
+                  </div>
 
-        <!-- 7. Diploma in Pharmacy (D.Pharm) -->
-        <div class="program-card" data-category="pharmacy">
-          <span class="program-card-badge">PCI Approved • 2 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/nutrition-lab.jpg" alt="Diploma in Pharmacy">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">Diploma in Pharmacy (D.Pharm)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10+2 with PCB or PCM (40%)</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹1,75,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Foundational 2-year pharmacy diploma preparing registered pharmacists for retail chemist licensing, hospital dispensary operations, and medical distribution chains.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹20,000</td></tr>
-                <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
-                <tr><td>2nd Year Tuition</td><td>₹40,000</td></tr>
-                <tr><td>Total Course Fees</td><td>₹1,75,000</td></tr>
-              </table>
-            </div>
-          </div>
-        </div>
+                  <div class="dept-active-right">
+                    <div class="dept-courses-list">
+                      
+                      <!-- Course 1.1 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">B.Sc. Nursing (Basic)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 4 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 / PUC (PCB 45%)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹8,50,000 <small>Incl. Food &amp; Stay</small></span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)">
+                              <span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹30,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹3,25,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,65,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,65,000</td></tr>
+                            <tr><td>4th Year Tuition</td><td>₹1,65,000</td></tr>
+                            <tr class="total-row"><td>Total Package (4 Years)</td><td>₹8,50,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Includes Food &amp; Accommodation for all 4 years. Affiliated to RGUHS Bengaluru.</div>
+                        </div>
+                      </div>
 
-        <!-- 8. Paramedical Diplomas (5 Specializations) -->
-        <div class="program-card" data-category="paramedical">
-          <span class="program-card-badge">Paramedical Board Approved</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/paramedical.webp" alt="Paramedical Sciences">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">Paramedical Sciences (5 Diplomas)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Yrs (10th/Arts) / 2 Yrs (Science)</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Specialties:</span>
-                <span class="val">DMLT, DDT, DMIT, DHI, DOT &amp; AT</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,30,000 <small>All 5 Branches</small></span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Specialized clinical diagnostic training: DMLT (Lab Tech), DDT (Dialysis), DMIT (Imaging/Radiology), DHI (Health Inspector), and DOT &amp; AT (Operation Theatre &amp; Anaesthesia).
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹15,000</td></tr>
-                <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
-                <tr><td>2nd Year Tuition</td><td>₹50,000</td></tr>
-                <tr><td>3rd Year Tuition</td><td>₹50,000</td></tr>
-                <tr><td>Total Fees (Any Branch)</td><td>₹2,30,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Eligibility: 10th &amp; H.S. (Arts/Commerce): 3 Years, H.S. (Science): 2 Years.</div>
-            </div>
-          </div>
-        </div>
+                      <!-- Course 1.2 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">General Nursing &amp; Midwifery (GNM)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 3 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 Any Stream (40%)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹3,95,000 <small>Incl. Food &amp; Stay</small></span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)">
+                              <span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹20,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,95,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹90,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹90,000</td></tr>
+                            <tr class="total-row"><td>Total Package (3 Years)</td><td>₹3,95,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Includes Food &amp; Accommodation for all 3 years. Approved by KSNC &amp; INC.</div>
+                        </div>
+                      </div>
 
-        <!-- 9. BE / B.Tech Engineering -->
-        <div class="program-card" data-category="engineering">
-          <span class="program-card-badge">AICTE Approved • 4 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/engineering.webp" alt="BE B.Tech Engineering">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">BE / B.Tech (CSE, AI &amp; ML, AI &amp; DS, ECE, ISE)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">4 Years (8 Semesters)</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10+2 with Physics, Math &amp; Chem</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹6,15,000 – ₹7,95,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              High-impact 4-year engineering degrees in high-demand domains: Computer Science, AI &amp; Machine Learning, AI &amp; Data Science, Electronics &amp; Communication, and Information Science.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Branch</th><th>1st Yr</th><th>2nd-4th Yr</th><th>Total</th></tr>
-                <tr><td>CSE (AI &amp; ML)</td><td>₹2,45,000</td><td>₹1,75,000/yr</td><td>₹7,95,000</td></tr>
-                <tr><td>CSE (AI &amp; DS)</td><td>₹2,35,000</td><td>₹1,75,000/yr</td><td>₹7,85,000</td></tr>
-                <tr><td>Computer Science (Core)</td><td>₹2,25,000</td><td>₹1,75,000/yr</td><td>₹7,75,000</td></tr>
-                <tr><td>Electronics &amp; Comm (ECE)</td><td>₹2,25,000</td><td>₹1,25,000/yr</td><td>₹6,25,000</td></tr>
-                <tr><td>Information Science (ISE)</td><td>₹2,15,000</td><td>₹1,25,000/yr</td><td>₹6,15,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Admission fees for all branches: ₹25,000 (included in total fee).</div>
-            </div>
-          </div>
-        </div>
+                      <!-- Course 1.3 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Post Basic B.Sc. Nursing (P.B.B.Sc)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> GNM Qualified (RN/RM)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,50,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)">
+                              <span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,55,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹70,000</td></tr>
+                            <tr class="total-row"><td>Total Package (2 Years)</td><td>₹2,50,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Degree bridge program for registered nurses to earn university bachelor credentials.</div>
+                        </div>
+                      </div>
 
-        <!-- 10. Master of Business Administration (MBA Dual Specialization) -->
-        <div class="program-card" data-category="mba">
-          <span class="program-card-badge">AICTE Approved • 2 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/mba-course.webp" alt="Master of Business Administration MBA">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">Master of Business Administration (MBA)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years (4 Semesters)</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">Graduation (min 50%) + PGCET/KMAT</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹3,95,000 – ₹4,35,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Premier 2-year postgraduate management program offering Dual Specializations in Finance, Human Resources, Marketing, Business Analytics, and Logistics &amp; Supply Chain Management.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>MBA Specialization</th><th>1st Yr</th><th>2nd Yr</th><th>Total</th></tr>
-                <tr><td>Finance / HR / Marketing (Dual)</td><td>₹2,10,000</td><td>₹1,60,000</td><td>₹3,95,000</td></tr>
-                <tr><td>Business Analytics &amp; Data Science</td><td>₹2,35,000</td><td>₹1,75,000</td><td>₹4,35,000</td></tr>
-                <tr><td>Logistics &amp; Supply Chain Mgmt</td><td>₹2,25,000</td><td>₹1,70,000</td><td>₹4,20,000</td></tr>
-                <tr><td>Aviation &amp; Airport Management</td><td>₹2,25,000</td><td>₹1,70,000</td><td>₹4,20,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Admission Fee: ₹25,000 included. Includes Corporate Mentorship &amp; Case Studies.</div>
-            </div>
-          </div>
-        </div>
+                      <!-- Course 1.4 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">M.Sc. Nursing (5 Clinical Specializations)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Postgraduate</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> B.Sc / P.B.B.Sc Pass</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,20,000 – ₹3,00,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)">
+                              <span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Specialization Track</th><th>Admission</th><th>1st Year</th><th>2nd Year</th><th>Total</th></tr>
+                            <tr><td>Medical Surgical Nursing</td><td>₹30,000</td><td>₹2,00,000</td><td>₹70,000</td><td>₹3,00,000</td></tr>
+                            <tr><td>Obstetrics &amp; Gynaecology (OBG)</td><td>₹25,000</td><td>₹1,55,000</td><td>₹70,000</td><td>₹2,50,000</td></tr>
+                            <tr><td>Pediatric Nursing (Child Health)</td><td>₹25,000</td><td>₹1,45,000</td><td>₹70,000</td><td>₹2,40,000</td></tr>
+                            <tr><td>Psychiatric Nursing (Mental Health)</td><td>₹25,000</td><td>₹1,35,000</td><td>₹70,000</td><td>₹2,30,000</td></tr>
+                            <tr><td>Community Health Nursing</td><td>₹25,000</td><td>₹1,25,000</td><td>₹70,000</td><td>₹2,20,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Advanced clinical research and nurse leadership programs affiliated to RGUHS.</div>
+                        </div>
+                      </div>
 
-        <!-- 11. MBA in Healthcare & Hospital Administration -->
-        <div class="program-card" data-category="mba">
-          <span class="program-card-badge">Hospital Industry Track • 2 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/campus-building.jpg" alt="MBA Hospital Administration">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">MBA in Healthcare &amp; Hospital Administration</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">Any Bachelor's Degree (min 50%)</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹4,50,000 <small>Multi-Hospital Postings</small></span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <p class="program-desc">
-              Tailored executive management program for hospital operations, NABH accreditation standards, health informatics, medical tourism, and clinical department administration across Bangalore's leading multi-specialty hospitals.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Fee Component</th><th>Amount</th></tr>
-                <tr><td>Admission Fees</td><td>₹25,000</td></tr>
-                <tr><td>1st Year Tuition &amp; Postings</td><td>₹2,40,000</td></tr>
-                <tr><td>2nd Year Tuition &amp; Project</td><td>₹1,85,000</td></tr>
-                <tr><td>Total Program Fee</td><td>₹4,50,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-check"></i> Direct residency postings at partner super-specialty hospital networks.</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 12. BBA Professional Management -->
-        <div class="program-card" data-category="management">
-          <span class="program-card-badge">Bangalore University • 3 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/management.webp" alt="BBA Management">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">BBA (Aviation, Digital, Data, Logistics)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
+            <!-- 2. Pharmacy Sciences -->
+            <div class="dept-accordion-item" data-dept="pharmacy">
+              <div class="dept-row-header" onclick="toggleDeptAccordion('pharmacy')">
+                <div class="dept-active-header-left">
+                  <span class="dept-title-text">Pharmacy Sciences</span>
+                  <span class="dept-active-tag"><i class="fa-solid fa-capsules"></i> PCI Approved • RGUHS Affiliated</span>
+                </div>
+                <div class="dept-row-meta">
+                  <span class="dept-meta-badge">3 Programs</span>
+                  <span class="dept-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                </div>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">PUC / +2 Pass (Any Stream)</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,25,000 – ₹2,90,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Bachelor of Business Administration offering modern industry specializations in Aviation Management, Digital Marketing, Data Analysis, E-Commerce, and Supply Chain Logistics.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Program Stream</th><th>1st Yr</th><th>2nd-3rd Yr</th><th>Total</th></tr>
-                <tr><td>BBA (General)</td><td>₹1,00,000</td><td>₹55,000/yr</td><td>₹2,25,000</td></tr>
-                <tr><td>BBA + Aviation Mgmt</td><td>₹1,20,000</td><td>₹55,000/yr</td><td>₹2,45,000</td></tr>
-                <tr><td>BBA + Digital Marketing</td><td>₹1,35,000</td><td>₹70,000/yr</td><td>₹2,90,000</td></tr>
-                <tr><td>BBA + Data Analytics</td><td>₹1,35,000</td><td>₹70,000/yr</td><td>₹2,90,000</td></tr>
-                <tr><td>BBA + Logistics / E-Com</td><td>₹1,35,000</td><td>₹70,000/yr</td><td>₹2,90,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Admission Fee: ₹15,000 across all BBA programs.</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- 11. BCA (Artificial Intelligence, Cyber Security, Cloud, Data) -->
-        <div class="program-card" data-category="management">
-          <span class="program-card-badge">Tech Industry Ready • 3 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/hero-campus-3.webp" alt="BCA Computer Applications">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">BCA (AI, Cyber Security, Cloud, Python)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">PUC / +2 Pass</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,25,000 – ₹2,90,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Bachelor of Computer Applications integrated with trending technology tracks: Artificial Intelligence, Cyber Security, Ethical Hacking, Cloud Computing, Data Analytics, and Python.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Program Stream</th><th>1st Yr</th><th>2nd-3rd Yr</th><th>Total</th></tr>
-                <tr><td>BCA (General)</td><td>₹1,00,000</td><td>₹55,000/yr</td><td>₹2,25,000</td></tr>
-                <tr><td>BCA + AI (Artificial Intel)</td><td>₹1,35,000</td><td>₹70,000/yr</td><td>₹2,90,000</td></tr>
-                <tr><td>BCA + Cyber Security</td><td>₹1,35,000</td><td>₹70,000/yr</td><td>₹2,90,000</td></tr>
-                <tr><td>BCA + Ethical Hacking</td><td>₹1,35,000</td><td>₹70,000/yr</td><td>₹2,90,000</td></tr>
-                <tr><td>BCA + Cloud / Python / Data</td><td>₹1,35,000</td><td>₹70,000/yr</td><td>₹2,90,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Admission Fee: ₹15,000 across all BCA specializations.</div>
-            </div>
-          </div>
-        </div>
+              <div class="dept-accordion-body">
+                <div class="dept-active-layout">
+                  <div class="dept-active-left">
+                    <p class="dept-active-desc">
+                      Cutting-edge pharmaceutical science degree and diploma courses focused on industrial pharmacology, drug discovery, formulation, analysis, and community pharmacy dispensing.
+                    </p>
+                    <ul class="dept-active-highlights">
+                      <li><i class="fa-solid fa-circle-check"></i> High-Tech Analytical &amp; Formulation Labs</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Hospital Pharmacy &amp; Industrial Postings</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Registered Pharmacist Council Licensing</li>
+                    </ul>
+                    <button class="btn-dept-schedule" data-open-modal="feeScheduleModal" onclick="switchFeeTab('pharmacy', this)">
+                      <i class="fa-solid fa-receipt"></i> Full Pharmacy Fee Schedule
+                    </button>
+                  </div>
 
-        <!-- 12. B.Com Professional Commerce Programs -->
-        <div class="program-card" data-category="management">
-          <span class="program-card-badge">Global Accounting Track • 3 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/hero-campus-2.webp" alt="B.Com Commerce">
-          </div>
-          <div class="program-body">
-            <h3 class="program-title">B.Com (ACCA, CMA, Logistics, Fintech)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">PUC / +2 Pass</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,25,000 – ₹2,55,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Career-focused commerce degrees integrated with international credentials: ACCA (UK), US-CMA, Supply Chain Logistics, Digital Transformation, and E-Commerce.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Program Stream</th><th>1st Yr</th><th>2nd-3rd Yr</th><th>Total</th></tr>
-                <tr><td>B.Com (General)</td><td>₹1,00,000</td><td>₹55,000/yr</td><td>₹2,25,000</td></tr>
-                <tr><td>B.Com + ACCA (UK)</td><td>₹1,30,000</td><td>₹55,000/yr</td><td>₹2,55,000</td></tr>
-                <tr><td>B.Com + CMA</td><td>₹1,30,000</td><td>₹55,000/yr</td><td>₹2,55,000</td></tr>
-                <tr><td>B.Com + Logistics &amp; SCM</td><td>₹1,30,000</td><td>₹55,000/yr</td><td>₹2,55,000</td></tr>
-                <tr><td>B.Com + Digital Mktg / E-Com</td><td>₹1,30,000</td><td>₹55,000/yr</td><td>₹2,55,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Admission Fee: ₹15,000 across all B.Com streams.</div>
-            </div>
-          </div>
-        </div>
+                  <div class="dept-active-right">
+                    <div class="dept-courses-list">
 
-        <!-- 13. Pre-University College (PUC) -->
-        <div class="program-card" data-category="puc">
-          <span class="program-card-badge">Karnataka PU Board • 2 Years</span>
-          <div class="program-img-wrap">
-            <img src="assets/images/puc.webp" alt="Pre University College">
+                      <!-- Course 2.1 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Bachelor of Pharmacy (B.Pharm)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 4 Years (8 Semesters)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 with PCB/PCM (45%)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹6,75,000 <small>Incl. Food &amp; Stay</small></span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)">
+                              <span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,60,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,30,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,30,000</td></tr>
+                            <tr><td>4th Year Tuition</td><td>₹1,30,000</td></tr>
+                            <tr class="total-row"><td>Total Package (4 Years)</td><td>₹6,75,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Package includes Food &amp; Accommodation for all 4 years. Approved by PCI New Delhi.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 2.2 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">B.Pharm (Lateral Entry to 2nd Year)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 3 Years (Direct 2nd Yr)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> Pass in D.Pharm (PCI)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹4,95,000 <small>Incl. Food &amp; Stay</small></span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)">
+                              <span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹20,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,25,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr class="total-row"><td>Total Package (3 Years)</td><td>₹4,95,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Direct 2nd year entry for D.Pharm diploma holders. Includes Food &amp; Stay.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 2.3 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Diploma in Pharmacy (D.Pharm)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 with PCB/PCM (40%)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹1,75,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)">
+                              <span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹20,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹40,000</td></tr>
+                            <tr class="total-row"><td>Total Package (2 Years)</td><td>₹1,75,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Board of Examining Authority &amp; PCI approved professional pharmacy diploma.</div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Paramedical & Allied Health -->
+            <div class="dept-accordion-item" data-dept="paramedical">
+              <div class="dept-row-header" onclick="toggleDeptAccordion('paramedical')">
+                <div class="dept-active-header-left">
+                  <span class="dept-title-text">Paramedical &amp; Allied Health</span>
+                  <span class="dept-active-tag"><i class="fa-solid fa-stethoscope"></i> Paramedical Board Karnataka</span>
+                </div>
+                <div class="dept-row-meta">
+                  <span class="dept-meta-badge">5 Diplomas</span>
+                  <span class="dept-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                </div>
+              </div>
+
+              <div class="dept-accordion-body">
+                <div class="dept-active-layout">
+                  <div class="dept-active-left">
+                    <p class="dept-active-desc">
+                      Clinical hospital diplomas focused on high-demand technical diagnostic services: clinical laboratories, dialysis technology, medical radiology, and OT anesthesia support.
+                    </p>
+                    <ul class="dept-active-highlights">
+                      <li><i class="fa-solid fa-circle-check"></i> Hands-on Diagnostic Instrumentation</li>
+                      <li><i class="fa-solid fa-circle-check"></i> 100% Hospital Allied Health Placement</li>
+                      <li><i class="fa-solid fa-circle-check"></i> PMB Karnataka Recognized Certifications</li>
+                    </ul>
+                    <button class="btn-dept-schedule" data-open-modal="feeScheduleModal" onclick="switchFeeTab('paramedical', this)">
+                      <i class="fa-solid fa-receipt"></i> Full Paramedical Fee Table
+                    </button>
+                  </div>
+
+                  <div class="dept-active-right">
+                    <div class="dept-courses-list">
+                      
+                      <!-- Course 3.1 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Medical Laboratory Technology (DMLT)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 to 3 Years</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th / 12th Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,30,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹15,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr class="total-row"><td>Total Package</td><td>₹2,30,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> 3 Years for 10th / 12th (Arts &amp; Commerce); 2 Years for 12th Science.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 3.2 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Dialysis Technology (DDT)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 to 3 Years</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th / 12th Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,30,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹15,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr class="total-row"><td>Total Package</td><td>₹2,30,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Clinical posting in advanced nephrology and hemodialysis centers.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 3.3 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Medical Imaging Technology / X-Ray (DMIT)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 to 3 Years</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th / 12th Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,30,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹15,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr class="total-row"><td>Total Package</td><td>₹2,30,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Hands-on training on digital X-Ray, CT Scan, and MRI instrumentation.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 3.4 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Health Inspector (DHI)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 to 3 Years</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th / 12th Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,30,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹15,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr class="total-row"><td>Total Package</td><td>₹2,30,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Public health administration, sanitation, and epidemiology surveillance.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 3.5 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Operation Theatre &amp; Anaesthesia Tech (DOT &amp; AT)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 to 3 Years</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th / 12th Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,30,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹15,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,15,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr class="total-row"><td>Total Package</td><td>₹2,30,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Surgical suite management, anesthesia workstation calibration, and critical care assist.</div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Engineering & Technology -->
+            <div class="dept-accordion-item" data-dept="engineering">
+              <div class="dept-row-header" onclick="toggleDeptAccordion('engineering')">
+                <div class="dept-active-header-left">
+                  <span class="dept-title-text">Engineering &amp; Technology</span>
+                  <span class="dept-active-tag"><i class="fa-solid fa-laptop-code"></i> AICTE Approved • VTU Affiliated</span>
+                </div>
+                <div class="dept-row-meta">
+                  <span class="dept-meta-badge">5 BE Streams</span>
+                  <span class="dept-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                </div>
+              </div>
+
+              <div class="dept-accordion-body">
+                <div class="dept-active-layout">
+                  <div class="dept-active-left">
+                    <p class="dept-active-desc">
+                      Four-year Bachelor of Engineering programs built on high-performance cloud infrastructure, artificial intelligence, data engineering, and modern electronic circuits.
+                    </p>
+                    <ul class="dept-active-highlights">
+                      <li><i class="fa-solid fa-circle-check"></i> AI/ML &amp; Data Science Specialized Labs</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Industry Hackathons &amp; Patent Filing Cell</li>
+                      <li><i class="fa-solid fa-circle-check"></i> High-Tier Campus Placement Drives</li>
+                    </ul>
+                    <button class="btn-dept-schedule" data-open-modal="feeScheduleModal" onclick="switchFeeTab('engineering', this)">
+                      <i class="fa-solid fa-receipt"></i> Full Engineering Fee Table
+                    </button>
+                  </div>
+
+                  <div class="dept-active-right">
+                    <div class="dept-courses-list">
+                      
+                      <!-- Course 4.1 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">BE Computer Science &amp; Engineering (CSE)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 4 Years (8 Sems)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 with PCM</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹7,75,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Year / Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee (One-Time)</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,25,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr><td>4th Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr class="total-row"><td>Total Fee Package</td><td>₹7,75,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Full software engineering, algorithms, cloud architecture, and competitive programming.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 4.2 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">BE CSE – AI &amp; Machine Learning (AI&amp;ML)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 4 Years (8 Sems)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 with PCM</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹7,95,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Year / Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee (One-Time)</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,45,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr><td>4th Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr class="total-row"><td>Total Fee Package</td><td>₹7,95,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Neural networks, deep learning, computer vision, and generative AI systems.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 4.3 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">BE CSE – AI &amp; Data Science (AI&amp;DS)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 4 Years (8 Sems)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 with PCM</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹7,85,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Year / Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee (One-Time)</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,35,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr><td>4th Year Tuition</td><td>₹1,75,000</td></tr>
+                            <tr class="total-row"><td>Total Fee Package</td><td>₹7,85,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Big data pipelines, statistical predictive modeling, and scalable database engineering.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 4.4 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">BE Electronics &amp; Communication Engineering (ECE)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 4 Years (8 Sems)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 with PCM</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹6,25,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Year / Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee (One-Time)</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,25,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr><td>4th Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr class="total-row"><td>Total Fee Package</td><td>₹6,25,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Embedded systems, VLSI design, IoT sensors, and wireless communication protocols.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 4.5 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">BE Information Science &amp; Engineering (ISE)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 4 Years (8 Sems)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 with PCM</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹6,15,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Year / Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee (One-Time)</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,15,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr><td>3rd Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr><td>4th Year Tuition</td><td>₹1,25,000</td></tr>
+                            <tr class="total-row"><td>Total Fee Package</td><td>₹6,15,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Enterprise information systems, cybersecurity, software QA, and cloud DevOps.</div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Management & MBA Programs -->
+            <div class="dept-accordion-item" data-dept="mba">
+              <div class="dept-row-header" onclick="toggleDeptAccordion('mba')">
+                <div class="dept-active-header-left">
+                  <span class="dept-title-text">Management (MBA Programs)</span>
+                  <span class="dept-active-tag"><i class="fa-solid fa-briefcase"></i> AICTE Approved • Bangalore University</span>
+                </div>
+                <div class="dept-row-meta">
+                  <span class="dept-meta-badge">2 Programs</span>
+                  <span class="dept-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                </div>
+              </div>
+
+              <div class="dept-accordion-body">
+                <div class="dept-active-layout">
+                  <div class="dept-active-left">
+                    <p class="dept-active-desc">
+                      Postgraduate Master of Business Administration programs featuring dual specializations and dedicated healthcare administration tracks with direct hospital leadership immersion.
+                    </p>
+                    <ul class="dept-active-highlights">
+                      <li><i class="fa-solid fa-circle-check"></i> Finance, Marketing, HR &amp; Business Analytics</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Multi-Hospital Executive Postings</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Industry Leadership Mentorship &amp; Placement</li>
+                    </ul>
+                    <button class="btn-dept-schedule" data-open-modal="feeScheduleModal" onclick="switchFeeTab('management', this)">
+                      <i class="fa-solid fa-receipt"></i> Full MBA Fee Table
+                    </button>
+                  </div>
+
+                  <div class="dept-active-right">
+                    <div class="dept-courses-list">
+                      
+                      <!-- Course 5.1 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Master of Business Administration (MBA - Dual Specialization)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years (4 Sems)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> Any Degree (min 50%)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹3,95,000 – ₹4,35,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>MBA Track</th><th>Year 1</th><th>Year 2</th><th>Total Fee</th></tr>
+                            <tr><td>MBA Core (Dual Specialization)</td><td>₹2,00,000</td><td>₹1,95,000</td><td>₹3,95,000</td></tr>
+                            <tr><td>MBA Global / Business Analytics</td><td>₹2,25,000</td><td>₹2,10,000</td><td>₹4,35,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Specializations: Finance, Marketing, Human Resource Management &amp; Analytics.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 5.2 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">MBA in Healthcare &amp; Hospital Administration (MHA)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> Any Degree (MBBS, B.Sc, BBA)</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹4,50,000 <small>Hospital Postings</small></span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Fee Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fees</td><td>₹25,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹2,25,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹2,00,000</td></tr>
+                            <tr class="total-row"><td>Total Package (2 Years)</td><td>₹4,50,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Clinical hospital administrative postings, NABH/JCI accreditations, and healthcare analytics.</div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Commerce & Computer Applications (UG) -->
+            <div class="dept-accordion-item" data-dept="management">
+              <div class="dept-row-header" onclick="toggleDeptAccordion('management')">
+                <div class="dept-active-header-left">
+                  <span class="dept-title-text">Commerce &amp; Computer Applications (UG)</span>
+                  <span class="dept-active-tag"><i class="fa-solid fa-chart-pie"></i> Bangalore University Affiliated</span>
+                </div>
+                <div class="dept-row-meta">
+                  <span class="dept-meta-badge">3 Degrees (21 Tracks)</span>
+                  <span class="dept-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                </div>
+              </div>
+
+              <div class="dept-accordion-body">
+                <div class="dept-active-layout">
+                  <div class="dept-active-left">
+                    <p class="dept-active-desc">
+                      Three-year undergraduate professional degrees integrated with global credentials (ACCA UK, CMA USA), AI computing, cybersecurity, logistics, and digital transformation.
+                    </p>
+                    <ul class="dept-active-highlights">
+                      <li><i class="fa-solid fa-circle-check"></i> ACCA &amp; CMA Embedded International Tracks</li>
+                      <li><i class="fa-solid fa-circle-check"></i> AI, Cloud, Python &amp; Cyber Security Labs</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Aviation &amp; Supply Chain Industry Co-Ops</li>
+                    </ul>
+                    <button class="btn-dept-schedule" data-open-modal="feeScheduleModal" onclick="switchFeeTab('management', this)">
+                      <i class="fa-solid fa-receipt"></i> Full UG Fee Table
+                    </button>
+                  </div>
+
+                  <div class="dept-active-right">
+                    <div class="dept-courses-list">
+                      
+                      <!-- Course 6.1 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Bachelor of Business Administration (BBA)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 3 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 / PUC Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,25,000 – ₹2,90,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Stream Track</th><th>Admission</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Total</th></tr>
+                            <tr><td>BBA Regular</td><td>₹15,000</td><td>₹1,00,000</td><td>₹55,000</td><td>₹55,000</td><td>₹2,25,000</td></tr>
+                            <tr><td>BBA + Aviation Management</td><td>₹15,000</td><td>₹1,20,000</td><td>₹55,000</td><td>₹55,000</td><td>₹2,45,000</td></tr>
+                            <tr><td>BBA + Digital Marketing</td><td>₹15,000</td><td>₹1,35,000</td><td>₹70,000</td><td>₹70,000</td><td>₹2,90,000</td></tr>
+                            <tr><td>BBA + Data Analysis / Ecommerce / Logistics</td><td>₹15,000</td><td>₹1,35,000</td><td>₹70,000</td><td>₹70,000</td><td>₹2,90,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> High industry engagement across airlines, digital agencies, and supply chain hubs.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 6.2 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Bachelor of Computer Applications (BCA)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 3 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 / PUC Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,25,000 – ₹2,90,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>BCA Specialization</th><th>Admission</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Total</th></tr>
+                            <tr><td>BCA Regular</td><td>₹15,000</td><td>₹1,00,000</td><td>₹55,000</td><td>₹55,000</td><td>₹2,25,000</td></tr>
+                            <tr><td>BCA + Artificial Intelligence (AI)</td><td>₹15,000</td><td>₹1,35,000</td><td>₹70,000</td><td>₹70,000</td><td>₹2,90,000</td></tr>
+                            <tr><td>BCA + Cyber Security / Ethical Hacking</td><td>₹15,000</td><td>₹1,35,000</td><td>₹70,000</td><td>₹70,000</td><td>₹2,90,000</td></tr>
+                            <tr><td>BCA + Cloud Computing / Python / Data Analytics</td><td>₹15,000</td><td>₹1,35,000</td><td>₹70,000</td><td>₹70,000</td><td>₹2,90,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Includes practical programming labs, live server deployments, and capstone software projects.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 6.3 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">Bachelor of Commerce (B.Com)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 3 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10+2 / PUC Any Stream</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,25,000 – ₹2,55,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>B.Com Stream</th><th>Admission</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Total</th></tr>
+                            <tr><td>B.Com Regular</td><td>₹15,000</td><td>₹1,00,000</td><td>₹55,000</td><td>₹55,000</td><td>₹2,25,000</td></tr>
+                            <tr><td>B.Com + ACCA (UK Certification)</td><td>₹15,000</td><td>₹1,30,000</td><td>₹55,000</td><td>₹55,000</td><td>₹2,55,000</td></tr>
+                            <tr><td>B.Com + CMA (USA Certification)</td><td>₹15,000</td><td>₹1,30,000</td><td>₹55,000</td><td>₹55,000</td><td>₹2,55,000</td></tr>
+                            <tr><td>B.Com + Logistics &amp; SCM / Digital Marketing</td><td>₹15,000</td><td>₹1,30,000</td><td>₹55,000</td><td>₹55,000</td><td>₹2,55,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Integrated coaching for globally recognized ACCA &amp; CMA accounting exemptions.</div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Pre-University College (PUC) -->
+            <div class="dept-accordion-item" data-dept="puc">
+              <div class="dept-row-header" onclick="toggleDeptAccordion('puc')">
+                <div class="dept-active-header-left">
+                  <span class="dept-title-text">Pre-University College (PUC Science)</span>
+                  <span class="dept-active-tag"><i class="fa-solid fa-graduation-cap"></i> Karnataka PU Board</span>
+                </div>
+                <div class="dept-row-meta">
+                  <span class="dept-meta-badge">4 Streams</span>
+                  <span class="dept-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                </div>
+              </div>
+
+              <div class="dept-accordion-body">
+                <div class="dept-active-layout">
+                  <div class="dept-active-left">
+                    <p class="dept-active-desc">
+                      Two-year Pre-University Science curriculum with integrated daily preparation for NEET, IIT-JEE, and KCET competitive tests, mentored by proven senior faculty.
+                    </p>
+                    <ul class="dept-active-highlights">
+                      <li><i class="fa-solid fa-circle-check"></i> Integrated Daily NEET &amp; JEE Problem-Solving</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Physics, Chemistry &amp; Biology Practical Labs</li>
+                      <li><i class="fa-solid fa-circle-check"></i> Consistent State Board Distinction Records</li>
+                    </ul>
+                    <button class="btn-dept-schedule" data-open-modal="feeScheduleModal" onclick="switchFeeTab('puc', this)">
+                      <i class="fa-solid fa-receipt"></i> Full PUC Fee Table
+                    </button>
+                  </div>
+
+                  <div class="dept-active-right">
+                    <div class="dept-courses-list">
+                      
+                      <!-- Course 7.1 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">PU Science (PCMC &amp; PCMB Regular)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th Standard / SSLC Pass</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹1,20,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee</td><td>₹10,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹60,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹50,000</td></tr>
+                            <tr class="total-row"><td>Total Fee</td><td>₹1,20,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Karnataka Pre-University Board approved science stream.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 7.2 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">PU + K-CET Integrated (PCMC &amp; PCMB)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th Standard / SSLC Pass</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹2,10,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee</td><td>₹10,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,00,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,00,000</td></tr>
+                            <tr class="total-row"><td>Total Fee</td><td>₹2,10,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Intensive coaching for Karnataka Common Entrance Test engineering &amp; pharma seats.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 7.3 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">PU + NEET Integrated (PCMB Medical)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th Standard / SSLC Pass</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹3,10,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee</td><td>₹10,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,50,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,50,000</td></tr>
+                            <tr class="total-row"><td>Total Fee</td><td>₹3,10,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> Comprehensive medical entrance coaching with weekly mock testing &amp; analysis.</div>
+                        </div>
+                      </div>
+
+                      <!-- Course 7.4 -->
+                      <div class="dept-course-entry">
+                        <div class="course-entry-header">
+                          <div class="course-entry-left">
+                            <h4 class="course-entry-name">PU + IIT-JEE Integrated (PCMC Engineering)</h4>
+                            <div class="course-entry-meta">
+                              <span><i class="fa-regular fa-clock"></i> 2 Years Full-Time</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span><i class="fa-solid fa-user-check"></i> 10th Standard / SSLC Pass</span>
+                              <span class="meta-sep">&bull;</span>
+                              <span class="course-entry-fee">₹3,10,000</span>
+                            </div>
+                          </div>
+                          <div class="course-entry-actions">
+                            <button class="btn-entry-apply" data-open-modal="admissionModal">Apply Now</button>
+                            <button class="btn-entry-fee" onclick="toggleCourseDrawer(this)"><span>Fee Details</span> <i class="fa-solid fa-chevron-down"></i></button>
+                          </div>
+                        </div>
+                        <div class="course-entry-drawer">
+                          <table class="oxford-fee-table">
+                            <tr><th>Component</th><th>Amount</th></tr>
+                            <tr><td>Admission Fee</td><td>₹10,000</td></tr>
+                            <tr><td>1st Year Tuition</td><td>₹1,50,000</td></tr>
+                            <tr><td>2nd Year Tuition</td><td>₹1,50,000</td></tr>
+                            <tr class="total-row"><td>Total Fee</td><td>₹3,10,000</td></tr>
+                          </table>
+                          <div class="oxford-fee-note"><i class="fa-solid fa-circle-check"></i> National level engineering entrance coaching with conceptual problem banks.</div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
-          <div class="program-body">
-            <h3 class="program-title">PUC Science (NEET / IIT-JEE / KCET)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
-              </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10th Standard / SSLC Pass</span>
-              </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹1,20,000 – ₹3,10,000</span>
-              </div>
-            </div>
-            <p class="program-desc">
-              Rigorous Karnataka Pre-University Science curriculum (PCMB / PCMC) combined with integrated daily coaching for medical (NEET) and engineering (IIT-JEE / KCET) entrance tests.
-            </p>
-            <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
-              <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
-                <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
-              </button>
-            </div>
-            <div class="program-fee-drawer">
-              <table class="mini-fee-table">
-                <tr><th>Batch / Stream</th><th>1st Yr</th><th>2nd Yr</th><th>Total</th></tr>
-                <tr><td>PU Science (PCMC &amp; PCMB)</td><td>₹60,000</td><td>₹50,000</td><td>₹1,20,000</td></tr>
-                <tr><td>PU + K-CET Integrated</td><td>₹1,00,000</td><td>₹1,00,000</td><td>₹2,10,000</td></tr>
-                <tr><td>PU + NEET Integrated (PCMB)</td><td>₹1,50,000</td><td>₹1,50,000</td><td>₹3,10,000</td></tr>
-                <tr><td>PU + IIT-JEE Integrated (PCMC)</td><td>₹1,50,000</td><td>₹1,50,000</td><td>₹3,10,000</td></tr>
-              </table>
-              <div class="mini-fee-note"><i class="fa-solid fa-circle-info"></i> Admission Fee: ₹10,000 across all PU College streams.</div>
-            </div>
-          </div>
-        </div>
+        </main>
+
       </div>
     </div>
   </section>
+
 
   <!-- ==========================================================================
        WHY CHOOSE BANASWADI GROUP OF INSTITUTIONS (Kristu Jayanti 6-Feature Grid)
