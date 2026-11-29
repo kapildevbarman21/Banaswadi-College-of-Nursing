@@ -236,33 +236,28 @@ function initProgramFilters() {
 
       cards.forEach(card => {
         const category = card.getAttribute('data-category');
-        const match = (filter === 'all' || category === filter);
+        const match = (filter === 'all' || category === filter || (filter === 'management' && category === 'mba'));
 
         if (match) {
           card.style.display = 'flex';
           card.style.opacity = '0';
-          card.style.transform = 'translateY(16px)';
-          card.style.transition = 'opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)';
+          card.style.transform = 'perspective(1200px) rotateX(8deg) translateY(24px) scale(0.95)';
+          card.style.transition = 'opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
 
-          const delay = visibleIndex * 35;
+          const delay = visibleIndex * 50;
           visibleIndex++;
 
           setTimeout(() => {
             card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-            setTimeout(() => {
-              if (card.style.opacity === '1') {
-                card.style.transform = '';
-              }
-            }, 360);
+            card.style.transform = 'perspective(1200px) rotateX(0deg) translateY(0) scale(1)';
           }, delay);
         } else {
           card.style.opacity = '0';
-          card.style.transform = 'translateY(12px)';
-          card.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+          card.style.transform = 'perspective(1200px) translateY(18px) scale(0.94)';
+          card.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
           setTimeout(() => {
             card.style.display = 'none';
-          }, 200);
+          }, 220);
         }
       });
     });
