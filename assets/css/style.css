@@ -4497,8 +4497,7 @@ html.lenis, html.lenis body {
 
 .hero-center-content {
   pointer-events: auto;
-  max-width: 1300px;
-  width: 100%;
+  max-width: 900px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4533,12 +4532,11 @@ html.lenis, html.lenis body {
 .hero-rotator-headline-wrap {
   position: relative;
   width: 100%;
-  min-height: clamp(4.5rem, 10vw, 7.5rem);
+  min-height: clamp(4rem, 9vw, 6.5rem);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0;
-  perspective: 1200px;
 }
 
 .hero-rotator-headline {
@@ -4558,77 +4556,25 @@ html.lenis, html.lenis body {
 .rotator-text {
   position: absolute;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
+  transform: translateX(-50%) translateY(24px);
+  opacity: 0;
+  pointer-events: none;
   white-space: nowrap;
   color: #ffffff;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.9), 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 50px rgba(7, 26, 54, 0.8);
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: visibility 0s 0.6s, opacity 0.3s ease;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(7, 26, 54, 0.9);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
 }
 
 .rotator-text.active {
+  transform: translateX(-50%) translateY(0);
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
-  transition: visibility 0s 0s, opacity 0.3s ease;
 }
 
 .rotator-text.leaving {
-  opacity: 1;
-  visibility: visible;
+  transform: translateX(-50%) translateY(-24px);
+  opacity: 0;
   pointer-events: none;
-}
-
-/* Motion-Primitives 3D TextRoll character wrappers */
-.roll-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.roll-word + .roll-word {
-  margin-left: 0.28em;
-}
-
-.roll-char-box {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  line-height: 1.15;
-  perspective: 1000px;
-}
-
-.roll-char {
-  display: inline-block;
-  transform: translateY(115%) rotateX(-75deg);
-  opacity: 0;
-  transform-origin: center bottom;
-  backface-visibility: hidden;
-  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
-  will-change: transform, opacity;
-}
-
-.rotator-text.active .roll-char {
-  transform: translateY(0%) rotateX(0deg);
-  opacity: 1;
-}
-
-.rotator-text.leaving .roll-char {
-  transform: translateY(-115%) rotateX(75deg);
-  opacity: 0;
-  transform-origin: center top;
-}
-
-.roll-char.dot-accent {
-  color: #4ade80;
-  text-shadow: 0 0 20px rgba(74, 222, 128, 0.85);
 }
 
 .dot-accent {
@@ -4696,15 +4642,11 @@ html.lenis, html.lenis body {
 
 @media (max-width: 768px) {
   .hero-rotator-headline {
-    font-size: clamp(2.2rem, 8.5vw, 3.8rem);
+    font-size: clamp(3.4rem, 8.2vw, 6rem);
     letter-spacing: -0.6px;
   }
   .hero-rotator-headline-wrap {
-    min-height: clamp(3.2rem, 9vw, 4.8rem);
-  }
-  .rotator-text {
-    white-space: normal;
-    width: 100%;
+    min-height: clamp(2.8rem, 9vw, 3.8rem);
   }
   .hero-rotator-sub {
     font-size: 0.9rem;
