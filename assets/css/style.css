@@ -129,7 +129,7 @@ button, input, select, textarea {
   background: #071a36;
   color: rgba(255, 255, 255, 0.9);
   font-size: 0.75rem;
-  border-bottom: 1px solid rgba(229, 183, 59, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   z-index: 50;
   letter-spacing: 0.3px;
@@ -291,7 +291,7 @@ button, input, select, textarea {
   position: sticky;
   top: 0;
   z-index: 1000;
-  border-bottom: 2.5px solid #e5b73b;
+  border-bottom: none;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
   transition: all var(--transition-normal);
   backdrop-filter: blur(10px);
