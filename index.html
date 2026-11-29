@@ -423,65 +423,88 @@
        ========================================================================== -->
   <section class="section-padding" id="programs">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-book-open"></i> Academic Offerings</span>
-        <h2 class="section-title">Explore Our Courses</h2>
-        <p class="section-subtitle programs-subtitle">
+      <div class="academic-header-wrap">
+        <div class="academic-badge-wrap">
+          <span class="academic-kicker-tag"><i class="fa-solid fa-graduation-cap"></i> Academic Offerings 2027–2028</span>
+          <span class="academic-counter-chip"><i class="fa-solid fa-layer-group"></i> 15 Accredited Programs</span>
+        </div>
+        <h2 class="academic-title">Explore Our Courses</h2>
+        <p class="programs-subtitle">
           Approved by INC, KSNC, PCI, AICTE &amp; State Boards, affiliated to RGUHS &amp; Bangalore University. Delivering clinical rigor, high-demand industry specializations, and complete fee transparency across healthcare, technology, and management.
         </p>
+        <div class="statutory-trust-bar">
+          <div class="trust-chip"><i class="fa-solid fa-building-columns"></i> Affiliated to RGUHS &amp; BU</div>
+          <div class="trust-chip"><i class="fa-solid fa-shield-halved"></i> INC &amp; KSNC Approved Nursing</div>
+          <div class="trust-chip"><i class="fa-solid fa-capsules"></i> PCI Recognized Pharmacy</div>
+          <div class="trust-chip"><i class="fa-solid fa-microchip"></i> AICTE &amp; VTU Aligned Engineering</div>
+          <div class="trust-chip trust-chip-gold"><i class="fa-solid fa-file-shield"></i> 100% Fee Transparency</div>
+        </div>
       </div>
 
-      <!-- Category Filter Tabs & Master Fee Schedule CTA -->
-      <div class="programs-filter-wrapper">
+      <!-- Category Filter Navigation & Fee Transparency Hub -->
+      <div class="programs-control-hub">
         <div class="programs-filter-tabs">
-          <button class="filter-btn active" data-filter="all">All Programs</button>
-          <button class="filter-btn" data-filter="nursing">Nursing</button>
-          <button class="filter-btn" data-filter="pharmacy">Pharmacy</button>
-          <button class="filter-btn" data-filter="paramedical">Paramedical</button>
-          <button class="filter-btn" data-filter="engineering">Engineering</button>
-          <button class="filter-btn" data-filter="mba">MBA Programs</button>
-          <button class="filter-btn" data-filter="management">Management &amp; IT</button>
-          <button class="filter-btn" data-filter="puc">PU College</button>
+          <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> All Programs <span class="filter-count">15</span></button>
+          <button class="filter-btn" data-filter="nursing"><i class="fa-solid fa-heart-pulse"></i> Nursing <span class="filter-count">4</span></button>
+          <button class="filter-btn" data-filter="pharmacy"><i class="fa-solid fa-pills"></i> Pharmacy <span class="filter-count">3</span></button>
+          <button class="filter-btn" data-filter="paramedical"><i class="fa-solid fa-stethoscope"></i> Paramedical <span class="filter-count">1</span></button>
+          <button class="filter-btn" data-filter="engineering"><i class="fa-solid fa-laptop-code"></i> Engineering <span class="filter-count">1</span></button>
+          <button class="filter-btn" data-filter="mba"><i class="fa-solid fa-briefcase"></i> MBA Programs <span class="filter-count">2</span></button>
+          <button class="filter-btn" data-filter="management"><i class="fa-solid fa-chart-pie"></i> Management &amp; IT <span class="filter-count">3</span></button>
+          <button class="filter-btn" data-filter="puc"><i class="fa-solid fa-school"></i> PU College <span class="filter-count">1</span></button>
         </div>
-        <button class="btn-schedule-trigger" data-open-modal="feeScheduleModal">
-          <i class="fa-solid fa-file-invoice-dollar"></i> View Official Fee Brochure
-        </button>
+
+        <div class="fee-transparency-bar">
+          <div class="fee-transparency-left">
+            <div class="transparency-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+            <div class="transparency-text">
+              <span class="transparency-title">Official Statutory Fee Schedule (2027–28)</span>
+              <span class="transparency-sub">Zero hidden charges • 100% transparent fee breakdowns across all disciplines as per statutory board circulars.</span>
+            </div>
+          </div>
+          <button class="btn-schedule-trigger-luxury" data-open-modal="feeScheduleModal">
+            <span>View Official Fee Brochure</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Programs Grid -->
       <div class="programs-grid">
-        <!-- 1. B.Sc. Nursing -->
-        <div class="program-card" data-category="nursing">
+        <!-- 1. B.Sc. Nursing (Basic) -->
+        <div class="program-card theme-nursing" data-category="nursing">
           <span class="program-card-badge">INC &amp; KSNC Approved</span>
           <div class="program-img-wrap">
-            <img src="assets/images/clinical-training.jpg" alt="B.Sc Nursing">
+            <img src="assets/images/clinical-training.jpg" alt="B.Sc Nursing Clinical Training" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-heart-pulse"></i> Nursing Sciences</span>
             <h3 class="program-title">B.Sc. Nursing (Basic)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">4 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">4 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">+2 / PUC with PCB &amp; 45% pass</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="+2 / PUC with PCB &amp; 45% pass">+2 / PUC (PCB 45%)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹8,50,000 <small>Incl. Food &amp; Stay</small></span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹8,50,000 <span class="tag-inclusive">Food &amp; Stay</span></span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">RGUHS Bengaluru</span>
               </div>
             </div>
-            <p class="program-desc">
-              Comprehensive 4-year degree preparing professional nurses with in-depth clinical postings in 1000+ bed hospitals, anatomy &amp; simulation labs, and global licensure (NCLEX/OET) readiness.
-            </p>
+            <p class="program-desc">Comprehensive 4-year degree preparing professional nurses with in-depth clinical postings in 1000+ bed hospitals, anatomy &amp; simulation labs, and global licensure (NCLEX/OET) readiness.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
             </div>
-            <!-- Fee Schedule Drawer -->
             <div class="program-fee-drawer">
               <table class="mini-fee-table">
                 <tr><th>Fee Component</th><th>Amount</th></tr>
@@ -497,33 +520,36 @@
           </div>
         </div>
 
-        <!-- 2. General Nursing & Midwifery (GNM) -->
-        <div class="program-card" data-category="nursing">
+        <!-- 2. General Nursing &amp; Midwifery (GNM) -->
+        <div class="program-card theme-nursing" data-category="nursing">
           <span class="program-card-badge">KSNC &amp; INC Recognized</span>
           <div class="program-img-wrap">
-            <img src="assets/images/sim-lab.jpg" alt="GNM Diploma">
+            <img src="assets/images/sim-lab.jpg" alt="GNM Diploma Clinical Training" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-heart-pulse"></i> Nursing Sciences</span>
             <h3 class="program-title">General Nursing &amp; Midwifery (GNM)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">3 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">+2 / PUC (Any Stream, 40%)</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="+2 / PUC (Any Stream, 40%)">+2 / PUC (Any Stream 40%)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹3,95,000 <small>Incl. Food &amp; Stay</small></span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹3,95,000 <span class="tag-inclusive">Food &amp; Stay</span></span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">KSDNEB Karnataka</span>
               </div>
             </div>
-            <p class="program-desc">
-              Practically oriented 3-year clinical diploma focusing on core bedside nursing fundamentals, maternal &amp; child health, emergency triage, and immediate hospital employability.
-            </p>
+            <p class="program-desc">Practically oriented 3-year clinical diploma focusing on core bedside nursing fundamentals, maternal &amp; child health, emergency triage, and immediate hospital employability.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -542,33 +568,36 @@
           </div>
         </div>
 
-        <!-- 3. Post Basic B.Sc. Nursing -->
-        <div class="program-card" data-category="nursing">
+        <!-- 3. Post Basic B.Sc. Nursing (P.B.B.Sc) -->
+        <div class="program-card theme-nursing" data-category="nursing">
           <span class="program-card-badge">RGUHS Affiliated</span>
           <div class="program-img-wrap">
-            <img src="assets/images/hero-1.webp" alt="Post Basic B.Sc Nursing">
+            <img src="assets/images/hero-1.webp" alt="Post Basic Nursing" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-heart-pulse"></i> Nursing Sciences</span>
             <h3 class="program-title">Post Basic B.Sc. Nursing (P.B.B.Sc)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">2 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">GNM Qualified (Registered RN/RM)</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="GNM Qualified (Registered RN/RM)">GNM Pass (RN/RM)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,50,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹2,50,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">RGUHS Bengaluru</span>
               </div>
             </div>
-            <p class="program-desc">
-              Fast-track 2-year bachelor program tailored for registered diploma nurses aiming to elevate their academic qualifications to a B.Sc. degree, opening nursing leadership and overseas migration.
-            </p>
+            <p class="program-desc">Bridge program for registered GNM nurses to advance clinical competencies, upgrade qualifications to a university bachelor's degree, and qualify for overseas licensure.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -586,32 +615,35 @@
         </div>
 
         <!-- 4. M.Sc. Nursing (5 Specialties) -->
-        <div class="program-card" data-category="nursing">
+        <div class="program-card theme-nursing" data-category="nursing">
           <span class="program-card-badge">Postgraduate Specialization</span>
           <div class="program-img-wrap">
-            <img src="assets/images/anatomy-lab.jpg" alt="M.Sc Nursing">
+            <img src="assets/images/anatomy-lab.jpg" alt="M.Sc Nursing Research" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-heart-pulse"></i> Nursing Sciences</span>
             <h3 class="program-title">M.Sc. Nursing (5 Specialties)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">2 Years Postgraduate</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">B.Sc. / P.B.B.Sc. Nursing Pass</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="B.Sc. / P.B.B.Sc. Nursing Pass">B.Sc / P.B.B.Sc Nursing</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,20,000 – ₹3,00,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹2,20,000 – ₹3,00,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">RGUHS Bengaluru</span>
               </div>
             </div>
-            <p class="program-desc">
-              Advanced master’s developing nurse specialists, educators, and clinical researchers in 5 disciplines: Medical Surgical, OBG, Paediatrics, Psychiatry, and Community Health.
-            </p>
+            <p class="program-desc">Master of Science in Nursing offering advanced clinical specializations in Med-Surg, OBG, Pediatrics, Psychiatry, and Community Health with hospital mentorship.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -631,32 +663,35 @@
         </div>
 
         <!-- 5. Bachelor of Pharmacy (B.Pharm) -->
-        <div class="program-card" data-category="pharmacy">
+        <div class="program-card theme-pharmacy" data-category="pharmacy">
           <span class="program-card-badge">PCI Approved • 4 Years</span>
           <div class="program-img-wrap">
-            <img src="assets/images/pharmacy.webp" alt="Bachelor of Pharmacy">
+            <img src="assets/images/pharmacy.webp" alt="Bachelor of Pharmacy" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-pills"></i> Pharmacy Sciences</span>
             <h3 class="program-title">Bachelor of Pharmacy (B.Pharm)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">4 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">4 Years (8 Semesters)</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10+2 with PCB or PCM (min 45%)</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="10+2 with PCB or PCM (min 45%)">10+2 PCB/PCM (45%)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹6,75,000 <small>Incl. Food &amp; Stay</small></span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹6,75,000 <span class="tag-inclusive">Food &amp; Stay</span></span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">RGUHS &amp; PCI</span>
               </div>
             </div>
-            <p class="program-desc">
-              Premier pharmaceutical degree covering pharmacology, medicinal chemistry, clinical trial management, drug formulation, and industrial manufacturing technologies.
-            </p>
+            <p class="program-desc">Premier 4-year degree in pharmaceutical formulation, pharmacology, clinical trials, and drug discovery backed by state-of-the-art pharmaceutics and analytical chemistry labs.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -676,33 +711,36 @@
           </div>
         </div>
 
-        <!-- 6. B.Pharm Lateral Entry -->
-        <div class="program-card" data-category="pharmacy">
+        <!-- 6. B.Pharm (Lateral Entry) -->
+        <div class="program-card theme-pharmacy" data-category="pharmacy">
           <span class="program-card-badge">Direct 2nd Year Entry</span>
           <div class="program-img-wrap">
-            <img src="assets/images/pharmacy.webp" alt="B.Pharm Lateral Entry">
+            <img src="assets/images/pharmacy.webp" alt="B.Pharm Lateral Entry" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-pills"></i> Pharmacy Sciences</span>
             <h3 class="program-title">B.Pharm (Lateral Entry)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years (Direct 2nd Yr)</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">3 Years (Direct 2nd Yr)</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">Pass in D.Pharm (PCI Recognized)</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="Pass in D.Pharm (PCI Recognized)">Pass in D.Pharm (PCI)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹4,95,000 <small>Incl. Food &amp; Stay</small></span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹4,95,000 <span class="tag-inclusive">Food &amp; Stay</span></span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">RGUHS &amp; PCI</span>
               </div>
             </div>
-            <p class="program-desc">
-              Direct entry into the second year of Bachelor of Pharmacy for diploma holders in pharmacy, saving one full academic year and accelerating high-level industry placement.
-            </p>
+            <p class="program-desc">Lateral entry pathway for D.Pharm diploma holders allowing direct admission into the second year of B.Pharm to complete their bachelor's degree in 3 years.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -722,32 +760,35 @@
         </div>
 
         <!-- 7. Diploma in Pharmacy (D.Pharm) -->
-        <div class="program-card" data-category="pharmacy">
+        <div class="program-card theme-pharmacy" data-category="pharmacy">
           <span class="program-card-badge">PCI Approved • 2 Years</span>
           <div class="program-img-wrap">
-            <img src="assets/images/nutrition-lab.jpg" alt="Diploma in Pharmacy">
+            <img src="assets/images/nutrition-lab.jpg" alt="Diploma in Pharmacy" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-pills"></i> Pharmacy Sciences</span>
             <h3 class="program-title">Diploma in Pharmacy (D.Pharm)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">2 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10+2 with PCB or PCM (40%)</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="10+2 with PCB or PCM (40%)">10+2 PCB/PCM (40%)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹1,75,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹1,75,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">BEA Karnataka &amp; PCI</span>
               </div>
             </div>
-            <p class="program-desc">
-              Foundational 2-year pharmacy diploma preparing registered pharmacists for retail chemist licensing, hospital dispensary operations, and medical distribution chains.
-            </p>
+            <p class="program-desc">Foundational 2-year pharmacy diploma preparing registered pharmacists for community pharmacy dispensing, hospital drug distribution, and pharmaceutical manufacturing.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -764,33 +805,36 @@
           </div>
         </div>
 
-        <!-- 8. Paramedical Diplomas (5 Specializations) -->
-        <div class="program-card" data-category="paramedical">
+        <!-- 8. Paramedical Sciences (5 Diplomas) -->
+        <div class="program-card theme-paramedical" data-category="paramedical">
           <span class="program-card-badge">Paramedical Board Approved</span>
           <div class="program-img-wrap">
-            <img src="assets/images/paramedical.webp" alt="Paramedical Sciences">
+            <img src="assets/images/paramedical.webp" alt="Paramedical Sciences" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-stethoscope"></i> Allied Healthcare</span>
             <h3 class="program-title">Paramedical Sciences (5 Diplomas)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Yrs (10th/Arts) / 2 Yrs (Science)</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">2 to 3 Years</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Specialties:</span>
-                <span class="val">DMLT, DDT, DMIT, DHI, DOT &amp; AT</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="3 Yrs (10th/Arts) / 2 Yrs (Science)">10th / 12th Any Stream</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,30,000 <small>All 5 Branches</small></span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹2,30,000 <span class="tag-inclusive">All 5 Streams</span></span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">PMB Karnataka</span>
               </div>
             </div>
-            <p class="program-desc">
-              Specialized clinical diagnostic training: DMLT (Lab Tech), DDT (Dialysis), DMIT (Imaging/Radiology), DHI (Health Inspector), and DOT &amp; AT (Operation Theatre &amp; Anaesthesia).
-            </p>
+            <p class="program-desc">Allied healthcare diplomas in high clinical demand: Medical Lab Technology (DMLT), Dialysis Tech (DDT), Medical Imaging (DMIT), Health Inspector (DHI), and OT Technology (DOT &amp; AT).</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -809,33 +853,36 @@
           </div>
         </div>
 
-        <!-- 9. BE / B.Tech Engineering -->
-        <div class="program-card" data-category="engineering">
+        <!-- 9. BE / B.Tech (5 Engineering Streams) -->
+        <div class="program-card theme-engineering" data-category="engineering">
           <span class="program-card-badge">AICTE Approved • 4 Years</span>
           <div class="program-img-wrap">
-            <img src="assets/images/engineering.webp" alt="BE B.Tech Engineering">
+            <img src="assets/images/engineering.webp" alt="Engineering & Technology" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
-            <h3 class="program-title">BE / B.Tech (CSE, AI &amp; ML, AI &amp; DS, ECE, ISE)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">4 Years (8 Semesters)</span>
+            <span class="dept-kicker"><i class="fa-solid fa-laptop-code"></i> Engineering &amp; Tech</span>
+            <h3 class="program-title">BE / B.Tech (5 Engineering Streams)</h3>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">4 Years (8 Semesters)</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10+2 with Physics, Math &amp; Chem</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="10+2 with Physics, Math &amp; Chem">10+2 Physics, Math, Chem</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹6,15,000 – ₹7,95,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹6,15,000 – ₹7,95,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">VTU Belagavi &amp; AICTE</span>
               </div>
             </div>
-            <p class="program-desc">
-              High-impact 4-year engineering degrees in high-demand domains: Computer Science, AI &amp; Machine Learning, AI &amp; Data Science, Electronics &amp; Communication, and Information Science.
-            </p>
+            <p class="program-desc">High-demand engineering programs in Computer Science (CSE), CSE with AI &amp; ML, CSE with AI &amp; Data Science, Electronics &amp; Communication (ECE), and Information Science (ISE).</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -854,33 +901,36 @@
           </div>
         </div>
 
-        <!-- 10. Master of Business Administration (MBA Dual Specialization) -->
-        <div class="program-card" data-category="mba">
+        <!-- 10. Master of Business Administration (MBA) -->
+        <div class="program-card theme-mba" data-category="mba">
           <span class="program-card-badge">AICTE Approved • 2 Years</span>
           <div class="program-img-wrap">
-            <img src="assets/images/mba-course.webp" alt="Master of Business Administration MBA">
+            <img src="assets/images/mba-course.webp" alt="Master of Business Administration" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-briefcase"></i> School of Management</span>
             <h3 class="program-title">Master of Business Administration (MBA)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years (4 Semesters)</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">2 Years (4 Semesters)</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">Graduation (min 50%) + PGCET/KMAT</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="Graduation (min 50%) + PGCET/KMAT">Graduation (min 50%)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹3,95,000 – ₹4,35,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹3,95,000 – ₹4,35,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">Bangalore University</span>
               </div>
             </div>
-            <p class="program-desc">
-              Premier 2-year postgraduate management program offering Dual Specializations in Finance, Human Resources, Marketing, Business Analytics, and Logistics &amp; Supply Chain Management.
-            </p>
+            <p class="program-desc">Dual specialization MBA in Finance, Marketing, Human Resource Management, and Business Analytics with corporate live-projects, executive mentorship, and placement drives.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -898,33 +948,36 @@
           </div>
         </div>
 
-        <!-- 11. MBA in Healthcare & Hospital Administration -->
-        <div class="program-card" data-category="mba">
-          <span class="program-card-badge">Hospital Industry Track • 2 Years</span>
+        <!-- 11. MBA in Hospital Administration (MHA) -->
+        <div class="program-card theme-mba" data-category="mba">
+          <span class="program-card-badge">Hospital Industry Track</span>
           <div class="program-img-wrap">
-            <img src="assets/images/campus-building.jpg" alt="MBA Hospital Administration">
+            <img src="assets/images/campus-building.jpg" alt="MBA Hospital Administration" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
-            <h3 class="program-title">MBA in Healthcare &amp; Hospital Administration</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
+            <span class="dept-kicker"><i class="fa-solid fa-hospital-user"></i> Healthcare Leadership</span>
+            <h3 class="program-title">MBA in Hospital Administration (MHA)</h3>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">2 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">Any Bachelor's Degree (min 50%)</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="Any Bachelor's Degree (min 50%)">Any Bachelor's (min 50%)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹4,50,000 <small>Multi-Hospital Postings</small></span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹4,50,000 <span class="tag-inclusive">Hospital Postings</span></span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">Bangalore University</span>
               </div>
             </div>
-            <p class="program-desc">
-              Tailored executive management program for hospital operations, NABH accreditation standards, health informatics, medical tourism, and clinical department administration across Bangalore's leading multi-specialty hospitals.
-            </p>
+            <p class="program-desc">Specialized management program training healthcare administrators for multi-specialty hospitals, healthcare insurance, diagnostic chains, and medical technology enterprises.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -942,33 +995,36 @@
           </div>
         </div>
 
-        <!-- 12. BBA Professional Management -->
-        <div class="program-card" data-category="management">
+        <!-- 12. BBA (Aviation, Digital, Data, Logistics) -->
+        <div class="program-card theme-management" data-category="management">
           <span class="program-card-badge">Bangalore University • 3 Years</span>
           <div class="program-img-wrap">
-            <img src="assets/images/management.webp" alt="BBA Management">
+            <img src="assets/images/management.webp" alt="Bachelor of Business Administration" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-chart-pie"></i> Commerce &amp; Management</span>
             <h3 class="program-title">BBA (Aviation, Digital, Data, Logistics)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">3 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">PUC / +2 Pass (Any Stream)</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="PUC / +2 Pass (Any Stream)">PUC / +2 Pass (Any Stream)</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,25,000 – ₹2,90,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹2,25,000 – ₹2,90,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">Bangalore University</span>
               </div>
             </div>
-            <p class="program-desc">
-              Bachelor of Business Administration offering modern industry specializations in Aviation Management, Digital Marketing, Data Analysis, E-Commerce, and Supply Chain Logistics.
-            </p>
+            <p class="program-desc">Bachelor of Business Administration featuring career-aligned specializations in Aviation Management, Digital Marketing, Data Analysis, E-Commerce, and Supply Chain Logistics.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -987,33 +1043,36 @@
           </div>
         </div>
 
-        <!-- 11. BCA (Artificial Intelligence, Cyber Security, Cloud, Data) -->
-        <div class="program-card" data-category="management">
+        <!-- 13. BCA (AI, Cloud, Cyber Security, Python) -->
+        <div class="program-card theme-management" data-category="management">
           <span class="program-card-badge">Tech Industry Ready • 3 Years</span>
           <div class="program-img-wrap">
-            <img src="assets/images/hero-campus-3.webp" alt="BCA Computer Applications">
+            <img src="assets/images/hero-campus-3.webp" alt="Bachelor of Computer Applications" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
-            <h3 class="program-title">BCA (AI, Cyber Security, Cloud, Python)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
+            <span class="dept-kicker"><i class="fa-solid fa-code"></i> Computer Applications</span>
+            <h3 class="program-title">BCA (AI, Cloud, Cyber Security, Python)</h3>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">3 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">PUC / +2 Pass</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="PUC / +2 Pass">PUC / +2 Pass</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,25,000 – ₹2,90,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹2,25,000 – ₹2,90,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">Bangalore University</span>
               </div>
             </div>
-            <p class="program-desc">
-              Bachelor of Computer Applications integrated with trending technology tracks: Artificial Intelligence, Cyber Security, Ethical Hacking, Cloud Computing, Data Analytics, and Python.
-            </p>
+            <p class="program-desc">Bachelor of Computer Applications integrated with high-demand tech tracks: Artificial Intelligence, Cyber Security, Cloud Computing, Ethical Hacking, Data Analytics, and Python.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -1032,33 +1091,36 @@
           </div>
         </div>
 
-        <!-- 12. B.Com Professional Commerce Programs -->
-        <div class="program-card" data-category="management">
-          <span class="program-card-badge">Global Accounting Track • 3 Years</span>
+        <!-- 14. B.Com (ACCA, CMA, Logistics, Fintech) -->
+        <div class="program-card theme-management" data-category="management">
+          <span class="program-card-badge">Global Accounting Track</span>
           <div class="program-img-wrap">
-            <img src="assets/images/hero-campus-2.webp" alt="B.Com Commerce">
+            <img src="assets/images/hero-campus-2.webp" alt="Bachelor of Commerce" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
+            <span class="dept-kicker"><i class="fa-solid fa-scale-balanced"></i> Commerce &amp; Finance</span>
             <h3 class="program-title">B.Com (ACCA, CMA, Logistics, Fintech)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">3 Years Full-Time</span>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">3 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">PUC / +2 Pass</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="PUC / +2 Pass">PUC / +2 Pass</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹2,25,000 – ₹2,55,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹2,25,000 – ₹2,55,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">Bangalore University</span>
               </div>
             </div>
-            <p class="program-desc">
-              Career-focused commerce degrees integrated with international credentials: ACCA (UK), US-CMA, Supply Chain Logistics, Digital Transformation, and E-Commerce.
-            </p>
+            <p class="program-desc">Bachelor of Commerce with embedded global accounting credentials (ACCA UK / CMA USA), Logistics &amp; Supply Chain, Digital Marketing, and Digital Transformation modules.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
@@ -1077,33 +1139,36 @@
           </div>
         </div>
 
-        <!-- 13. Pre-University College (PUC) -->
-        <div class="program-card" data-category="puc">
+        <!-- 15. PUC Science (PCMB / PCMC + NEET / JEE) -->
+        <div class="program-card theme-puc" data-category="puc">
           <span class="program-card-badge">Karnataka PU Board • 2 Years</span>
           <div class="program-img-wrap">
-            <img src="assets/images/puc.webp" alt="Pre University College">
+            <img src="assets/images/puc.webp" alt="Pre University College" loading="lazy" width="400" height="200">
           </div>
           <div class="program-body">
-            <h3 class="program-title">PUC Science (NEET / IIT-JEE / KCET)</h3>
-            <div class="program-meta-list">
-              <div class="meta-row">
-                <span class="label">Duration:</span>
-                <span class="val">2 Years Full-Time</span>
+            <span class="dept-kicker"><i class="fa-solid fa-graduation-cap"></i> Pre-University College</span>
+            <h3 class="program-title">PUC Science (PCMB / PCMC + NEET / JEE)</h3>
+            <div class="card-key-meta">
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-regular fa-clock"></i> Duration</span>
+                <span class="cell-val">2 Years Full-Time</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Eligibility:</span>
-                <span class="val">10th Standard / SSLC Pass</span>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-user-check"></i> Eligibility</span>
+                <span class="cell-val" title="10th Standard / SSLC Pass">10th Standard / SSLC Pass</span>
               </div>
-              <div class="meta-row meta-fee-row">
-                <span class="label"><i class="fa-solid fa-receipt"></i> Total Fee:</span>
-                <span class="val fee-badge">₹1,20,000 – ₹3,10,000</span>
+              <div class="meta-cell meta-cell-fee">
+                <span class="cell-label"><i class="fa-solid fa-receipt"></i> Total Fee</span>
+                <span class="cell-val">₹1,20,000 – ₹3,10,000</span>
+              </div>
+              <div class="meta-cell">
+                <span class="cell-label"><i class="fa-solid fa-building-columns"></i> Board / Univ</span>
+                <span class="cell-val">Karnataka PU Board</span>
               </div>
             </div>
-            <p class="program-desc">
-              Rigorous Karnataka Pre-University Science curriculum (PCMB / PCMC) combined with integrated daily coaching for medical (NEET) and engineering (IIT-JEE / KCET) entrance tests.
-            </p>
+            <p class="program-desc">Rigorous Karnataka Pre-University Science curriculum (PCMB / PCMC) combined with integrated daily coaching for medical (NEET) and engineering (IIT-JEE / KCET) entrance tests.</p>
             <div class="program-card-actions">
-              <button class="btn-card-apply" data-open-modal="admissionModal">Apply Now</button>
+              <button class="btn-card-apply" data-open-modal="admissionModal"><i class="fa-solid fa-paper-plane"></i> Apply Now</button>
               <button class="btn-card-fee" onclick="toggleFeeDrawer(this)">
                 <span>Fee Breakdown</span> <i class="fa-solid fa-chevron-down fee-icon-arrow"></i>
               </button>
