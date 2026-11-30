@@ -2592,6 +2592,231 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
+   CAMPUS TOUR & LEARNING INFRASTRUCTURE (5-Pillar Photo Accordion Showcase)
+   ========================================================================== */
+
+.campus-tour-showcase {
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg-slate) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.campus-pillars-deck {
+  display: flex;
+  width: 100%;
+  height: 580px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(7, 26, 54, 0.18), 0 4px 16px rgba(7, 26, 54, 0.08);
+  background: #071a36;
+  position: relative;
+}
+
+.campus-pillar-card {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.18);
+  transition: flex 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
+  cursor: pointer;
+  will-change: flex;
+}
+
+.campus-pillar-card:last-child {
+  border-right: none;
+}
+
+.campus-pillar-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.campus-pillar-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 26, 54, 0.45) 0%,
+    rgba(7, 26, 54, 0.72) 50%,
+    rgba(3, 14, 31, 0.92) 100%
+  );
+  transition: background 0.45s ease;
+}
+
+/* Accordion Expansion on Hover */
+.campus-pillars-deck:hover .campus-pillar-card {
+  flex: 0.82;
+}
+
+.campus-pillars-deck .campus-pillar-card:hover {
+  flex: 1.72;
+}
+
+.campus-pillar-card:hover .campus-pillar-bg {
+  transform: scale(1.09);
+}
+
+.campus-pillar-card:hover .campus-pillar-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 26, 54, 0.25) 0%,
+    rgba(7, 26, 54, 0.58) 45%,
+    rgba(3, 14, 31, 0.88) 100%
+  );
+}
+
+/* Pillar Card Content */
+.campus-pillar-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2.25rem 1.6rem;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease;
+}
+
+.campus-pillar-title {
+  font-family: var(--font-system);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.campus-pillar-card:hover .campus-pillar-title {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.campus-pillar-accent {
+  display: block;
+  width: 42px;
+  height: 3px;
+  background: #E5B73B;
+  border-radius: 2px;
+  margin: 0.85rem auto 1.25rem auto;
+  transition: width 0.35s ease, background-color 0.35s ease;
+  box-shadow: 0 2px 6px rgba(229, 183, 59, 0.35);
+}
+
+.campus-pillar-card:hover .campus-pillar-accent {
+  width: 64px;
+  background: #fbbf24;
+}
+
+.campus-pillar-desc {
+  font-family: var(--font-system);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  transition: color 0.3s ease;
+}
+
+.campus-pillar-btn {
+  margin-top: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.88;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.campus-pillar-card:hover .campus-pillar-btn {
+  opacity: 1;
+  background: #E5B73B;
+  border-color: #E5B73B;
+  color: #071a36;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(229, 183, 59, 0.3);
+}
+
+.campus-pillar-card:hover .campus-pillar-btn i {
+  transform: translateX(3px);
+  transition: transform 0.25s ease;
+}
+
+@media (max-width: 991px) {
+  .campus-pillars-deck {
+    flex-direction: column;
+    height: auto;
+    border-radius: 20px;
+  }
+  .campus-pillar-card {
+    min-height: 230px;
+    border-right: none;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+  }
+  .campus-pillar-card:last-child {
+    border-bottom: none;
+  }
+  .campus-pillars-deck:hover .campus-pillar-card {
+    flex: 1;
+  }
+  .campus-pillars-deck .campus-pillar-card:hover {
+    flex: 1;
+  }
+  .campus-pillar-content {
+    max-width: 520px;
+    padding: 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .campus-pillar-card {
+    min-height: 210px;
+  }
+  .campus-pillar-title {
+    font-size: 1.12rem;
+    letter-spacing: 1.5px;
+  }
+  .campus-pillar-accent {
+    margin: 0.65rem auto 0.95rem auto;
+  }
+  .campus-pillar-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    max-width: 330px;
+  }
+  .campus-pillar-btn {
+    margin-top: 1rem;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* ==========================================================================
    LEADERSHIP DESK (Chairman & Principal's Message)
    ========================================================================== */
 
