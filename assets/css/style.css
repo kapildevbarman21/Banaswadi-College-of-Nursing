@@ -3253,13 +3253,52 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   HOSPITAL RECRUITERS INFINITE SLIDER & LOGO SHOWCASE
+   HOSPITAL & CORPORATE RECRUITERS INFINITE SLIDERS & LOGO SHOWCASE
    ========================================================================== */
+.recruiters-tier-header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.recruiters-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.recruiters-tier-badge.hospital-badge {
+  background: rgba(16, 185, 129, 0.1);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.recruiters-tier-badge.corporate-badge {
+  background: rgba(14, 116, 144, 0.1);
+  color: #0e7490;
+  border: 1px solid rgba(14, 116, 144, 0.3);
+}
+
+.recruiters-tier-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted, #64748b);
+  margin-top: 0.45rem;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .recruiters-slider-container {
   width: 100%;
   overflow: hidden;
   position: relative;
-  padding: 0.5rem 0 3.5rem;
+  padding: 0.5rem 0 1.5rem;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
 }
@@ -3268,8 +3307,12 @@ button, input, select, textarea {
   display: flex;
   gap: 1.5rem;
   width: max-content;
-  animation: recruitersInfiniteScroll 32s linear infinite;
+  animation: recruitersInfiniteScroll 38s linear infinite;
   will-change: transform;
+}
+
+.recruiters-slider-track.reverse-scroll {
+  animation: recruitersInfiniteScrollReverse 56s linear infinite;
 }
 
 .recruiters-slider-container:hover .recruiters-slider-track {
@@ -3282,6 +3325,15 @@ button, input, select, textarea {
   }
   100% {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes recruitersInfiniteScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -3323,60 +3375,101 @@ button, input, select, textarea {
 }
 
 /* Individual optical balance adjustments */
-.recruiter-logo-img.logo-apollo {
-  max-height: 52px;
+.recruiter-logo-img.logo-apollo { max-height: 52px; }
+.recruiter-logo-img.logo-fortis { max-height: 48px; }
+.recruiter-logo-img.logo-manipal { max-height: 40px; }
+.recruiter-logo-img.logo-nhs { max-height: 38px; }
+.recruiter-logo-img.logo-hamad { max-height: 36px; }
+.recruiter-logo-img.logo-cleveland { max-height: 40px; }
+.recruiter-logo-img.logo-aster { max-height: 46px; }
+.recruiter-logo-img.logo-narayana { max-height: 46px; }
+.recruiter-logo-img.logo-cytecare { max-height: 46px; }
+.recruiter-logo-img.logo-sparsh { max-height: 48px; }
+.recruiter-logo-img.logo-regal { max-height: 42px; }
+.recruiter-logo-img.logo-trilife { max-height: 38px; }
+
+.recruiter-logo-img.logo-amazon { max-height: 36px; }
+.recruiter-logo-img.logo-axis { max-height: 34px; }
+.recruiter-logo-img.logo-coca-cola { max-height: 40px; }
+.recruiter-logo-img.logo-bandhan { max-height: 38px; }
+.recruiter-logo-img.logo-ebay { max-height: 34px; }
+.recruiter-logo-img.logo-google { max-height: 36px; }
+.recruiter-logo-img.logo-flipkart { max-height: 36px; }
+.recruiter-logo-img.logo-airasia { max-height: 44px; }
+.recruiter-logo-img.logo-reliance { max-height: 46px; }
+.recruiter-logo-img.logo-hdfc { max-height: 44px; }
+.recruiter-logo-img.logo-philips { max-height: 30px; }
+.recruiter-logo-img.logo-intel { max-height: 42px; }
+.recruiter-logo-img.logo-ibm { max-height: 38px; }
+.recruiter-logo-img.logo-samsung { max-height: 30px; }
+.recruiter-logo-img.logo-airtel { max-height: 36px; }
+.recruiter-logo-img.logo-microsoft { max-height: 32px; }
+.recruiter-logo-img.logo-apple { max-height: 42px; }
+.recruiter-logo-img.logo-tata { max-height: 44px; }
+.recruiter-logo-img.logo-adani { max-height: 36px; }
+.recruiter-logo-img.logo-hp { max-height: 42px; }
+.recruiter-logo-img.logo-honda { max-height: 44px; }
+.recruiter-logo-img.logo-infosys { max-height: 36px; }
+.recruiter-logo-img.logo-dell { max-height: 42px; }
+.recruiter-logo-img.logo-bata { max-height: 36px; }
+.recruiter-logo-img.logo-icici { max-height: 32px; }
+
+.recruiters-more-banner {
+  text-align: center;
+  margin-top: 1.5rem;
+  margin-bottom: 3.5rem;
 }
 
-.recruiter-logo-img.logo-fortis {
-  max-height: 48px;
+.more-banner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.6rem;
+  background: #ffffff;
+  border: 1.5px dashed rgba(229, 183, 59, 0.85);
+  border-radius: 9999px;
+  color: #92400e;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 14px rgba(229, 183, 59, 0.12);
+  transition: all 0.25s ease;
 }
 
-.recruiter-logo-img.logo-manipal {
-  max-height: 40px;
+.more-banner-pill:hover {
+  background: #fffbeb;
+  border-color: #d97706;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(229, 183, 59, 0.22);
 }
 
-.recruiter-logo-img.logo-nhs {
-  max-height: 38px;
-}
-
-.recruiter-logo-img.logo-hamad {
-  max-height: 36px;
-}
-
-.recruiter-logo-img.logo-cleveland {
-  max-height: 40px;
-}
-
-.recruiter-logo-img.logo-aster {
-  max-height: 46px;
-}
-
-.recruiter-logo-img.logo-narayana {
-  max-height: 46px;
+.more-banner-pill i {
+  color: #d97706;
+  font-size: 1.05rem;
 }
 
 @media (max-width: 768px) {
   .recruiters-slider-container {
-    padding-bottom: 2.5rem;
+    padding-bottom: 1rem;
   }
   .recruiter-logo-card {
-    width: 175px;
-    height: 76px;
-    padding: 0.6rem 1rem;
-    gap: 1rem;
+    width: 165px;
+    height: 72px;
+    padding: 0.5rem 0.85rem;
   }
   .recruiter-logo-img {
-    max-width: 135px;
-    max-height: 40px;
+    max-width: 125px;
+    max-height: 36px;
   }
-  .recruiter-logo-img.logo-apollo {
-    max-height: 46px;
+  .recruiter-logo-img.logo-apollo { max-height: 40px; }
+  .recruiter-logo-img.logo-nhs { max-height: 28px; }
+  .recruiter-logo-img.logo-hamad { max-height: 28px; }
+  .recruiters-tier-desc {
+    font-size: 0.85rem;
+    padding: 0 1rem;
   }
-  .recruiter-logo-img.logo-nhs {
-    max-height: 32px;
-  }
-  .recruiter-logo-img.logo-hamad {
-    max-height: 32px;
+  .more-banner-pill {
+    font-size: 0.85rem;
+    padding: 0.5rem 1.2rem;
   }
 }
 
