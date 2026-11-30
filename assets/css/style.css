@@ -2030,11 +2030,7 @@ button, input, select, textarea {
    ========================================================================== */
 
 .why-choose-section {
-  background-image: url('../images/why-choose-bg.jpg');
-  background-size: cover;
-  background-position: center top;
-  background-attachment: scroll;
-  background-repeat: no-repeat;
+  background: #1E1D40;
 }
 
 .features-grid {
@@ -5024,14 +5020,10 @@ html.lenis, html.lenis body {
 .hallmarks-split-section {
   position: relative;
   z-index: 10;
-  background: linear-gradient(135deg, rgba(7, 26, 54, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(7, 26, 54, 0.2) 100%), url('../images/why-choose-bg.jpg');
-  background-size: cover;
-  background-position: center 25%;
-  background-attachment: scroll;
-  background-repeat: no-repeat;
+  background: #1E1D40;
   border-bottom-left-radius: 36px;
   border-bottom-right-radius: 36px;
-  box-shadow: 0 24px 60px rgba(7, 26, 54, 0.08);
+  box-shadow: 0 24px 60px rgba(7, 26, 54, 0.16);
   padding: 6rem 0 6.5rem 0;
 }
 
@@ -5490,8 +5482,7 @@ html.lenis, html.lenis body {
     padding: 3.5rem 0 4rem 0;
     border-bottom-left-radius: 24px;
     border-bottom-right-radius: 24px;
-    background-attachment: scroll;
-    background-position: center center;
+    background: #1E1D40;
   }
   .hallmarks-sticky-inner {
     padding: 1.75rem 1.25rem;
