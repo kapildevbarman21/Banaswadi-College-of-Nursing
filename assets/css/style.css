@@ -5989,6 +5989,13 @@ html.lenis, html.lenis body {
   margin-left: 2px;
 }
 
+.rotator-keyword-blue {
+  color: #38bdf8;
+  display: inline-block;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.98), 0 0 32px rgba(56, 189, 248, 0.65);
+  transition: color 0.3s ease;
+}
+
 .hero-rotator-sub {
   font-family: var(--font-system);
   font-size: clamp(0.95rem, 2vw, 1.2rem);
