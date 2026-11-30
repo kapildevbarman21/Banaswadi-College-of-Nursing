@@ -2348,6 +2348,9 @@ button, input, select, textarea {
   .oxford-directory-title {
     font-size: 2.35rem;
   }
+  .oxford-subtier-title {
+    font-size: 1.85rem;
+  }
   .oxford-dept-row:not(.active) .oxford-dept-inactive-header {
     padding: 1rem 0.75rem;
   }
@@ -2373,6 +2376,10 @@ button, input, select, textarea {
   .oxford-directory-title {
     font-size: clamp(1.85rem, 7.5vw, 2.15rem);
     letter-spacing: -0.6px;
+  }
+  .oxford-subtier-title {
+    font-size: clamp(1.45rem, 6vw, 1.65rem);
+    letter-spacing: -0.5px;
   }
 }
 
@@ -3869,6 +3876,27 @@ button, input, select, textarea {
   max-width: 760px;
   margin-top: 1.5rem;
   margin-bottom: 2.75rem;
+}
+
+.oxford-subtier-title {
+  font-family: var(--font-system);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: -0.8px;
+  margin: 0 0 0.85rem 0;
+  line-height: 1.1;
+}
+
+.recruiters-oxford-header {
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.recruiters-subtier-lead {
+  max-width: 760px;
+  margin-top: 1rem;
+  margin-bottom: 2.25rem;
 }
 
 .oxford-kicker-tag {
