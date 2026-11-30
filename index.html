@@ -668,162 +668,259 @@
   </section>
 
 
-    <!-- ==========================================================================
-       WHY CHOOSE US - DISTINCTIVE HALLMARKS (6 Full Square Shape Slots)
+  <!-- ==========================================================================
+       DISTINCTIVE HALLMARKS (Studio Freight Split-Column Sticky Motion Showcase)
        ========================================================================== -->
-  <section class="section-padding why-square-section" id="hallmarks">
-    <div class="container why-square-container">
+  <section class="section-padding why-choose-section hallmarks-split-section" id="hallmarks">
+    <div class="container">
       
-      <!-- Top Section Header (Oxford Courses Editorial Style) -->
-      <div class="oxford-directory-header">
-        <div class="oxford-kicker-tag"><i class="fa-solid fa-gem"></i> Distinctive Hallmarks</div>
-        <h2 class="oxford-directory-title">Why Choose Us?</h2>
-        <div class="oxford-directory-line"></div>
-      </div>
-      <div class="why-square-lead-wrap">
-        <p class="oxford-lead-text">
-          Rooted in the timeless motto <em>"Knowledge is Divine,"</em> Banaswadi College of Nursing delivers an academic ecosystem centered on ethical practice, clinical mastery, and global employability.
-        </p>
-      </div>
+      <!-- Split-Column Grid Layout: Sticky Left Column + Scrolling Right Column -->
+      <div class="hallmarks-layout">
+        
+        <!-- Sticky Left Rail -->
+        <aside class="hallmarks-sticky-rail">
+          <div class="hallmarks-sticky-inner">
+            <h2 class="hallmarks-sticky-title">Why Choose Us?</h2>
+            <p class="hallmarks-sticky-lead">
+              Rooted in the timeless motto <em>"Knowledge is Divine,"</em> our institution delivers an academic ecosystem centered on ethical practice, clinical mastery, and global employability.
+            </p>
 
-      <!-- 6-Slot Full Square Shape Grid (aspect-ratio: 1 / 1) -->
-      <div class="why-square-grid">
+            <!-- Live Active Hallmark Indicator / Progress Dock -->
+            <div class="hallmarks-progress-dock" id="hallmarksProgressDock">
+              <div class="dock-header">
+                <span class="dock-label">Active Hallmark</span>
+                <span class="dock-step" id="dockActiveStep">01 / 06</span>
+              </div>
+              <div class="dock-title" id="dockActiveTitle">1000+ Bed Hospital Clinical Postings</div>
+              <div class="dock-bar-track">
+                <div class="dock-bar-fill" id="dockBarFill" style="width: 16.66%;"></div>
+              </div>
+            </div>
 
-        <!-- SLOT 01 -->
-        <div class="why-square-slot" data-hallmark="01">
-          <div class="slot-top-row">
-            <span class="slot-number-badge">01</span>
-            <span class="slot-category-pill"><i class="fa-solid fa-hospital-user"></i> Bedside Rotations</span>
+            <!-- Quick Action Links -->
+            <div class="hallmarks-rail-actions">
+              <a href="clinical-training.html" class="hallmarks-rail-btn">
+                <span>Hospital Affiliations</span> <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="campus-life.html" class="hallmarks-rail-btn secondary">
+                <span>Campus Infrastructure</span> <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
           </div>
-          <div class="slot-metric-wrap">
-            <span class="slot-metric-value">1000+</span>
-            <span class="slot-metric-label">Hospital Beds</span>
-          </div>
-          <div class="slot-body">
-            <h3 class="slot-title">1000+ Bed Hospital Clinical Postings</h3>
-            <p class="slot-desc">
-              Immersive patient bedside exposure at premier government and multi-specialty hospitals across trauma, cardiology, NICU, and oncology.
+        </aside>
+
+        <!-- Scrolling Right Column with Spotlight Motion -->
+        <main class="hallmarks-scroll-col">
+          
+          <!-- Scroll-Scrubbed Reading Statement -->
+          <div class="hallmarks-lead-statement">
+            <p class="scrub-lead-text" id="hallmarksScrubText">
+              Delivering hospital-integrated clinical education, high-fidelity simulation mastery, and foreign nursing licensure readiness across Bengaluru and global healthcare networks.
             </p>
           </div>
-          <div class="slot-footer-pills">
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> Bowring &amp; Lady Curzon</span>
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> KC General Hospital</span>
-          </div>
-        </div>
 
-        <!-- SLOT 02 -->
-        <div class="why-square-slot" data-hallmark="02">
-          <div class="slot-top-row">
-            <span class="slot-number-badge">02</span>
-            <span class="slot-category-pill"><i class="fa-solid fa-laptop-medical"></i> Simulation</span>
-          </div>
-          <div class="slot-metric-wrap">
-            <span class="slot-metric-value">100%</span>
-            <span class="slot-metric-label">OSCE Mastery</span>
-          </div>
-          <div class="slot-body">
-            <h3 class="slot-title">Modern Simulation &amp; OSCE Labs</h3>
-            <p class="slot-desc">
-              High-fidelity computerized mannequins, advanced birthing simulators, IV training arms, and surgical setups mirroring hospital environments.
-            </p>
-          </div>
-          <div class="slot-footer-pills">
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> High-Fidelity Mannequins</span>
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> OSCE Stations</span>
-          </div>
-        </div>
+          <!-- Vertical Stack of 6 Numbered Hallmark Rows -->
+          <div class="hallmarks-rows-stack">
+            
+            <!-- Row 01 -->
+            <div class="hallmark-spotlight-row in-spotlight" data-hallmark="01" data-title="1000+ Bed Hospital Clinical Postings">
+              <div class="row-corner-crosshair top-left">+</div>
+              <div class="row-corner-crosshair top-right">+</div>
+              <div class="hallmark-row-content">
+                <div class="hallmark-row-info">
+                  <div class="hallmark-index-tag">01</div>
+                  <h3 class="hallmark-row-title">1000+ Bed Hospital Clinical Postings</h3>
+                  <p class="hallmark-row-desc">
+                    Students gain immersive patient bedside exposure at premier government and multi-specialty super-specialty hospitals in Bengaluru across trauma, cardiology, NICU, and oncology.
+                  </p>
+                  <div class="hallmark-tags-wrap">
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-bed-pulse"></i> 1000+ Bedside Rotations</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> Bowring &amp; Lady Curzon</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> KC General Hospital</span>
+                  </div>
+                </div>
+                <div class="hallmark-row-visual">
+                  <div class="hallmark-card-frame">
+                    <div class="card-frame-badge"><i class="fa-solid fa-hospital-user"></i> Hands-on Bedside</div>
+                    <div class="card-frame-metric">1000+</div>
+                    <div class="card-frame-sub">Hospital Beds Dedicated to Student Rotations</div>
+                    <div class="card-frame-strip">
+                      <span><i class="fa-solid fa-check"></i> Trauma &amp; Emergency Care</span>
+                      <span><i class="fa-solid fa-check"></i> Cardiac &amp; Pediatric NICU</span>
+                      <span><i class="fa-solid fa-check"></i> Super-Specialty Postings</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <!-- SLOT 03 -->
-        <div class="why-square-slot" data-hallmark="03">
-          <div class="slot-top-row">
-            <span class="slot-number-badge">03</span>
-            <span class="slot-category-pill"><i class="fa-solid fa-book-medical"></i> Digital Library</span>
-          </div>
-          <div class="slot-metric-wrap">
-            <span class="slot-metric-value">50,000+</span>
-            <span class="slot-metric-label">E-Resources</span>
-          </div>
-          <div class="slot-body">
-            <h3 class="slot-title">RGUHS Curriculum with Helinet</h3>
-            <p class="slot-desc">
-              Direct access to the Rajiv Gandhi University Helinet consortium, offering thousands of international medical journals and clinical research databases.
-            </p>
-          </div>
-          <div class="slot-footer-pills">
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> Helinet Consortium</span>
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> PubMed Access</span>
-          </div>
-        </div>
+            <!-- Row 02 -->
+            <div class="hallmark-spotlight-row" data-hallmark="02" data-title="Modern Simulation & OSCE Labs">
+              <div class="row-corner-crosshair top-left">+</div>
+              <div class="row-corner-crosshair top-right">+</div>
+              <div class="hallmark-row-content">
+                <div class="hallmark-row-info">
+                  <div class="hallmark-index-tag">02</div>
+                  <h3 class="hallmark-row-title">Modern Simulation &amp; OSCE Labs</h3>
+                  <p class="hallmark-row-desc">
+                    Equipped with high-fidelity computerized mannequins, advanced birthing simulators, IV training arms, and surgical instrument setups mirroring modern hospital environments.
+                  </p>
+                  <div class="hallmark-tags-wrap">
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-microscope"></i> High-Fidelity Mannequins</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> OSCE Skill Stations</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> Birthing Simulators</span>
+                  </div>
+                </div>
+                <div class="hallmark-row-visual">
+                  <div class="hallmark-card-frame">
+                    <div class="card-frame-badge"><i class="fa-solid fa-laptop-medical"></i> High-Fidelity Lab</div>
+                    <div class="card-frame-metric">100%</div>
+                    <div class="card-frame-sub">Clinical OSCE Practical Competence Benchmark</div>
+                    <div class="card-frame-strip">
+                      <span><i class="fa-solid fa-check"></i> Advanced Birthing Simulators</span>
+                      <span><i class="fa-solid fa-check"></i> Computerized CPR Feedback</span>
+                      <span><i class="fa-solid fa-check"></i> Sterile IV Training Setup</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <!-- SLOT 04 -->
-        <div class="why-square-slot" data-hallmark="04">
-          <div class="slot-top-row">
-            <span class="slot-number-badge">04</span>
-            <span class="slot-category-pill"><i class="fa-solid fa-globe"></i> Global Licensure</span>
-          </div>
-          <div class="slot-metric-wrap">
-            <span class="slot-metric-value">UK / USA</span>
-            <span class="slot-metric-label">Licensure Tracks</span>
-          </div>
-          <div class="slot-body">
-            <h3 class="slot-title">International Placements (NCLEX &amp; OET)</h3>
-            <p class="slot-desc">
-              Structured language and licensing support enables graduates to step into distinguished nursing careers in the UK (NHS), USA, and Middle East.
-            </p>
-          </div>
-          <div class="slot-footer-pills">
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> OET Coaching</span>
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> NCLEX-RN Modules</span>
-          </div>
-        </div>
+            <!-- Row 03 -->
+            <div class="hallmark-spotlight-row" data-hallmark="03" data-title="RGUHS Curriculum with Helinet e-Library">
+              <div class="row-corner-crosshair top-left">+</div>
+              <div class="row-corner-crosshair top-right">+</div>
+              <div class="hallmark-row-content">
+                <div class="hallmark-row-info">
+                  <div class="hallmark-index-tag">03</div>
+                  <h3 class="hallmark-row-title">RGUHS Curriculum with Helinet e-Library</h3>
+                  <p class="hallmark-row-desc">
+                    Direct access to the Rajiv Gandhi University Helinet consortium, offering thousands of international medical journals, clinical databases, e-books, and research repositories.
+                  </p>
+                  <div class="hallmark-tags-wrap">
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-book-medical"></i> Helinet Digital Consortium</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> Global Indexed Journals</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> PubMed Clinical Access</span>
+                  </div>
+                </div>
+                <div class="hallmark-row-visual">
+                  <div class="hallmark-card-frame">
+                    <div class="card-frame-badge"><i class="fa-solid fa-book-open-reader"></i> Digital Library</div>
+                    <div class="card-frame-metric">50,000+</div>
+                    <div class="card-frame-sub">E-Books, Journals &amp; Research Case Studies</div>
+                    <div class="card-frame-strip">
+                      <span><i class="fa-solid fa-check"></i> International Medline Access</span>
+                      <span><i class="fa-solid fa-check"></i> 24/7 Remote Campus Portal</span>
+                      <span><i class="fa-solid fa-check"></i> RGUHS Aligned Resources</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <!-- SLOT 05 -->
-        <div class="why-square-slot" data-hallmark="05">
-          <div class="slot-top-row">
-            <span class="slot-number-badge">05</span>
-            <span class="slot-category-pill"><i class="fa-solid fa-shield-heart"></i> Campus &amp; Hostels</span>
-          </div>
-          <div class="slot-metric-wrap">
-            <span class="slot-metric-value">24/7</span>
-            <span class="slot-metric-label">Monitored Living</span>
-          </div>
-          <div class="slot-body">
-            <h3 class="slot-title">Safe, Serene Campus &amp; Hostels</h3>
-            <p class="slot-desc">
-              Situated in Byrathi Extension near Hennur Road, Bangalore, providing separate secure hostels, hygienic dining, and college transport fleet.
-            </p>
-          </div>
-          <div class="slot-footer-pills">
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> 24/7 CCTV &amp; Security</span>
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> Nutritious Meals</span>
-          </div>
-        </div>
+            <!-- Row 04 -->
+            <div class="hallmark-spotlight-row" data-hallmark="04" data-title="International Placements (NCLEX & OET)">
+              <div class="row-corner-crosshair top-left">+</div>
+              <div class="row-corner-crosshair top-right">+</div>
+              <div class="hallmark-row-content">
+                <div class="hallmark-row-info">
+                  <div class="hallmark-index-tag">04</div>
+                  <h3 class="hallmark-row-title">International Placements (NCLEX &amp; OET)</h3>
+                  <p class="hallmark-row-desc">
+                    Structured language and licensing support enables our graduates to step into distinguished nursing careers in the United Kingdom (NHS), USA, Canada, Germany, and the Middle East.
+                  </p>
+                  <div class="hallmark-tags-wrap">
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-globe"></i> Global Licensure Prep</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> NHS UK Pathways</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> USA NCLEX-RN Track</span>
+                  </div>
+                </div>
+                <div class="hallmark-row-visual">
+                  <div class="hallmark-card-frame">
+                    <div class="card-frame-badge"><i class="fa-solid fa-plane-departure"></i> Global Careers</div>
+                    <div class="card-frame-metric">UK / USA</div>
+                    <div class="card-frame-sub">Dedicated Foreign Licensure Preparation Track</div>
+                    <div class="card-frame-strip">
+                      <span><i class="fa-solid fa-check"></i> Occupational English Test (OET)</span>
+                      <span><i class="fa-solid fa-check"></i> NCLEX-RN Simulation Modules</span>
+                      <span><i class="fa-solid fa-check"></i> NHS Visa &amp; Registration Guidance</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <!-- SLOT 06 -->
-        <div class="why-square-slot" data-hallmark="06">
-          <div class="slot-top-row">
-            <span class="slot-number-badge">06</span>
-            <span class="slot-category-pill"><i class="fa-solid fa-hand-holding-medical"></i> Community Care</span>
+            <!-- Row 05 -->
+            <div class="hallmark-spotlight-row" data-hallmark="05" data-title="Safe, Serene Campus & Hostels">
+              <div class="row-corner-crosshair top-left">+</div>
+              <div class="row-corner-crosshair top-right">+</div>
+              <div class="hallmark-row-content">
+                <div class="hallmark-row-info">
+                  <div class="hallmark-index-tag">05</div>
+                  <h3 class="hallmark-row-title">Safe, Serene Campus &amp; Hostels</h3>
+                  <p class="hallmark-row-desc">
+                    Situated in Byrathi Extension near Hennur Road, Bangalore, providing separate secure hostels for girls and boys, hygienic multi-cuisine dining, 24/7 security, and college transport.
+                  </p>
+                  <div class="hallmark-tags-wrap">
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-shield-heart"></i> Byrathi Hennur Campus</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> 24/7 CCTV &amp; Security</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> Nutritious Meals Included</span>
+                  </div>
+                </div>
+                <div class="hallmark-row-visual">
+                  <div class="hallmark-card-frame">
+                    <div class="card-frame-badge"><i class="fa-solid fa-building-shield"></i> Secure Living</div>
+                    <div class="card-frame-metric">24/7</div>
+                    <div class="card-frame-sub">Monitored Hostels with Food &amp; Transport Fleet</div>
+                    <div class="card-frame-strip">
+                      <span><i class="fa-solid fa-check"></i> High-Speed Campus Wi-Fi</span>
+                      <span><i class="fa-solid fa-check"></i> Mineral RO Drinking Water</span>
+                      <span><i class="fa-solid fa-check"></i> Resident Wardens On-Duty</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 06 -->
+            <div class="hallmark-spotlight-row" data-hallmark="06" data-title="Holistic Care & Community Outreach">
+              <div class="row-corner-crosshair top-left">+</div>
+              <div class="row-corner-crosshair top-right">+</div>
+              <div class="hallmark-row-content">
+                <div class="hallmark-row-info">
+                  <div class="hallmark-index-tag">06</div>
+                  <h3 class="hallmark-row-title">Holistic Care &amp; Community Outreach</h3>
+                  <p class="hallmark-row-desc">
+                    Active Student Nurses Association (SNA), National Service Scheme (NSS), and regular community health camps serving rural villages in Bangalore North, fostering civic empathy.
+                  </p>
+                  <div class="hallmark-tags-wrap">
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-hands-holding-child"></i> Community Health Camps</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> SNA &amp; NSS Units</span>
+                    <span class="hallmark-mini-tag"><i class="fa-solid fa-circle-check"></i> Preventive Healthcare</span>
+                  </div>
+                </div>
+                <div class="hallmark-row-visual">
+                  <div class="hallmark-card-frame">
+                    <div class="card-frame-badge"><i class="fa-solid fa-heart-pulse"></i> Civic Outreach</div>
+                    <div class="card-frame-metric">50+</div>
+                    <div class="card-frame-sub">Annual Rural Health Screening Camps Organized</div>
+                    <div class="card-frame-strip">
+                      <span><i class="fa-solid fa-check"></i> Free Rural Village Screenings</span>
+                      <span><i class="fa-solid fa-check"></i> Pulse Polio &amp; Immunization</span>
+                      <span><i class="fa-solid fa-check"></i> Empathetic Care Foundations</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
-          <div class="slot-metric-wrap">
-            <span class="slot-metric-value">50+</span>
-            <span class="slot-metric-label">Annual Camps</span>
-          </div>
-          <div class="slot-body">
-            <h3 class="slot-title">Holistic Care &amp; Community Outreach</h3>
-            <p class="slot-desc">
-              Active Student Nurses Association (SNA) and regular community health camps serving rural villages in Bangalore North, fostering civic empathy.
-            </p>
-          </div>
-          <div class="slot-footer-pills">
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> SNA &amp; NSS Units</span>
-            <span class="slot-pill"><i class="fa-solid fa-check"></i> Rural Outreach</span>
-          </div>
-        </div>
+        </main>
 
       </div>
     </div>
   </section>
+
 
   <!-- ==========================================================================
        CLINICAL EXCELLENCE & ASSOCIATED HOSPITALS
