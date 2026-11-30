@@ -4901,7 +4901,7 @@ html.lenis, html.lenis body {
 .hallmarks-split-section {
   position: relative;
   z-index: 10;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.18) 100%), url('../images/why-choose-bg.jpg');
+  background: linear-gradient(135deg, rgba(7, 26, 54, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(7, 26, 54, 0.2) 100%), url('../images/why-choose-bg.jpg');
   background-size: cover;
   background-position: center 25%;
   background-attachment: fixed;
@@ -5096,9 +5096,14 @@ html.lenis, html.lenis body {
 }
 
 .hallmarks-lead-statement {
-  padding: 0 0 2rem 0;
+  padding: 1.75rem 2.25rem;
   margin-bottom: 2rem;
-  border-bottom: 1px solid rgba(7, 26, 54, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(7, 26, 54, 0.08);
 }
 
 .scrub-lead-text {
@@ -5125,19 +5130,25 @@ html.lenis, html.lenis body {
 /* Numbered Hallmark Spotlight Row Card */
 .hallmark-spotlight-row {
   position: relative;
-  padding: 2.75rem 0.5rem;
-  background: transparent;
-  border-top: 1px solid rgba(7, 26, 54, 0.12);
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  opacity: 0.45;
+  padding: 2.25rem 2.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(7, 26, 54, 0.06);
+  margin-bottom: 1.75rem;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0.7;
   transform: translateY(6px) scale(0.985);
 }
 
 .hallmark-spotlight-row.in-spotlight {
   opacity: 1.0;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.92);
   transform: translateY(0) scale(1.0);
-  border-top-color: var(--med-green);
+  border-color: rgba(1, 146, 63, 0.45);
+  box-shadow: 0 18px 45px rgba(7, 26, 54, 0.12);
 }
 
 .hallmark-spotlight-row.in-spotlight .row-corner-crosshair {
@@ -5329,7 +5340,7 @@ html.lenis, html.lenis body {
 @media (max-width: 991px) {
   .hallmarks-layout {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
   .hallmarks-sticky-rail {
     position: static;
@@ -5339,8 +5350,8 @@ html.lenis, html.lenis body {
     gap: 1.5rem;
   }
   .hallmark-spotlight-row {
-    padding: 2.25rem 0;
-    opacity: 0.9;
+    padding: 2rem 1.75rem;
+    opacity: 0.92;
     transform: none;
     filter: none;
   }
@@ -5361,8 +5372,15 @@ html.lenis, html.lenis body {
     padding: 1.75rem 1.25rem;
   }
   .hallmarks-lead-statement {
-    padding: 0 0 1.5rem 0;
-    background: transparent;
+    padding: 1.5rem 1.25rem;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+  }
+  .hallmark-spotlight-row {
+    padding: 1.75rem 1.25rem;
+    border-radius: 18px;
+    margin-bottom: 1.25rem;
   }
   .hallmarks-sticky-title {
     font-size: 1.85rem;
