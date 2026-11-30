@@ -5916,11 +5916,21 @@ html.lenis, html.lenis body {
 .hero-rotator-headline-wrap {
   position: relative;
   width: 100%;
-  min-height: clamp(3.4rem, 6.5vw, 5.2rem);
+  min-height: clamp(4rem, 8vw, 6.5rem);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0;
+}
+
+.hero-rotator-headline-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -25% -15%;
+  background: radial-gradient(ellipse at center, rgba(7, 26, 54, 0.6) 0%, rgba(7, 26, 54, 0.25) 50%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50%;
 }
 
 .hero-rotator-headline {
@@ -5930,23 +5940,29 @@ html.lenis, html.lenis body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-system);
-  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
-  font-weight: 850;
-  line-height: 1.08;
-  letter-spacing: -1.2px;
+  font-family: 'Playfair Display', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.2rem, 7.2vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  z-index: 2;
 }
 
 .rotator-text {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%) translateY(22px);
+  transform: translateX(-50%) translateY(24px);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
+  font-family: 'Playfair Display', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.2rem, 7.2vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
   color: #ffffff;
-  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 60px rgba(7, 26, 54, 0.9);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 50px rgba(7, 26, 54, 0.85);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  z-index: 2;
 }
 
 .rotator-text.active {
@@ -5956,13 +5972,16 @@ html.lenis, html.lenis body {
 }
 
 .rotator-text.leaving {
-  transform: translateX(-50%) translateY(-22px);
+  transform: translateX(-50%) translateY(-24px);
   opacity: 0;
   pointer-events: none;
 }
 
 .dot-accent {
-  color: #4ade80;
+  color: #E5B73B;
+  display: inline-block;
+  text-shadow: 0 0 16px rgba(229, 183, 59, 0.85), 0 0 30px rgba(229, 183, 59, 0.5);
+  margin-left: 2px;
 }
 
 .hero-rotator-sub {
@@ -6025,13 +6044,13 @@ html.lenis, html.lenis body {
 }
 
 @media (max-width: 768px) {
-  .hero-rotator-headline {
-    font-size: clamp(1.85rem, 7.5vw, 2.75rem);
-    letter-spacing: -0.6px;
-    white-space: normal;
+  .hero-rotator-headline, .rotator-text {
+    font-size: clamp(2.1rem, 7.8vw, 3.2rem) !important;
+    letter-spacing: -0.4px !important;
+    white-space: nowrap !important;
   }
   .hero-rotator-headline-wrap {
-    min-height: clamp(2.6rem, 9vw, 3.8rem);
+    min-height: clamp(3rem, 10vw, 4.5rem);
   }
   .hero-rotator-sub {
     font-size: 0.9rem;
@@ -6047,6 +6066,13 @@ html.lenis, html.lenis body {
     width: 100%;
     text-align: center;
     padding: 0.8rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-rotator-headline, .rotator-text {
+    font-size: clamp(1.85rem, 8.2vw, 2.45rem) !important;
+    letter-spacing: -0.2px !important;
   }
 }
 
