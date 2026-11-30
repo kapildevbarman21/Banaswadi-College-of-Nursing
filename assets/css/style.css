@@ -519,6 +519,31 @@ button, input, select, textarea {
   box-shadow: 0 6px 20px rgba(229, 183, 59, 0.5);
 }
 
+.header-actions .btn-primary-apply {
+  background: #ffffff;
+  color: #002C62;
+  font-family: var(--font-system);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 1.35rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header-actions .btn-primary-apply:hover {
+  background: #f8fafc;
+  color: #003fa8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
 .mobile-toggle {
   display: none;
   background: none;
