@@ -4907,9 +4907,9 @@ html.lenis, html.lenis body {
 .hallmarks-split-section {
   position: relative;
   z-index: 10;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(245, 248, 252, 0.48) 100%), url('../images/why-choose-bg.jpg');
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.18) 100%), url('../images/why-choose-bg.jpg');
   background-size: cover;
-  background-position: center top;
+  background-position: center 25%;
   background-attachment: fixed;
   background-repeat: no-repeat;
   border-bottom-left-radius: 36px;
@@ -4953,13 +4953,13 @@ html.lenis, html.lenis body {
 .hallmarks-sticky-inner {
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   padding: 2.25rem 2rem;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 12px 32px rgba(7, 26, 54, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 32px rgba(7, 26, 54, 0.08);
 }
 
 .hallmarks-kicker {
@@ -5217,15 +5217,17 @@ html.lenis, html.lenis body {
   color: #071a36;
   margin: 0 0 0.85rem 0;
   letter-spacing: -0.3px;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
 }
 
 .hallmark-row-desc {
   font-family: var(--font-system);
-  font-size: 0.925rem;
+  font-size: 0.94rem;
   line-height: 1.65;
-  color: #1e293b;
+  color: #071a36;
+  font-weight: 500;
   margin: 0 0 1.25rem 0;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
 }
 
 .hallmark-tags-wrap {
