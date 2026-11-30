@@ -2592,28 +2592,84 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   CAMPUS TOUR & LEARNING INFRASTRUCTURE (5-Pillar Photo Accordion Showcase)
+   CAMPUS TOUR & LEARNING INFRASTRUCTURE (Full-Width & Full-Height 5-Pillar Showcase)
    ========================================================================== */
 
 .campus-tour-showcase {
-  background: linear-gradient(180deg, #ffffff 0%, var(--bg-slate) 100%);
+  scroll-margin-top: 80px;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
   position: relative;
   overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, rgba(14, 116, 144, 0.16) 0%, transparent 60%),
+              linear-gradient(180deg, #071a36 0%, #030e1f 100%);
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.campus-tour-header-container {
+  width: 100%;
+  padding: clamp(3.2rem, 5.2vh, 4.4rem) 1.5rem clamp(1.2rem, 2vh, 1.8rem) 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.campus-tour-header {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.campus-tour-header .section-tag {
+  background: rgba(229, 183, 59, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(229, 183, 59, 0.35);
+  margin-bottom: 0.6rem;
+}
+
+.campus-tour-header .section-title {
+  color: #ffffff;
+  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.campus-tour-header .section-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  line-height: 1.6;
+  margin: 0 auto;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
 }
 
 .campus-pillars-deck {
   display: flex;
   width: 100%;
-  height: 580px;
-  border-radius: 24px;
+  flex: 1 1 auto;
+  min-height: clamp(520px, 66vh, 850px);
+  align-items: stretch;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(7, 26, 54, 0.18), 0 4px 16px rgba(7, 26, 54, 0.08);
+  box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 -10px 30px rgba(0, 0, 0, 0.4);
   background: #071a36;
   position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .campus-pillar-card {
   flex: 1;
+  align-self: stretch;
   position: relative;
   overflow: hidden;
   text-decoration: none;
@@ -2625,6 +2681,7 @@ button, input, select, textarea {
   transition: flex 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
   cursor: pointer;
   will-change: flex;
+  height: auto;
 }
 
 .campus-pillar-card:last-child {
@@ -2647,9 +2704,9 @@ button, input, select, textarea {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(7, 26, 54, 0.45) 0%,
-    rgba(7, 26, 54, 0.72) 50%,
-    rgba(3, 14, 31, 0.92) 100%
+    rgba(7, 26, 54, 0.42) 0%,
+    rgba(7, 26, 54, 0.7) 48%,
+    rgba(3, 14, 31, 0.94) 100%
   );
   transition: background 0.45s ease;
 }
@@ -2664,15 +2721,15 @@ button, input, select, textarea {
 }
 
 .campus-pillar-card:hover .campus-pillar-bg {
-  transform: scale(1.09);
+  transform: scale(1.08);
 }
 
 .campus-pillar-card:hover .campus-pillar-overlay {
   background: linear-gradient(
     180deg,
-    rgba(7, 26, 54, 0.25) 0%,
-    rgba(7, 26, 54, 0.58) 45%,
-    rgba(3, 14, 31, 0.88) 100%
+    rgba(7, 26, 54, 0.22) 0%,
+    rgba(7, 26, 54, 0.52) 42%,
+    rgba(3, 14, 31, 0.9) 100%
   );
 }
 
@@ -2692,13 +2749,13 @@ button, input, select, textarea {
 
 .campus-pillar-title {
   font-family: var(--font-system);
-  font-size: 1.25rem;
+  font-size: clamp(1.2rem, 1.45vw, 1.45rem);
   font-weight: 800;
   color: #ffffff;
   text-transform: uppercase;
   letter-spacing: 2px;
   margin: 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
@@ -2709,27 +2766,27 @@ button, input, select, textarea {
 
 .campus-pillar-accent {
   display: block;
-  width: 42px;
+  width: 44px;
   height: 3px;
   background: #E5B73B;
   border-radius: 2px;
   margin: 0.85rem auto 1.25rem auto;
   transition: width 0.35s ease, background-color 0.35s ease;
-  box-shadow: 0 2px 6px rgba(229, 183, 59, 0.35);
+  box-shadow: 0 2px 6px rgba(229, 183, 59, 0.4);
 }
 
 .campus-pillar-card:hover .campus-pillar-accent {
-  width: 64px;
+  width: 66px;
   background: #fbbf24;
 }
 
 .campus-pillar-desc {
   font-family: var(--font-system);
-  font-size: 0.88rem;
+  font-size: clamp(0.85rem, 0.98vw, 0.92rem);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   margin: 0;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
   transition: color 0.3s ease;
 }
 
@@ -2749,7 +2806,7 @@ button, input, select, textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  opacity: 0.88;
+  opacity: 0.9;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2759,7 +2816,7 @@ button, input, select, textarea {
   border-color: #E5B73B;
   color: #071a36;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(229, 183, 59, 0.3);
+  box-shadow: 0 8px 20px rgba(229, 183, 59, 0.35);
 }
 
 .campus-pillar-card:hover .campus-pillar-btn i {
@@ -2768,13 +2825,21 @@ button, input, select, textarea {
 }
 
 @media (max-width: 991px) {
+  .campus-tour-showcase {
+    min-height: auto;
+  }
+  .campus-tour-header-container {
+    padding: 3.5rem 1.5rem 2rem 1.5rem;
+  }
   .campus-pillars-deck {
     flex-direction: column;
     height: auto;
-    border-radius: 20px;
+    border-radius: 0;
+    min-height: auto;
   }
   .campus-pillar-card {
-    min-height: 230px;
+    min-height: 240px;
+    height: auto;
     border-right: none;
     border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
   }
@@ -2789,16 +2854,19 @@ button, input, select, textarea {
   }
   .campus-pillar-content {
     max-width: 520px;
-    padding: 2rem 1.25rem;
+    padding: 2.25rem 1.5rem;
   }
 }
 
 @media (max-width: 576px) {
+  .campus-tour-header-container {
+    padding: 3rem 1.15rem 1.75rem 1.15rem;
+  }
   .campus-pillar-card {
-    min-height: 210px;
+    min-height: 220px;
   }
   .campus-pillar-title {
-    font-size: 1.12rem;
+    font-size: 1.15rem;
     letter-spacing: 1.5px;
   }
   .campus-pillar-accent {
