@@ -5660,3 +5660,415 @@ html.lenis, html.lenis body {
 .animate-fade-in-up {
   animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* ==========================================================================
+   CAMPUS LOCATION SHOWCASE (Split Dark Map & Signature Red Direction Card)
+   ========================================================================== */
+
+.campus-location-section {
+  scroll-margin-top: 85px;
+  position: relative;
+  width: 100%;
+  background: #11141a;
+  overflow: hidden;
+  box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.location-stage {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Background Map Area */
+.location-map-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #181d24;
+}
+
+.location-map-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(100%) invert(92%) contrast(85%) brightness(95%);
+  -webkit-filter: grayscale(100%) invert(92%) contrast(85%) brightness(95%);
+  pointer-events: auto;
+}
+
+.location-map-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(17, 20, 26, 0.4) 0%, transparent 40%, rgba(17, 20, 26, 0.2) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Red Pin Marker on the Map */
+.map-target-pin {
+  position: absolute;
+  left: 65%;
+  top: 42%;
+  transform: translate(-50%, -100%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-target-pin:hover {
+  transform: translate(-50%, -108%) scale(1.08);
+}
+
+.map-pin-body {
+  font-size: 3.2rem;
+  color: #e52427;
+  filter: drop-shadow(0 6px 14px rgba(229, 36, 39, 0.55));
+  line-height: 1;
+}
+
+.map-pin-pulse {
+  width: 24px;
+  height: 10px;
+  background: rgba(229, 36, 39, 0.45);
+  border-radius: 50%;
+  margin-top: -6px;
+  animation: pinRipple 2.2s infinite ease-out;
+}
+
+@keyframes pinRipple {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.map-pin-tag {
+  background: #ffffff;
+  color: #071a36;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.5rem;
+  white-space: nowrap;
+  pointer-events: none;
+  border: 1px solid rgba(7, 26, 54, 0.08);
+}
+
+.pin-tag-title {
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #002C62;
+}
+
+.pin-tag-sub {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Map Orientation Compass */
+.map-compass-badge {
+  position: absolute;
+  top: 24px;
+  left: calc(42% + 28px);
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 1.35rem;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Left Signature Red Location Card */
+.location-brand-card {
+  position: relative;
+  z-index: 6;
+  width: 42%;
+  min-width: 440px;
+  max-width: 560px;
+  background: linear-gradient(135deg, #e52427 0%, #c41c1f 55%, #a51316 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.75rem 3.5rem 3.75rem 4.5rem;
+  box-shadow: 15px 0 40px rgba(0, 0, 0, 0.4);
+  overflow: visible;
+}
+
+.location-card-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('../images/campus-building.jpg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Dark Navy Geometric Shard at bottom right */
+.location-card-navy-shard {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 150px;
+  height: 190px;
+  background: #002C62;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  -webkit-clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.location-card-navy-shard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 48%, rgba(255, 255, 255, 0.45) 50%, #004599 52%);
+}
+
+/* Overlapping Circular Pin Badge on Seam */
+.location-seam-badge {
+  position: absolute;
+  right: -29px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.seam-badge-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #e52427;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  border: 3px solid rgba(255, 255, 255, 0.35);
+}
+
+.seam-badge-core {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #002C62;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Body Content */
+.location-card-body {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.location-info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.location-group-title {
+  font-family: var(--font-system);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.45rem;
+}
+
+.location-group-title .title-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.location-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.location-info-row .info-icon {
+  color: #ffffff;
+  font-size: 1.25rem;
+  margin-top: 0.25rem;
+  width: 20px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.location-info-row .info-text {
+  font-family: var(--font-system);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.location-info-row .info-text p {
+  margin: 0 0 0.2rem 0;
+}
+
+.location-info-row .info-text p.inst-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.location-info-row .info-text a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.location-info-row .info-text a:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+.location-info-row .phone-sep {
+  margin: 0 0.35rem;
+  opacity: 0.7;
+}
+
+/* CTA Buttons */
+.location-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.btn-location-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.35rem;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  background: transparent;
+  font-family: var(--font-system);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-location-action:hover {
+  background: #ffffff;
+  color: #c41c1f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.btn-location-action.secondary {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-location-action.secondary:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #002C62;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .location-stage {
+    flex-direction: column-reverse;
+    min-height: auto;
+  }
+  .location-brand-card {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    padding: 3rem 2rem 3.5rem 2rem;
+  }
+  .location-map-wrapper {
+    position: relative;
+    height: 360px;
+  }
+  .location-seam-badge {
+    right: auto;
+    left: 50%;
+    top: -29px;
+    transform: translateX(-50%);
+  }
+  .map-compass-badge {
+    left: 18px;
+    top: 18px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+  .map-target-pin {
+    left: 50%;
+    top: 50%;
+  }
+}
+
+@media (max-width: 640px) {
+  .location-brand-card {
+    padding: 2.5rem 1.25rem 2.75rem 1.25rem;
+  }
+  .location-card-navy-shard {
+    width: 95px;
+    height: 120px;
+  }
+  .location-card-actions {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .btn-location-action {
+    width: 100%;
+  }
+  .map-pin-tag {
+    padding: 0.35rem 0.65rem;
+  }
+  .pin-tag-title {
+    font-size: 0.76rem;
+  }
+}
