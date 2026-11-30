@@ -2024,6 +2024,13 @@ button, input, select, textarea {
   }
 }
 
+@media (max-width: 480px) {
+  .oxford-directory-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.15rem);
+    letter-spacing: -0.6px;
+  }
+}
+
 
 /* ==========================================================================
    WHY CHOOSE BANASWADI (Kristu Jayanti Style Feature Cards)
@@ -2609,8 +2616,7 @@ button, input, select, textarea {
   justify-content: stretch;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, rgba(14, 116, 144, 0.16) 0%, transparent 60%),
-              linear-gradient(180deg, #071a36 0%, #030e1f 100%);
+  background: #ffffff;
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -2618,42 +2624,16 @@ button, input, select, textarea {
 
 .campus-tour-header-container {
   width: 100%;
-  padding: clamp(3.2rem, 5.2vh, 4.4rem) 1.5rem clamp(1.2rem, 2vh, 1.8rem) 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
+  padding: clamp(3.5rem, 5vh, 4.5rem) 0 clamp(2rem, 3vh, 2.75rem) 0;
+  background: #ffffff;
+  display: block;
+  text-align: left;
   box-sizing: border-box;
-  text-align: center;
+  flex-shrink: 0;
 }
 
-.campus-tour-header {
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.campus-tour-header .section-tag {
-  background: rgba(229, 183, 59, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(229, 183, 59, 0.35);
-  margin-bottom: 0.6rem;
-}
-
-.campus-tour-header .section-title {
-  color: #ffffff;
-  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-}
-
-.campus-tour-header .section-subtitle {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
-  line-height: 1.6;
-  margin: 0 auto;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+.campus-tour-lead-wrap {
+  max-width: 680px;
 }
 
 .campus-pillars-deck {
@@ -2833,7 +2813,7 @@ button, input, select, textarea {
     min-height: auto;
   }
   .campus-tour-header-container {
-    padding: 3.5rem 1.5rem 2rem 1.5rem;
+    padding: 3.5rem 0 2rem 0;
   }
   .campus-pillars-deck {
     flex-direction: column;
@@ -2864,7 +2844,7 @@ button, input, select, textarea {
 
 @media (max-width: 576px) {
   .campus-tour-header-container {
-    padding: 3rem 1.15rem 1.75rem 1.15rem;
+    padding: 2.75rem 0 1.5rem 0;
   }
   .campus-pillar-card {
     min-height: 220px;
