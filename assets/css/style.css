@@ -5669,514 +5669,280 @@ html.lenis, html.lenis body {
    DISTINCTIVE HALLMARKS (Studio Freight Split-Column Sticky Motion Showcase)
    ========================================================================== */
 
-.hallmarks-split-section {
+/* ==========================================================================
+   WHY CHOOSE US - DISTINCTIVE HALLMARKS (Square Shape Showcase)
+   Reference Match: Ethereal Cobalt Blue Aura + Frosted Glassmorphism Pills +
+   Square Aspect Ratio (1:1) for All Slots 1, 2, 3, 4, 5, 6
+   ========================================================================== */
+
+.why-choose-square-section {
   position: relative;
-  z-index: 10;
-  background-image: linear-gradient(135deg, rgba(30, 29, 64, 0.42) 0%, rgba(7, 26, 54, 0.25) 50%, rgba(30, 29, 64, 0.48) 100%), url('../images/why-choose-bg.webp');
-  background-size: cover;
-  background-position: center bottom;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  border-bottom-left-radius: 36px;
-  border-bottom-right-radius: 36px;
-  box-shadow: 0 24px 60px rgba(7, 26, 54, 0.16);
-  padding: 6rem 0 6.5rem 0;
+  background: #ffffff;
+  padding: 5.5rem 0 6.5rem 0;
+  overflow: hidden;
 }
 
-@keyframes kickerPulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(1, 146, 63, 0.5); }
-  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(1, 146, 63, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(1, 146, 63, 0); }
+.why-square-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-.kicker-pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--med-green);
-  display: inline-block;
-  animation: kickerPulse 2s infinite;
+.why-square-lead-wrap {
+  margin-top: 1.5rem;
+  margin-bottom: 3.5rem;
 }
 
-.hallmarks-layout {
+/* 6-Card Square Grid */
+.why-square-grid {
   display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 4.5rem;
-  align-items: start;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
 }
 
-/* Sticky Left Rail */
-.hallmarks-sticky-rail {
-  position: -webkit-sticky;
-  position: sticky;
-  top: 96px;
-  align-self: start;
-  height: fit-content;
-  z-index: 5;
-}
-
-.hallmarks-sticky-inner {
-  display: flex;
-  flex-direction: column;
-  background: rgba(7, 26, 54, 0.55);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  padding: 2.25rem 2rem;
+/* Square Card Container (aspect-ratio: 1 / 1) */
+.why-square-card {
+  aspect-ratio: 1 / 1;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.3);
-}
-
-.hallmarks-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-system);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: #4ade80;
-  background: rgba(1, 146, 63, 0.25);
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-full);
-  margin-bottom: 1.25rem;
-  width: fit-content;
-}
-
-.hallmarks-sticky-title {
-  font-family: var(--font-system);
-  font-size: 2.35rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.15;
-  margin: 0 0 1.25rem 0;
-  letter-spacing: -0.6px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-}
-
-.hallmarks-sticky-lead {
-  font-family: var(--font-system);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0 0 2rem 0;
-}
-
-/* Progress Dock in Sticky Rail */
-.hallmarks-progress-dock {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-  padding: 1.15rem 1.35rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  margin-bottom: 2rem;
-  transition: all 0.3s ease;
-}
-
-.dock-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.4rem;
-}
-
-.dock-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.7);
-  font-weight: 700;
-}
-
-.dock-step {
-  color: #4ade80;
-  font-weight: 800;
-  font-size: 0.85rem;
-  font-family: var(--font-system);
-}
-
-.dock-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 0.75rem 0;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.2s ease;
-}
-
-.dock-bar-track {
-  height: 4px;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.dock-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--med-green), #00c950);
-  border-radius: 4px;
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hallmarks-rail-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-}
-
-.hallmarks-rail-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.8rem 1.25rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.hallmarks-rail-btn:hover {
-  background: var(--med-green-dark);
-  border-color: var(--med-green-dark);
-  color: #ffffff;
-  transform: translateX(3px);
-}
-
-.hallmarks-rail-btn.secondary {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-}
-
-.hallmarks-rail-btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ffffff;
-  color: #ffffff;
-}
-
-/* Right Scrolling Column */
-.hallmarks-scroll-col {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.hallmarks-lead-statement {
-  padding: 1.75rem 2.25rem;
-  margin-bottom: 2rem;
-  background: rgba(7, 26, 54, 0.5);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-}
-
-.scrub-lead-text {
-  font-family: var(--font-system);
-  font-size: 1.45rem;
-  line-height: 1.55;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  margin: 0;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  transition: color 0.4s ease;
-}
-
-.scrub-lead-text.active-scrub {
-  color: #ffffff;
-}
-
-.hallmarks-rows-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-/* Numbered Hallmark Spotlight Row Card (Transparent Glassmorphism for Slots 1-6) */
-.hallmark-spotlight-row {
   position: relative;
-  padding: 2.25rem 2.5rem;
-  background: rgba(7, 26, 54, 0.42);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 24px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
-  margin-bottom: 1.75rem;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  opacity: 0.75;
-  transform: translateY(6px) scale(0.985) translateZ(0);
-  -webkit-transform: translateY(6px) scale(0.985) translateZ(0);
-  will-change: transform, opacity;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
 }
 
-.hallmark-spotlight-row.in-spotlight {
-  opacity: 1.0;
-  background: rgba(7, 26, 54, 0.62);
-  transform: translateY(0) scale(1.0);
-  border-color: rgba(1, 146, 63, 0.65);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(1, 146, 63, 0.35);
+.why-square-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 55px rgba(13, 53, 173, 0.18);
+  border-color: rgba(37, 99, 235, 0.3);
 }
 
-.hallmark-spotlight-row.in-spotlight .row-corner-crosshair {
-  color: #4ade80;
-  opacity: 1;
+/* Top Ethereal Blue Aura Graphic (Matching Reference Image) */
+.card-top-aura {
+  flex: 1 1 54%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.4rem;
+  background: radial-gradient(circle at 65% 35%, #2563eb 0%, #1d4ed8 35%, #0f2e82 75%, #081745 100%);
+  transition: filter 0.4s ease;
 }
 
-.row-corner-crosshair {
+.why-square-card:hover .card-top-aura {
+  filter: brightness(1.08);
+}
+
+/* Subtle Film Grain Noise Texture Overlay */
+.card-top-aura::before {
+  content: '';
   position: absolute;
-  font-family: monospace;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.35);
-  user-select: none;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.35;
   pointer-events: none;
-  line-height: 1;
 }
 
-.row-corner-crosshair.top-left {
-  top: -8px;
-  left: 0;
+/* Radiant Aura Soft Glow */
+.card-top-aura::after {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #60a5fa;
+  filter: blur(55px);
+  top: -30px;
+  right: -20px;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.row-corner-crosshair.top-right {
-  top: -8px;
-  right: 0;
+.why-square-card:hover .card-top-aura::after {
+  opacity: 0.75;
+  transform: scale(1.15);
 }
 
-.hallmark-row-content {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-.hallmark-row-info {
+.aura-header {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
 }
 
-.hallmark-index-tag {
+.aura-index {
   font-family: var(--font-system);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 800;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-  transition: all 0.3s ease;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 1px;
 }
 
-.hallmark-spotlight-row.in-spotlight .hallmark-index-tag {
+/* Center Frosted Glassmorphism Pill (Reference Image ZERONODE style) */
+.frosted-pill-center {
+  align-self: center;
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.55rem 1.35rem;
+  border-radius: 9999px;
   color: #ffffff;
-  background: var(--med-green-dark);
-  border-color: var(--med-green-dark);
-  box-shadow: 0 4px 14px rgba(1, 146, 63, 0.4);
-}
-
-.hallmark-row-title {
   font-family: var(--font-system);
-  font-size: 1.45rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 0.85rem 0;
-  letter-spacing: -0.3px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  white-space: nowrap;
 }
 
-.hallmark-row-desc {
-  font-family: var(--font-system);
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.88);
-  font-weight: 400;
-  margin: 0 0 1.25rem 0;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+.frosted-pill-center i {
+  color: #93c5fd;
+  font-size: 0.92rem;
 }
 
-.hallmark-tags-wrap {
+.why-square-card:hover .frosted-pill-center {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.04);
+}
+
+/* Floating Pill Badges (Reference Image Card 3 style) */
+.aura-pills-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.hallmark-mini-tag {
-  display: inline-flex;
-  align-items: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 0.35rem 0.7rem;
-  border-radius: 6px;
-}
-
-.hallmark-mini-tag i {
-  color: #22c55e;
-  font-size: 0.75rem;
-}
-
-/* Hallmark Card Frame (Right Sub-Column Metric Box) */
-.hallmark-card-frame {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 18px;
-  padding: 1.75rem 1.5rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   position: relative;
-  overflow: hidden;
-  transition: all 0.35s ease;
+  z-index: 2;
 }
 
-.hallmark-spotlight-row.in-spotlight .hallmark-card-frame {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(1, 146, 63, 0.45);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
-  transform: translateY(-2px);
+.frosted-pill-mini {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
 }
 
-.card-frame-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #4ade80;
-  background: rgba(1, 146, 63, 0.25);
-  border: 1px solid rgba(74, 222, 128, 0.3);
-  padding: 0.3rem 0.65rem;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
+.frosted-pill-mini i {
+  color: #93c5fd;
+  margin-right: 0.25rem;
 }
 
-.card-frame-metric {
-  font-family: var(--font-system);
-  font-size: 2.35rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.1;
-  margin: 0.5rem 0 0.25rem 0;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-}
-
-.card-frame-sub {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.4;
-  margin-bottom: 0.85rem;
-  font-weight: 500;
-}
-
-.card-frame-strip {
+/* Bottom Crisp White Panel (Reference Image Card 2 style) */
+.card-bottom-panel {
+  flex: 0 0 46%;
+  background: #ffffff;
+  padding: 1.35rem 1.4rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
+  justify-content: space-between;
+  position: relative;
 }
 
-.card-frame-strip span {
+.card-title {
+  font-family: var(--font-system);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #071a36;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+  margin: 0 0 0.45rem 0;
+}
+
+.card-desc {
+  font-family: var(--font-system);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #475569;
+  font-weight: 400;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer-mark {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f1f5f9;
 }
 
-.card-frame-strip span i {
-  color: #22c55e;
-  font-size: 0.75rem;
+.card-tag-label {
+  font-family: var(--font-system);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #2563eb;
+}
+
+/* Circular Geometric Logo Mark matching Reference Image */
+.card-seal-icon {
+  width: 22px;
+  height: 22px;
+  color: #071a36;
+  opacity: 0.85;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.why-square-card:hover .card-seal-icon {
+  transform: rotate(90deg) scale(1.1);
+  color: #2563eb;
 }
 
 /* Responsive Rules */
-@media (max-width: 991px) {
-  .hallmarks-layout {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+@media (max-width: 1080px) {
+  .why-square-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
   }
-  .hallmarks-sticky-rail {
-    position: static;
-  }
-  .hallmark-row-content {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .hallmark-spotlight-row {
-    padding: 2rem 1.75rem;
-    opacity: 0.92;
-    transform: none;
-    filter: none;
-  }
-  .hallmark-spotlight-row.in-spotlight {
-    opacity: 1.0;
+  .why-choose-square-section {
+    padding: 4.5rem 0 5.5rem 0;
   }
 }
 
-@media (max-width: 768px) {
-  .hallmarks-split-section {
-    padding: 3.5rem 0 4rem 0;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-    background-image: linear-gradient(180deg, rgba(30, 29, 64, 0.45) 0%, rgba(7, 26, 54, 0.35) 100%), url('../images/why-choose-bg.webp');
-    background-size: cover;
-    background-position: center bottom;
-    background-attachment: scroll;
+@media (max-width: 640px) {
+  .why-choose-square-section {
+    padding: 3rem 0 4rem 0;
   }
-  .hallmarks-sticky-inner {
-    padding: 1.75rem 1.25rem;
-    background: rgba(7, 26, 54, 0.6);
+  .why-square-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
-  .hallmarks-lead-statement {
-    padding: 1.5rem 1.25rem;
-    background: rgba(7, 26, 54, 0.55);
-    border-radius: 16px;
-    margin-bottom: 1.5rem;
+  .why-square-card {
+    aspect-ratio: auto;
+    min-height: 400px;
   }
-  .hallmark-spotlight-row {
-    padding: 1.75rem 1.25rem;
-    border-radius: 18px;
-    margin-bottom: 1.25rem;
-    background: rgba(7, 26, 54, 0.55);
+  .card-top-aura {
+    padding: 1.25rem 1.15rem;
+    min-height: 200px;
   }
-  .hallmarks-sticky-title {
-    font-size: 1.85rem;
-  }
-  .scrub-lead-text {
-    font-size: 1.15rem;
-  }
-  .hallmark-row-title {
-    font-size: 1.25rem;
-  }
-  .card-frame-metric {
-    font-size: 2rem;
+  .card-bottom-panel {
+    padding: 1.25rem 1.15rem;
   }
 }
 
