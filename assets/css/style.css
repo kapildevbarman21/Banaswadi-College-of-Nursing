@@ -5990,9 +5990,9 @@ html.lenis, html.lenis body {
 }
 
 .rotator-keyword-blue {
-  color: #38bdf8;
+  color: #2563eb;
   display: inline-block;
-  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.98), 0 0 32px rgba(56, 189, 248, 0.65);
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.98), 0 0 35px rgba(13, 50, 104, 0.9), 0 0 16px rgba(37, 99, 235, 0.6);
   transition: color 0.3s ease;
 }
 

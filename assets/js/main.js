@@ -970,6 +970,25 @@ function initHeroTextRotator() {
 
   startRotator();
 
+  // Expose hero rotator controls on window
+  window.heroRotator = {
+    cycleNextText,
+    startRotator,
+    stopRotator,
+    goToIndex: function(idx) {
+      stopRotator();
+      texts.forEach((t, i) => {
+        if (i === idx) {
+          t.classList.add('active');
+          t.classList.remove('leaving');
+        } else {
+          t.classList.remove('active', 'leaving');
+        }
+      });
+      currentIndex = idx;
+    }
+  };
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       stopRotator();
