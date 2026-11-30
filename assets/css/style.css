@@ -2115,6 +2115,11 @@ button, input, select, textarea {
    CLINICAL TRAINING & HOSPITALS SHOWCASE
    ========================================================================== */
 
+.clinical-lead-wrap {
+  max-width: 760px;
+  margin-bottom: 2.75rem;
+}
+
 .hospitals-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
