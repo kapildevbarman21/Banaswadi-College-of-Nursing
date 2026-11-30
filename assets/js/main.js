@@ -35,7 +35,7 @@ function initStickyHeader() {
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  }, { passive: true });
 }
 
 /* ==========================================================================
@@ -491,10 +491,14 @@ function initScrollTop() {
     } else {
       scrollBtn.classList.remove('visible');
     }
-  });
+  }, { passive: true });
 
   scrollBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (globalLenis) {
+      globalLenis.scrollTo(0, { duration: 0.9 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   });
 }
 
@@ -665,19 +669,27 @@ let globalLenis = null;
 function initSmoothScroll() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  // Don't hijack mobile/touch devices; mobile browsers have hardware 120Hz native momentum
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 820);
+
   function setupLenis() {
     if (typeof Lenis === 'undefined') return;
 
+    // On touch devices, keep native momentum scrolling
+    if (isTouchDevice) {
+      document.documentElement.classList.remove('lenis');
+      return;
+    }
+
     globalLenis = new Lenis({
-      duration: 1.25,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Luxurious exponential deceleration
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
+      lerp: 0.1, // Instantaneous, silky smooth momentum response
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.6,
+      smoothWheel: true,
+      syncTouch: false,
+      touchMultiplier: 0,
       infinite: false
     });
+    window.globalLenis = globalLenis;
 
     function raf(time) {
       globalLenis.raf(time);
@@ -693,7 +705,12 @@ function initSmoothScroll() {
           const target = document.querySelector(href);
           if (target) {
             e.preventDefault();
-            globalLenis.scrollTo(target, { offset: -70, duration: 1.3 });
+            if (globalLenis) {
+              globalLenis.scrollTo(target, { offset: -70, duration: 0.85 });
+            } else {
+              const top = target.getBoundingClientRect().top + window.scrollY - 70;
+              window.scrollTo({ top, behavior: 'smooth' });
+            }
           }
         }
       });

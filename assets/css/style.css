@@ -61,11 +61,16 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
   max-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -2028,7 +2033,7 @@ button, input, select, textarea {
   background-image: url('../images/why-choose-bg.jpg');
   background-size: cover;
   background-position: center top;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-repeat: no-repeat;
 }
 
@@ -4929,7 +4934,7 @@ html.lenis, html.lenis body {
   background: linear-gradient(135deg, rgba(7, 26, 54, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(7, 26, 54, 0.2) 100%), url('../images/why-choose-bg.jpg');
   background-size: cover;
   background-position: center 25%;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-repeat: no-repeat;
   border-bottom-left-radius: 36px;
   border-bottom-right-radius: 36px;
@@ -5157,15 +5162,17 @@ html.lenis, html.lenis body {
   position: relative;
   padding: 2.25rem 2.5rem;
   background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(7, 26, 54, 0.06);
   margin-bottom: 1.75rem;
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   opacity: 0.7;
-  transform: translateY(6px) scale(0.985);
+  transform: translateY(6px) scale(0.985) translateZ(0);
+  -webkit-transform: translateY(6px) scale(0.985) translateZ(0);
+  will-change: transform, opacity;
 }
 
 .hallmark-spotlight-row.in-spotlight {
