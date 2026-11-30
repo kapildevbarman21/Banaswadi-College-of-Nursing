@@ -1000,359 +1000,253 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   STATUTORY ACCREDITATIONS & RECOGNITIONS (Presentation Slide Reference Match)
+   STATUTORY ACCREDITATION & AFFILIATIONS (Architectural Editorial Grid)
+   Reference Match: Staggered 4-Column Layout with Rotated Number Anchors
    ========================================================================== */
-:root {
-  --stat-slash: #b15b82;
-  --stat-sub: #b15b82;
-  --stat-ribbon-1: #b15b82;
-  --stat-ribbon-2: #9d3f6a;
-  --stat-ribbon-3: #6e3651;
-  --stat-ribbon-4: #522539;
-}
-
 .accreditations-strip {
-  padding: 4.5rem 0 5rem 0;
+  padding: 5rem 0 7rem 0;
   background: #ffffff;
   position: relative;
   overflow: hidden;
 }
 
 .statutory-section-wrap {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-/* Header styled matching slide header */
-.statutory-slide-header {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 3.5rem;
+.statutory-lead-wrap {
+  margin-top: 1.5rem;
+  margin-bottom: 4.5rem;
 }
 
-.statutory-title-graphic {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
-}
-
-.graphic-trapezoid {
-  width: 48px;
-  height: 40px;
-  background: #334155;
-  clip-path: polygon(0 0, 100% 0, 68% 100%, 0 100%);
-}
-
-.graphic-slash {
-  width: 16px;
-  height: 40px;
-  background: var(--stat-slash);
-  transform: skewX(-21deg);
-}
-
-.statutory-title-content {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.statutory-main-title {
-  font-family: var(--font-system);
-  font-size: 2.25rem;
-  font-weight: 900;
-  font-style: italic;
-  color: #0f172a;
-  letter-spacing: -0.6px;
-  text-transform: uppercase;
-  margin: 0;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.statutory-subtitle {
-  font-family: var(--font-system);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: #64748b;
-  max-width: 600px;
-  border-left: 2px solid #e2e8f0;
-  padding-left: 1.25rem;
-  margin: 0;
-}
-
-/* 4-Column Slanted Presentation Timeline Track */
-.statutory-timeline-track {
+/* 4-Column Architectural Editorial Grid */
+.arch-editorial-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  column-gap: 1.15rem;
+  column-gap: 2.25rem;
+  row-gap: 2.5rem;
+  align-items: start;
   position: relative;
 }
 
-.statutory-timeline-col {
+/* Alternating Staggered Rhythm: Col 1 & 3 are offset down (Low); Col 2 & 4 are baseline (High) */
+.arch-col-stagger-low {
+  transform: translateY(65px);
+}
+
+.arch-col-stagger-high {
+  transform: translateY(0);
+}
+
+.arch-card {
   display: flex;
   flex-direction: column;
   position: relative;
-}
-
-/* Fixed slot heights to guarantee collinear ribbons */
-.timeline-slot {
-  height: 220px;
-  position: relative;
-}
-
-/* Visual Box: Crisp Parallelogram */
-.slanted-card {
-  width: 100%;
-  height: 100%;
-  transform: skewX(-21deg);
-  overflow: hidden;
-  position: relative;
-  background: #0f172a;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-  cursor: pointer;
-}
-
-.statutory-timeline-col:hover .slanted-card {
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
-  transform: skewX(-21deg) translateY(-4px);
-}
-
-/* Inner unskewed container */
-.slanted-card-inner {
-  width: 100%;
-  height: 100%;
-  transform: skewX(21deg) scale(1.35);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%) contrast(1.15) brightness(0.68);
-  transition: transform 0.5s ease, filter 0.5s ease;
-}
-
-.statutory-timeline-col:hover .card-photo {
-  transform: scale(1.08);
-  filter: grayscale(20%) contrast(1.1) brightness(0.65);
-}
-
-.card-photo-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.7) 100%);
-}
-
-/* Emblem inside the photo */
-.card-emblem {
-  position: relative;
-  z-index: 2;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #ffffff;
-  padding: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(255, 255, 255, 0.92);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.statutory-timeline-col:hover .card-emblem {
-  transform: scale(1.1);
+.arch-card:hover {
+  transform: translateY(-4px);
 }
 
-.card-emblem img {
+.arch-col-stagger-low.arch-card:hover {
+  transform: translateY(61px);
+}
+
+/* Rotated Top Number Anchor (.01, .02, .03, .04) */
+.arch-number-wrap {
+  display: flex;
+  justify-content: flex-end;
+  height: 85px;
+  margin-bottom: 0.85rem;
+  position: relative;
+}
+
+.arch-number {
+  font-family: var(--font-system);
+  font-size: 4.8rem;
+  font-weight: 900;
+  color: #0b1320;
+  line-height: 1;
+  letter-spacing: -3px;
+  transform: rotate(90deg) translateX(12px);
+  transform-origin: top right;
+  user-select: none;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+
+.arch-card:hover .arch-number {
+  color: #1d4ed8;
+}
+
+/* Typographic Metadata (Right-Aligned Editorial Hierarchy) */
+.arch-meta-wrap {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.arch-kicker {
+  font-family: var(--font-system);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #0f172a;
+}
+
+.arch-title {
+  font-family: var(--font-system);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #071a36;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.arch-subtitle {
+  font-family: var(--font-system);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2563eb;
+  line-height: 1.4;
+}
+
+.arch-desc {
+  font-family: var(--font-system);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #64748b;
+  margin-top: 0.35rem;
+}
+
+/* Rectangular Architectural Photo Box at Bottom */
+.arch-photo-box {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.arch-card:hover .arch-photo-box {
+  box-shadow: 0 18px 36px rgba(13, 50, 104, 0.18);
+}
+
+.arch-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.15) brightness(0.75);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.arch-card:hover .arch-photo {
+  filter: grayscale(15%) contrast(1.08) brightness(0.78);
+  transform: scale(1.06);
+}
+
+/* Floating Official Council Emblem Badge */
+.arch-emblem-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+  transition: transform 0.35s ease;
+}
+
+.arch-card:hover .arch-emblem-badge {
+  transform: scale(1.12);
+}
+
+.arch-emblem-badge img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-/* Ribbon Bar */
-.slanted-ribbon {
+/* Micro badge tag */
+.arch-photo-tag {
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-}
-
-.slot-top .slanted-ribbon {
-  bottom: 0;
-}
-
-.slot-bottom .slanted-ribbon {
-  top: 0;
-}
-
-.ribbon-text {
-  transform: skewX(21deg);
-  font-family: var(--font-system);
-  font-size: 0.82rem;
+  top: 12px;
+  left: 12px;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 1.4px;
   text-transform: uppercase;
+  letter-spacing: 1px;
   color: #ffffff;
-  white-space: nowrap;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-/* Distinctive Slide Palette for Ribbons */
-.ribbon-1 { background: var(--stat-ribbon-1); }
-.ribbon-2 { background: var(--stat-ribbon-2); }
-.ribbon-3 { background: var(--stat-ribbon-3); }
-.ribbon-4 { background: var(--stat-ribbon-4); }
-
-/* Clean Floating Text Block (NO CARD BOX) */
-.clean-text-block {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 0 6px;
-}
-
-.slot-top .clean-text-block {
-  justify-content: flex-end;
-  padding-bottom: 22px;
-}
-
-.slot-bottom .clean-text-block {
-  justify-content: flex-start;
-  padding-top: 22px;
-}
-
-.clean-text-title {
-  font-family: var(--font-system);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 4px 0;
-  letter-spacing: -0.3px;
-  line-height: 1.25;
-}
-
-.clean-text-sub {
-  font-family: var(--font-system);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: var(--stat-sub);
-  margin-bottom: 8px;
-}
-
-.clean-text-desc {
-  font-family: var(--font-system);
-  font-size: 0.86rem;
-  line-height: 1.55;
-  color: #64748b;
-  margin: 0;
+  background: rgba(7, 26, 54, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* Responsive Breakpoints */
 @media (max-width: 1080px) {
-  .statutory-slide-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+  .arch-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2rem;
+    row-gap: 3.5rem;
+  }
+  .arch-col-stagger-low {
+    transform: translateY(30px);
+  }
+  .arch-col-stagger-low.arch-card:hover {
+    transform: translateY(26px);
+  }
+  .statutory-lead-wrap {
     margin-bottom: 2.75rem;
   }
-  .statutory-main-title {
-    font-size: 2rem;
-    white-space: normal;
-  }
-  .statutory-subtitle {
-    border-left: none;
-    padding-left: 0;
-    max-width: 100%;
-  }
-  .statutory-timeline-track {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 36px;
-    column-gap: 24px;
-  }
-  .timeline-slot {
-    height: 200px;
+  .accreditations-strip {
+    padding: 4rem 0 5.5rem 0;
   }
 }
 
 @media (max-width: 640px) {
   .accreditations-strip {
-    padding: 3rem 0 3.5rem 0;
+    padding: 3rem 0 4rem 0;
   }
-  .statutory-slide-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 28px;
+  .statutory-lead-wrap {
+    margin-bottom: 2rem;
   }
-  .graphic-trapezoid {
-    width: 38px;
-    height: 32px;
-  }
-  .graphic-slash {
-    width: 12px;
-    height: 32px;
-  }
-  .statutory-main-title {
-    font-size: 1.48rem;
-    white-space: normal;
-    line-height: 1.22;
-  }
-  .statutory-subtitle {
-    border-left: none;
-    padding-left: 0;
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-  .statutory-timeline-track {
+  .arch-editorial-grid {
     grid-template-columns: 1fr;
-    row-gap: 30px;
+    row-gap: 3rem;
   }
-  .statutory-timeline-col {
-    display: flex;
-    flex-direction: column !important;
+  .arch-col-stagger-low {
+    transform: translateY(0);
   }
-  .statutory-timeline-col:nth-child(2),
-  .statutory-timeline-col:nth-child(4) {
-    flex-direction: column-reverse !important;
+  .arch-col-stagger-low.arch-card:hover {
+    transform: translateY(-4px);
   }
-  .timeline-slot {
-    height: auto;
+  .arch-number-wrap {
+    height: 70px;
+    margin-bottom: 0.5rem;
   }
-  .slanted-card {
-    height: 190px;
-    transform: skewX(-14deg);
+  .arch-number {
+    font-size: 4rem;
   }
-  .slanted-card-inner {
-    transform: skewX(14deg) scale(1.22);
-  }
-  .ribbon-text {
-    transform: skewX(14deg);
-    font-size: 0.78rem;
-    letter-spacing: 1px;
-  }
-  .slanted-ribbon {
-    top: auto !important;
-    bottom: 0 !important;
-  }
-  .clean-text-block {
-    padding: 16px 4px 0 4px !important;
+  .arch-photo-box {
+    height: 200px;
   }
 }
 
