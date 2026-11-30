@@ -2037,10 +2037,10 @@ button, input, select, textarea {
    ========================================================================== */
 
 .why-choose-section {
-  background-image: url('../images/why-choose-bg.webp'), url('../images/why-choose-bg.jpg');
+  background-image: url('../images/why-choose-bg.webp');
   background-size: cover;
-  background-position: center top;
-  background-attachment: scroll;
+  background-position: center bottom;
+  background-attachment: fixed;
   background-repeat: no-repeat;
 }
 
@@ -5353,10 +5353,10 @@ html.lenis, html.lenis body {
 .hallmarks-split-section {
   position: relative;
   z-index: 10;
-  background-image: linear-gradient(135deg, rgba(30, 29, 64, 0.42) 0%, rgba(7, 26, 54, 0.28) 50%, rgba(30, 29, 64, 0.48) 100%), url('../images/why-choose-bg.webp'), url('../images/why-choose-bg.jpg');
+  background-image: linear-gradient(135deg, rgba(30, 29, 64, 0.42) 0%, rgba(7, 26, 54, 0.25) 50%, rgba(30, 29, 64, 0.48) 100%), url('../images/why-choose-bg.webp');
   background-size: cover;
-  background-position: center 25%;
-  background-attachment: scroll;
+  background-position: center bottom;
+  background-attachment: fixed;
   background-repeat: no-repeat;
   border-bottom-left-radius: 36px;
   border-bottom-right-radius: 36px;
@@ -5819,9 +5819,9 @@ html.lenis, html.lenis body {
     padding: 3.5rem 0 4rem 0;
     border-bottom-left-radius: 24px;
     border-bottom-right-radius: 24px;
-    background-image: linear-gradient(180deg, rgba(30, 29, 64, 0.45) 0%, rgba(7, 26, 54, 0.35) 100%), url('../images/why-choose-bg.webp'), url('../images/why-choose-bg.jpg');
+    background-image: linear-gradient(180deg, rgba(30, 29, 64, 0.45) 0%, rgba(7, 26, 54, 0.35) 100%), url('../images/why-choose-bg.webp');
     background-size: cover;
-    background-position: center top;
+    background-position: center bottom;
     background-attachment: scroll;
   }
   .hallmarks-sticky-inner {
