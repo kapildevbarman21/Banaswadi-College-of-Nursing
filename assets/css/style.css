@@ -355,26 +355,48 @@ button, input, select, textarea {
 }
 
 .brand-title {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.16rem;
-  font-size: 1.5rem;
-  font-weight: 800;
+  width: max-content;
+  margin: 0;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: 16px;
   color: #ffffff;
-  letter-spacing: 0.4px;
-  line-height: 1.05;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.brand-title span {
+.brand-line-main {
   display: block;
-  color: #f3c64c;
-  font-size: 0.84rem;
+  font-size: 1.72em;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  line-height: 1.1;
+  color: #ffffff;
+  letter-spacing: 0.148em;
+  line-height: 0.96;
+}
+
+.brand-line-main .brand-cap {
+  font-size: 1.2em;
+  line-height: 0.85;
+}
+
+.brand-line-sub {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #f3c64c;
+  letter-spacing: 0.107em;
+  line-height: 1.15;
+  margin-top: 0.24em;
+}
+
+.brand-line-sub .brand-cap {
+  font-size: 1.15em;
+}
+
+.brand-last {
+  letter-spacing: 0;
 }
 
 /* Navigation Links */
@@ -565,11 +587,7 @@ button, input, select, textarea {
     gap: 0.75rem;
   }
   .brand-title {
-    font-size: 1.32rem;
-  }
-  .brand-title span {
-    font-size: 0.74rem;
-    letter-spacing: 0.65px;
+    font-size: 14px;
   }
   .brand-emblem-img {
     height: 56px;
@@ -4614,6 +4632,23 @@ button, input, select, textarea {
   margin-bottom: 3.5rem;
 }
 
+.footer-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.footer-emblem-img {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-title.footer-brand-title {
+  font-size: 13.5px;
+}
+
 .footer-brand-col p {
   margin-top: 1.25rem;
   line-height: 1.6;
@@ -4922,11 +4957,7 @@ html, body {
     gap: 0.75rem;
   }
   .brand-title {
-    font-size: 1.32rem;
-  }
-  .brand-title span {
-    font-size: 0.74rem;
-    letter-spacing: 0.65px;
+    font-size: 14px;
   }
   .brand-emblem-img {
     height: 56px;
@@ -4985,17 +5016,11 @@ html, body {
   }
 
   .brand-title {
-    font-size: 1.06rem !important;
-    line-height: 1.08 !important;
-    letter-spacing: 0.2px !important;
-    gap: 0.1rem !important;
-    white-space: nowrap !important;
+    font-size: 11.5px !important;
   }
 
-  .brand-title span {
-    font-size: 0.62rem !important;
-    letter-spacing: 0.45px !important;
-    line-height: 1.1 !important;
+  .brand-title.footer-brand-title {
+    font-size: 12.5px !important;
   }
 
   /* Header action buttons on mobile: show search + hamburger; hide big Apply button since it's in drawer */
@@ -5554,10 +5579,7 @@ html, body {
 /* Ultra-Compact Phone Screens (< 380px: iPhone SE, Galaxy Fold) */
 @media (max-width: 380px) {
   .brand-title {
-    font-size: 0.94rem !important;
-  }
-  .brand-title span {
-    font-size: 0.54rem !important;
+    font-size: 10px !important;
   }
   .brand-emblem-img {
     height: 36px !important;
