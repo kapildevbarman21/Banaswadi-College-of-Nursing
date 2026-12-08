@@ -342,7 +342,7 @@ button, input, select, textarea {
 .brand-text-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  justify-content: center;
 }
 
 .brand-tag {
@@ -355,26 +355,26 @@ button, input, select, textarea {
 }
 
 .brand-title {
-  font-size: 1.32rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16rem;
+  font-size: 1.5rem;
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: -0.2px;
-  line-height: 1.15;
+  letter-spacing: 0.4px;
+  line-height: 1.05;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .brand-title span {
+  display: block;
   color: #f3c64c;
-}
-
-.brand-accreditation {
-  font-size: 0.68rem;
-  color: #bfdbfe;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  line-height: 1.12;
-  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
 }
 
 /* Navigation Links */
@@ -565,13 +565,14 @@ button, input, select, textarea {
     gap: 0.75rem;
   }
   .brand-title {
-    font-size: 1.15rem;
+    font-size: 1.32rem;
+  }
+  .brand-title span {
+    font-size: 0.74rem;
+    letter-spacing: 0.65px;
   }
   .brand-emblem-img {
     height: 56px;
-  }
-  .brand-accreditation {
-    font-size: 0.62rem;
   }
   .nav-link {
     padding: 0.45rem 0.55rem;
@@ -4921,13 +4922,14 @@ html, body {
     gap: 0.75rem;
   }
   .brand-title {
-    font-size: 1.15rem;
+    font-size: 1.32rem;
+  }
+  .brand-title span {
+    font-size: 0.74rem;
+    letter-spacing: 0.65px;
   }
   .brand-emblem-img {
     height: 56px;
-  }
-  .brand-accreditation {
-    font-size: 0.62rem;
   }
   .nav-link {
     padding: 0.45rem 0.55rem;
@@ -4983,15 +4985,17 @@ html, body {
   }
 
   .brand-title {
-    font-size: 0.80rem !important;
-    line-height: 1.15 !important;
-    letter-spacing: -0.3px !important;
+    font-size: 1.06rem !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0.2px !important;
+    gap: 0.1rem !important;
     white-space: nowrap !important;
   }
 
-  /* Hide long affiliation subtitle on phones to guarantee zero horizontal scroll */
-  .brand-accreditation {
-    display: none !important;
+  .brand-title span {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.45px !important;
+    line-height: 1.1 !important;
   }
 
   /* Header action buttons on mobile: show search + hamburger; hide big Apply button since it's in drawer */
@@ -5550,10 +5554,13 @@ html, body {
 /* Ultra-Compact Phone Screens (< 380px: iPhone SE, Galaxy Fold) */
 @media (max-width: 380px) {
   .brand-title {
-    font-size: 0.72rem !important;
+    font-size: 0.94rem !important;
+  }
+  .brand-title span {
+    font-size: 0.54rem !important;
   }
   .brand-emblem-img {
-    height: 32px !important;
+    height: 36px !important;
   }
   .hero-title {
     font-size: 1.6rem !important;
