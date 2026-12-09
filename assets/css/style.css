@@ -612,8 +612,8 @@ button, input, select, textarea {
 .hero-carousel-container {
   position: relative;
   width: 100%;
-  height: calc(100vh - 131px);
-  height: calc(100dvh - 131px);
+  height: calc(100vh - 100px);
+  height: calc(100dvh - 100px);
   min-height: 520px;
   overflow: hidden;
   background: #071a36;
@@ -6455,7 +6455,7 @@ html.lenis, html.lenis body {
   content: '';
   position: absolute;
   inset: -30% -18%;
-  background: radial-gradient(ellipse at center, rgba(7, 26, 54, 0.65) 0%, rgba(7, 26, 54, 0.28) 50%, transparent 76%);
+  background: radial-gradient(ellipse at center, rgba(7, 26, 54, 0.72) 0%, rgba(7, 26, 54, 0.35) 50%, transparent 78%);
   pointer-events: none;
   z-index: 1;
   border-radius: 50%;
@@ -6468,56 +6468,80 @@ html.lenis, html.lenis body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Righteous', 'Outfit', sans-serif;
-  font-size: clamp(3.15rem, 6.8vw, 5.25rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(3.15rem, 7vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   z-index: 2;
 }
 
 .rotator-text {
   position: absolute;
-  top: 50%;
   left: 50%;
-  transform: translate(-50%, calc(-50% + 24px));
+  transform: translateX(-50%) translateY(24px);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
-  font-family: 'Righteous', 'Outfit', sans-serif;
-  font-size: clamp(3.15rem, 6.8vw, 5.25rem);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: #ffffff;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9), 0 2px 10px rgba(7, 26, 54, 0.92);
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(3.15rem, 7vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  /* Architectural monoline outline + 45deg hatched fill */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.94) 0px,
+    rgba(255, 255, 255, 0.94) 1.5px,
+    rgba(255, 255, 255, 0.24) 1.5px,
+    rgba(255, 255, 255, 0.24) 4.8px
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.96);
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.92)) drop-shadow(0 2px 6px rgba(7, 26, 54, 0.9));
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
   z-index: 2;
 }
 
 .rotator-text.active {
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%) translateY(0);
   opacity: 1;
   pointer-events: auto;
 }
 
 .rotator-text.leaving {
-  transform: translate(-50%, calc(-50% - 24px));
+  transform: translateX(-50%) translateY(-24px);
   opacity: 0;
   pointer-events: none;
 }
 
 .dot-accent {
+  background-image: none;
+  -webkit-text-fill-color: #E5B73B;
   color: #E5B73B;
+  -webkit-text-stroke: 1.2px #E5B73B;
   display: inline-block;
-  text-shadow: 0 0 16px rgba(229, 183, 59, 0.85), 0 0 30px rgba(229, 183, 59, 0.5);
-  margin-left: 3px;
+  filter: drop-shadow(0 0 12px rgba(229, 183, 59, 0.75));
+  margin-left: 2px;
 }
 
 .rotator-keyword-blue {
-  color: #60a5fa;
   display: inline-block;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.92), 0 2px 10px rgba(7, 26, 54, 0.95), 0 0 24px rgba(37, 99, 235, 0.45);
-  transition: color 0.3s ease;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(186, 230, 253, 0.98) 0px,
+    rgba(186, 230, 253, 0.98) 1.5px,
+    rgba(59, 130, 246, 0.32) 1.5px,
+    rgba(59, 130, 246, 0.32) 4.8px
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.8px #93c5fd;
+  transition: filter 0.3s ease;
 }
 
 .hero-rotator-sub {
@@ -6581,9 +6605,16 @@ html.lenis, html.lenis body {
 
 @media (max-width: 768px) {
   .hero-rotator-headline, .rotator-text {
-    font-size: clamp(1.9rem, 7.2vw, 3rem) !important;
-    letter-spacing: 0.01em !important;
+    font-size: clamp(1.95rem, 7.6vw, 3.1rem) !important;
+    letter-spacing: -0.02em !important;
     white-space: nowrap !important;
+  }
+  .rotator-text,
+  .rotator-keyword-blue {
+    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.96);
+  }
+  .rotator-keyword-blue {
+    -webkit-text-stroke-color: #93c5fd;
   }
   .hero-rotator-headline-wrap {
     min-height: clamp(3rem, 10vw, 4.5rem);
@@ -6607,8 +6638,12 @@ html.lenis, html.lenis body {
 
 @media (max-width: 480px) {
   .hero-rotator-headline, .rotator-text {
-    font-size: clamp(1.65rem, 7.6vw, 2.3rem) !important;
-    letter-spacing: 0.005em !important;
+    font-size: clamp(1.7rem, 7.8vw, 2.35rem) !important;
+    letter-spacing: -0.015em !important;
+  }
+  .rotator-text,
+  .rotator-keyword-blue {
+    -webkit-text-stroke-width: 1.1px;
   }
 }
 
