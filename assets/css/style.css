@@ -4495,23 +4495,6 @@ button, input, select, textarea {
   z-index: 2;
 }
 
-.reviews-sparkle {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.85;
-  z-index: 1;
-}
-
-.reviews-sparkle.sparkle-left {
-  top: 0.75rem;
-  right: 11%;
-}
-
-.reviews-sparkle.sparkle-right {
-  top: 12.25rem;
-  right: 4.5%;
-}
-
 .alumni-lead-wrap {
   max-width: 780px;
   margin-top: 1.25rem;
@@ -4739,9 +4722,6 @@ button, input, select, textarea {
   }
   .pin-reviews-container {
     padding: 0 1.5rem;
-  }
-  .reviews-sparkle {
-    display: none;
   }
   .pin-reviews-deck {
     grid-template-columns: 1fr;
