@@ -4145,27 +4145,25 @@ button, input, select, textarea {
 
 .pin-reviews-fullsection {
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: auto;
+  scroll-margin-top: 84px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  background: radial-gradient(circle at 50% 15%, rgba(14, 116, 144, 0.18) 0%, transparent 60%),
-              radial-gradient(circle at 85% 85%, rgba(1, 146, 63, 0.12) 0%, transparent 50%),
-              linear-gradient(160deg, #071a36 0%, #030e1f 60%, #020814 100%);
-  padding: 6rem 0;
+  background: radial-gradient(circle at 50% 25%, #ffffff 0%, #f6f7fa 65%, #f0f2f7 100%);
+  padding: 5.5rem 0 5rem;
   box-sizing: border-box;
-  overflow: visible;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 .pin-reviews-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 clamp(1.5rem, 3.5vw, 4rem);
+  padding: 0 clamp(1.5rem, 3.5vw, 3.5rem);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -4174,332 +4172,267 @@ button, input, select, textarea {
   z-index: 2;
 }
 
-.pin-reviews-wrapper {
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
-  margin-top: 0;
-  position: relative;
-  box-shadow: none;
-  border: none;
-  overflow: visible;
-  width: 100%;
+.reviews-sparkle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 1;
 }
 
-/* Oxford Header Dark Theme Adaptations for Alumni Spotlights */
-.oxford-dark-header {
-  margin-bottom: 1.5rem;
-  text-align: left;
+.reviews-sparkle.sparkle-left {
+  top: 0.75rem;
+  right: 11%;
 }
 
-.kicker-emerald {
-  color: #4ade80 !important;
-}
-
-.oxford-title-white {
-  color: #ffffff !important;
-}
-
-.oxford-line-white {
-  background: rgba(255, 255, 255, 0.3) !important;
+.reviews-sparkle.sparkle-right {
+  top: 12.25rem;
+  right: 4.5%;
 }
 
 .alumni-lead-wrap {
   max-width: 780px;
-  margin-top: 1.5rem;
-  margin-bottom: 3.5rem;
+  margin-top: 1.25rem;
+  margin-bottom: 3rem;
   text-align: left;
 }
 
-.oxford-lead-white {
-  color: rgba(255, 255, 255, 0.82) !important;
-}
-
-.pin-reviews-header {
-  text-align: center;
-  max-width: 820px;
-  margin: 0 auto 3.5rem auto;
-}
-
-.pin-reviews-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: #00c950;
-  background: rgba(0, 201, 80, 0.12);
-  border: 1px solid rgba(0, 201, 80, 0.25);
-  padding: 0.4rem 1rem;
-  border-radius: var(--radius-full);
-  margin-bottom: 1.15rem;
-}
-
-.pin-reviews-title {
-  font-size: clamp(2rem, 3.2vw, 2.9rem);
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.15;
-  margin: 0 0 1rem 0;
-  letter-spacing: -0.6px;
-}
-
-.pin-reviews-subtitle {
-  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
-  line-height: 1.7;
-  color: #94a3b8;
-  margin: 0;
-}
-
-/* The Interactive Deck */
+/* Fanned 3-Card Editorial Carousel Deck */
 .pin-reviews-deck {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.5rem, 2.5vw, 3rem);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  align-items: stretch;
   position: relative;
-  perspective: 1200px;
-  padding: 3rem 0.5rem 1.5rem 0.5rem;
+  padding: 1.5rem 0.75rem 2.25rem;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Polaroid-Style Review Card */
 .pin-review-card {
   background: #ffffff;
-  border-radius: 20px;
-  padding: 1.15rem 1.15rem 1.75rem 1.15rem;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 22px;
+  padding: 2.25rem 1.85rem 2.35rem;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.055), 0 2px 6px rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.85);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   position: relative;
   cursor: pointer;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.35s ease,
-              border-color 0.35s ease;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  transform-origin: center bottom;
+              opacity 0.35s ease;
   will-change: transform, box-shadow;
 }
 
-/* Organic Resting Tilts (from Pinterest video) */
-.pin-review-card.tilt-1 {
-  transform: rotate(-3deg) translateY(0);
+/* Slot Ordering + Signature Fanned Angles */
+.pin-review-card[data-slot="left"] {
+  order: 1;
+  transform: rotate(-4deg) translateY(18px);
   z-index: 2;
+  opacity: 0.92;
 }
 
-.pin-review-card.tilt-2 {
-  transform: rotate(1.8deg) translateY(12px);
-  z-index: 3;
+.pin-review-card[data-slot="center"] {
+  order: 2;
+  transform: rotate(0deg) translateY(0);
+  z-index: 5;
+  opacity: 1;
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
+  border-color: rgba(203, 213, 225, 0.75);
 }
 
-.pin-review-card.tilt-3 {
-  transform: rotate(-2.2deg) translateY(-4px);
+.pin-review-card[data-slot="right"] {
+  order: 3;
+  transform: rotate(4deg) translateY(18px);
   z-index: 2;
+  opacity: 0.92;
 }
 
-/* Hover Lift Effect (Signature Pinterest motion) */
-.pin-review-card:hover,
-.pin-review-card.is-active {
-  transform: translateY(-55px) rotate(0deg) scale(1.05) !important;
-  z-index: 25 !important;
-  box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.45),
-              0 15px 30px -5px rgba(0, 0, 0, 0.25),
-              0 0 0 2px rgba(1, 146, 63, 0.35) !important;
-  opacity: 1 !important;
+.pin-review-card[data-slot="left"]:hover {
+  transform: rotate(-2deg) translateY(8px) scale(1.02);
+  opacity: 1;
 }
 
-/* Dim sibling cards when deck is hovered */
-.pin-reviews-deck:hover .pin-review-card:not(:hover) {
-  opacity: 0.65;
-  transform: scale(0.975);
+.pin-review-card[data-slot="right"]:hover {
+  transform: rotate(2deg) translateY(8px) scale(1.02);
+  opacity: 1;
 }
 
-.pin-reviews-deck:hover .pin-review-card.tilt-1:not(:hover) {
-  transform: rotate(-3.5deg) scale(0.97);
+.pin-review-card[data-slot="center"]:hover {
+  transform: translateY(-4px);
 }
 
-.pin-reviews-deck:hover .pin-review-card.tilt-2:not(:hover) {
-  transform: rotate(2.2deg) translateY(14px) scale(0.97);
-}
-
-.pin-reviews-deck:hover .pin-review-card.tilt-3:not(:hover) {
-  transform: rotate(-2.8deg) translateY(-6px) scale(0.97);
-}
-
-/* Top Polaroid Photo */
-.pin-card-photo-box {
-  position: relative;
-  width: 100%;
-  height: 220px;
-  border-radius: 14px;
+/* Circular Avatar at Card Top Center */
+.pin-card-avatar-wrap {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
   overflow: hidden;
-  margin-bottom: 1.25rem;
-  background: #f1f5f9;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  border: 2px solid #ffffff;
+  background: #e2e8f0;
+  flex-shrink: 0;
 }
 
-.pin-card-img {
+.pin-card-avatar {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pin-review-card:hover .pin-card-img {
-  transform: scale(1.06);
-}
-
-/* Polaroid Photo Badges */
-.pin-card-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(7, 26, 54, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 0.3rem 0.65rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.pin-card-badge::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #00c950;
-  display: inline-block;
-}
-
-.pin-card-verified-tag {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: var(--primary-navy);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.25rem 0.55rem;
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.pin-card-verified-tag i {
-  color: var(--med-green);
-  font-size: 0.75rem;
-}
-
-/* Card Content Body */
-.pin-card-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.pin-card-stars {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: #f59e0b;
-  font-size: 0.85rem;
-  margin-bottom: 0.85rem;
-}
-
-.pin-card-quote {
-  font-size: 0.925rem;
-  line-height: 1.65;
-  color: #334155;
-  margin: 0 0 1.35rem 0;
-  flex: 1;
-  font-style: italic;
-  font-weight: 500;
-}
-
-.pin-card-footer {
-  padding-top: 1rem;
-  border-top: 1px solid #f1f5f9;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  display: block;
 }
 
 .pin-card-name {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--primary-navy);
-  margin: 0;
-  letter-spacing: -0.2px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
 
 .pin-card-batch {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: #64748b;
-  font-weight: 600;
-  margin-bottom: 0.35rem;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-bottom: 1.35rem;
+  max-width: 260px;
 }
 
-.pin-card-role {
+.pin-card-rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pin-card-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  color: #f97316;
+  font-size: 0.92rem;
+}
+
+.pin-card-score {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pin-card-quote {
+  font-size: 0.88rem;
+  line-height: 1.68;
+  color: #334155;
+  margin: 0;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Carousel Controls: Pill Indicators + Circular Arrows */
+.pin-reviews-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+.pin-reviews-dots {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--med-green-dark);
-  background: rgba(1, 146, 63, 0.08);
-  border: 1px solid rgba(1, 146, 63, 0.2);
-  padding: 0.35rem 0.65rem;
-  border-radius: 6px;
-  width: fit-content;
 }
 
-.pin-card-role i {
-  color: var(--med-green);
-  font-size: 0.8rem;
+.pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.pin-dot.active {
+  width: 22px;
+  background: #f97316;
+}
+
+.pin-reviews-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.pin-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.pin-nav-prev {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.pin-nav-prev:hover {
+  background: #f8fafc;
+  border-color: #0f172a;
+  transform: translateY(-2px);
+}
+
+.pin-nav-next {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1.5px solid #0f172a;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+.pin-nav-next:hover {
+  background: #071a36;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.24);
 }
 
 @media (max-width: 991px) {
   .pin-reviews-fullsection {
-    min-height: auto;
     padding: 4.5rem 0;
   }
   .pin-reviews-container {
     padding: 0 1.5rem;
   }
-  .pin-reviews-header {
-    margin-bottom: 2.5rem;
+  .reviews-sparkle {
+    display: none;
   }
   .pin-reviews-deck {
     grid-template-columns: 1fr;
-    max-width: 580px;
+    max-width: 520px;
     margin: 0 auto;
-    gap: 2.25rem;
-    padding: 1rem 0;
+    padding: 0.5rem 0 1.75rem;
   }
-  .pin-review-card {
+  .pin-review-card[data-slot="left"],
+  .pin-review-card[data-slot="right"] {
+    display: none;
+  }
+  .pin-review-card[data-slot="center"] {
     transform: none !important;
-  }
-  .pin-review-card:hover {
-    transform: translateY(-8px) !important;
-  }
-  .pin-reviews-deck:hover .pin-review-card:not(:hover) {
-    opacity: 1;
-    transform: none;
+    order: 1;
   }
 }
 
@@ -4510,14 +4443,8 @@ button, input, select, textarea {
   .pin-reviews-container {
     padding: 0 1.15rem;
   }
-  .pin-reviews-title {
-    font-size: 1.75rem;
-  }
-  .pin-card-photo-box {
-    height: 200px;
-  }
-  .pin-card-content {
-    padding: 1.15rem 0.25rem 0;
+  .pin-review-card {
+    padding: 1.85rem 1.35rem 2rem;
   }
 }
 

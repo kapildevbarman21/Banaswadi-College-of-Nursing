@@ -1602,93 +1602,101 @@
   </section>
 
   <!-- ==========================================================================
-       GLOBAL ALUMNI SPOTLIGHTS & VERIFIED REVIEWS (Full-Bleed Viewport Section)
+       GLOBAL ALUMNI SPOTLIGHTS & VERIFIED REVIEWS (Editorial Carousel Showcase)
        ========================================================================== -->
   <section class="pin-reviews-fullsection" id="alumni-spotlights">
     <div class="pin-reviews-container">
-      <!-- Alumni Header (Oxford Courses Editorial Style - Dark Theme Adaptation) -->
-      <div class="oxford-directory-header oxford-dark-header">
-        <div class="oxford-kicker-tag kicker-emerald"><i class="fa-solid fa-graduation-cap"></i> Verified Alumni Reviews</div>
-        <h2 class="oxford-directory-title oxford-title-white">Real Journeys. Global Leadership.</h2>
-        <div class="oxford-directory-line oxford-line-white"></div>
+      <!-- Subtle Sparkle Accents (Reference Editorial Framing) -->
+      <svg class="reviews-sparkle sparkle-left" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 0L16.2 11.8L28 14L16.2 16.2L14 28L11.8 16.2L0 14L11.8 11.8L14 0Z" fill="#0f172a"/>
+      </svg>
+      <svg class="reviews-sparkle sparkle-right" width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 0L16.2 11.8L28 14L16.2 16.2L14 28L11.8 16.2L0 14L11.8 11.8L14 0Z" fill="#0f172a"/>
+      </svg>
+
+      <!-- Alumni Header (Oxford Courses Editorial Style) -->
+      <div class="oxford-directory-header">
+        <div class="oxford-kicker-tag"><i class="fa-solid fa-graduation-cap"></i> Verified Alumni Reviews</div>
+        <h2 class="oxford-directory-title">Real Journeys. Global Leadership.</h2>
+        <div class="oxford-directory-line"></div>
       </div>
       <div class="alumni-lead-wrap">
-        <p class="oxford-lead-text oxford-lead-white">
+        <p class="oxford-lead-text">
           From premier bedside clinical postings in Bengaluru to world-renowned healthcare networks across the UK, USA, and beyond.
         </p>
       </div>
 
+      <!-- Fanned 3-Card Alumni Carousel -->
       <div class="pin-reviews-deck" id="pinReviewsDeck">
         <!-- Review Card 1: Anjali Rachel Mathew -->
-        <div class="pin-review-card tilt-1" data-card="1">
-          <div class="pin-card-photo-box">
-            <img src="assets/images/student-3.jpg" alt="Anjali Rachel Mathew - Alumna" class="pin-card-img" loading="lazy">
-            <div class="pin-card-badge">Alumna</div>
-            <div class="pin-card-verified-tag"><i class="fa-solid fa-location-dot"></i> London, UK</div>
+        <article class="pin-review-card" data-card="0" data-slot="left">
+          <div class="pin-card-avatar-wrap">
+            <img src="assets/images/student-3.jpg" alt="Anjali Rachel Mathew - Alumna" class="pin-card-avatar" loading="eager">
           </div>
-          <div class="pin-card-content">
-            <div class="pin-card-stars">
+          <h4 class="pin-card-name">&mdash; Anjali Rachel Mathew, Staff Nurse</h4>
+          <div class="pin-card-batch">B.Sc. Nursing (2019) &bull; Royal London Hospital, NHS UK</div>
+          <div class="pin-card-rating" aria-label="Rated 5.0 out of 5">
+            <span class="pin-card-stars" aria-hidden="true">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="pin-card-quote">
-              "The extensive bedside training at Bowring and Columbia Asia gave me the hands-on clinical poise required to clear my UK NMC CBT and OSCE on the very first attempt. Banaswadi College of Nursing transformed my career!"
-            </p>
-            <div class="pin-card-footer">
-              <h4 class="pin-card-name">Anjali Rachel Mathew</h4>
-              <div class="pin-card-batch">B.Sc. Nursing (Batch of 2019)</div>
-              <div class="pin-card-role">
-                <i class="fa-solid fa-circle-check"></i> Staff Nurse, Royal London Hospital, NHS UK
-              </div>
-            </div>
+            </span>
+            <span class="pin-card-score">5.0</span>
           </div>
-        </div>
+          <p class="pin-card-quote">
+            "The extensive bedside training at Bowring and Columbia Asia gave me the hands-on clinical poise required to clear my UK NMC CBT and OSCE on the very first attempt. Banaswadi College of Nursing transformed my career!"
+          </p>
+        </article>
 
         <!-- Review Card 2: Nikhil S. Kumar -->
-        <div class="pin-review-card tilt-2" data-card="2">
-          <div class="pin-card-photo-box">
-            <img src="assets/images/student-2.jpg" alt="Nikhil S. Kumar - Alumnus" class="pin-card-img" loading="lazy">
-            <div class="pin-card-badge">Alumnus</div>
-            <div class="pin-card-verified-tag"><i class="fa-solid fa-location-dot"></i> Bengaluru</div>
+        <article class="pin-review-card is-center" data-card="1" data-slot="center">
+          <div class="pin-card-avatar-wrap">
+            <img src="assets/images/student-2.jpg" alt="Nikhil S. Kumar - Alumnus" class="pin-card-avatar" loading="eager">
           </div>
-          <div class="pin-card-content">
-            <div class="pin-card-stars">
+          <h4 class="pin-card-name">&mdash; Nikhil S. Kumar, ICU Specialist</h4>
+          <div class="pin-card-batch">M.Sc. Nursing &bull; Aster CMI Hospital, Bengaluru</div>
+          <div class="pin-card-rating" aria-label="Rated 5.0 out of 5">
+            <span class="pin-card-stars" aria-hidden="true">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="pin-card-quote">
-              "Our simulation labs and clinical professors pushed us to think critically under high-stress conditions. Today as a Cardiac ICU In-charge, every reflex I rely on was forged during my training at Banaswadi."
-            </p>
-            <div class="pin-card-footer">
-              <h4 class="pin-card-name">Nikhil S. Kumar</h4>
-              <div class="pin-card-batch">M.Sc. Nursing (Critical Care)</div>
-              <div class="pin-card-role">
-                <i class="fa-solid fa-circle-check"></i> ICU Specialist, Aster CMI Hospital Bengaluru
-              </div>
-            </div>
+            </span>
+            <span class="pin-card-score">5.0</span>
           </div>
-        </div>
+          <p class="pin-card-quote">
+            "Our simulation labs and clinical professors pushed us to think critically under high-stress conditions. Today as a Cardiac ICU In-charge, every reflex I rely on was forged during my training at Banaswadi."
+          </p>
+        </article>
 
         <!-- Review Card 3: Sneha Priya D'Souza -->
-        <div class="pin-review-card tilt-3" data-card="3">
-          <div class="pin-card-photo-box">
-            <img src="assets/images/student-1.jpg" alt="Sneha Priya D'Souza - Alumna" class="pin-card-img" loading="lazy">
-            <div class="pin-card-badge">Alumna</div>
-            <div class="pin-card-verified-tag"><i class="fa-solid fa-location-dot"></i> Texas, USA</div>
+        <article class="pin-review-card" data-card="2" data-slot="right">
+          <div class="pin-card-avatar-wrap">
+            <img src="assets/images/student-1.jpg" alt="Sneha Priya D'Souza - Alumna" class="pin-card-avatar" loading="eager">
           </div>
-          <div class="pin-card-content">
-            <div class="pin-card-stars">
+          <h4 class="pin-card-name">&mdash; Sneha Priya D'Souza, Registered Nurse</h4>
+          <div class="pin-card-batch">B.Sc. Nursing (2021) &bull; Texas Medical Center, USA</div>
+          <div class="pin-card-rating" aria-label="Rated 5.0 out of 5">
+            <span class="pin-card-stars" aria-hidden="true">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="pin-card-quote">
-              "The multicultural, disciplined atmosphere and the college’s active NCLEX-RN mentoring enabled me to achieve my dream of nursing in the United States. Truly grateful to the management and dedicated faculty."
-            </p>
-            <div class="pin-card-footer">
-              <h4 class="pin-card-name">Sneha Priya D'Souza</h4>
-              <div class="pin-card-batch">B.Sc. Nursing (Batch of 2021)</div>
-              <div class="pin-card-role">
-                <i class="fa-solid fa-circle-check"></i> Registered Nurse, Texas Medical Center, USA
-              </div>
-            </div>
+            </span>
+            <span class="pin-card-score">5.0</span>
           </div>
+          <p class="pin-card-quote">
+            "The multicultural, disciplined atmosphere and the college’s active NCLEX-RN mentoring enabled me to achieve my dream of nursing in the United States. Truly grateful to the management and dedicated faculty."
+          </p>
+        </article>
+      </div>
+
+      <!-- Pagination Indicator & Circular Controls -->
+      <div class="pin-reviews-controls">
+        <div class="pin-reviews-dots" role="tablist" aria-label="Alumni review slides">
+          <button type="button" class="pin-dot" data-target="0" aria-label="Show review 1"></button>
+          <button type="button" class="pin-dot active" data-target="1" aria-label="Show review 2"></button>
+          <button type="button" class="pin-dot" data-target="2" aria-label="Show review 3"></button>
+        </div>
+        <div class="pin-reviews-nav">
+          <button type="button" class="pin-nav-btn pin-nav-prev" id="pinNavPrev" aria-label="Previous alumni review">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button type="button" class="pin-nav-btn pin-nav-next" id="pinNavNext" aria-label="Next alumni review">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
         </div>
       </div>
     </div>

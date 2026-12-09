@@ -1145,25 +1145,68 @@ function initHeroTextRotator() {
 }
 
 /* ==========================================================================
-   PINTEREST REVIEWS DECK INTERACTION
+   ALUMNI REVIEWS EDITORIAL CAROUSEL INTERACTION
    ========================================================================== */
 function initPinReviewsDeck() {
   const cards = Array.from(document.querySelectorAll('.pin-review-card'));
-  if (cards.length === 0) return;
+  const dots = Array.from(document.querySelectorAll('.pin-dot'));
+  const prevBtn = document.getElementById('pinNavPrev');
+  const nextBtn = document.getElementById('pinNavNext');
+  if (cards.length < 3) return;
 
-  cards.forEach(card => {
-    card.addEventListener('click', (e) => {
-      const isAlreadyActive = card.classList.contains('is-active');
-      cards.forEach(c => c.classList.remove('is-active'));
-      if (!isAlreadyActive) {
-        card.classList.add('is-active');
+  let activeIndex = 1; // Start with middle card centered
+
+  function renderSlots() {
+    const n = cards.length;
+    const leftIdx = (activeIndex - 1 + n) % n;
+    const rightIdx = (activeIndex + 1) % n;
+
+    cards.forEach((card, idx) => {
+      card.classList.remove('is-center');
+      if (idx === activeIndex) {
+        card.setAttribute('data-slot', 'center');
+        card.classList.add('is-center');
+      } else if (idx === leftIdx) {
+        card.setAttribute('data-slot', 'left');
+      } else if (idx === rightIdx) {
+        card.setAttribute('data-slot', 'right');
+      }
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === activeIndex);
+    });
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (idx !== activeIndex) {
+        activeIndex = idx;
+        renderSlots();
       }
     });
   });
 
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.pin-review-card')) {
-      cards.forEach(c => c.classList.remove('is-active'));
-    }
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      activeIndex = idx;
+      renderSlots();
+    });
   });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      activeIndex = (activeIndex - 1 + cards.length) % cards.length;
+      renderSlots();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      activeIndex = (activeIndex + 1) % cards.length;
+      renderSlots();
+    });
+  }
+
+  renderSlots();
 }
