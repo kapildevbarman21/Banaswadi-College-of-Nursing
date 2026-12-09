@@ -6454,8 +6454,8 @@ html.lenis, html.lenis body {
 .hero-rotator-headline-wrap::before {
   content: '';
   position: absolute;
-  inset: -25% -15%;
-  background: radial-gradient(ellipse at center, rgba(7, 26, 54, 0.6) 0%, rgba(7, 26, 54, 0.25) 50%, transparent 75%);
+  inset: -30% -18%;
+  background: radial-gradient(ellipse at center, rgba(7, 26, 54, 0.72) 0%, rgba(7, 26, 54, 0.35) 50%, transparent 78%);
   pointer-events: none;
   z-index: 1;
   border-radius: 50%;
@@ -6468,11 +6468,11 @@ html.lenis, html.lenis body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Playfair Display', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(3.2rem, 7.2vw, 5.5rem);
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(3.15rem, 7vw, 5.4rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.5px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   z-index: 2;
 }
 
@@ -6483,12 +6483,24 @@ html.lenis, html.lenis body {
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
-  font-family: 'Playfair Display', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(3.2rem, 7.2vw, 5.5rem);
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(3.15rem, 7vw, 5.4rem);
   font-weight: 700;
-  letter-spacing: -0.5px;
-  color: #ffffff;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 50px rgba(7, 26, 54, 0.85);
+  letter-spacing: -0.02em;
+  /* Architectural monoline outline + 45deg hatched fill */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.94) 0px,
+    rgba(255, 255, 255, 0.94) 1.5px,
+    rgba(255, 255, 255, 0.24) 1.5px,
+    rgba(255, 255, 255, 0.24) 4.8px
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.96);
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.92)) drop-shadow(0 2px 6px rgba(7, 26, 54, 0.9));
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
   z-index: 2;
 }
@@ -6506,17 +6518,30 @@ html.lenis, html.lenis body {
 }
 
 .dot-accent {
+  background-image: none;
+  -webkit-text-fill-color: #E5B73B;
   color: #E5B73B;
+  -webkit-text-stroke: 1.2px #E5B73B;
   display: inline-block;
-  text-shadow: 0 0 16px rgba(229, 183, 59, 0.85), 0 0 30px rgba(229, 183, 59, 0.5);
+  filter: drop-shadow(0 0 12px rgba(229, 183, 59, 0.75));
   margin-left: 2px;
 }
 
 .rotator-keyword-blue {
-  color: #2563eb;
   display: inline-block;
-  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.98), 0 0 35px rgba(13, 50, 104, 0.9), 0 0 16px rgba(37, 99, 235, 0.6);
-  transition: color 0.3s ease;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(186, 230, 253, 0.98) 0px,
+    rgba(186, 230, 253, 0.98) 1.5px,
+    rgba(59, 130, 246, 0.32) 1.5px,
+    rgba(59, 130, 246, 0.32) 4.8px
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.8px #93c5fd;
+  transition: filter 0.3s ease;
 }
 
 .hero-rotator-sub {
@@ -6580,9 +6605,16 @@ html.lenis, html.lenis body {
 
 @media (max-width: 768px) {
   .hero-rotator-headline, .rotator-text {
-    font-size: clamp(2.1rem, 7.8vw, 3.2rem) !important;
-    letter-spacing: -0.4px !important;
+    font-size: clamp(1.95rem, 7.6vw, 3.1rem) !important;
+    letter-spacing: -0.02em !important;
     white-space: nowrap !important;
+  }
+  .rotator-text,
+  .rotator-keyword-blue {
+    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.96);
+  }
+  .rotator-keyword-blue {
+    -webkit-text-stroke-color: #93c5fd;
   }
   .hero-rotator-headline-wrap {
     min-height: clamp(3rem, 10vw, 4.5rem);
@@ -6606,8 +6638,12 @@ html.lenis, html.lenis body {
 
 @media (max-width: 480px) {
   .hero-rotator-headline, .rotator-text {
-    font-size: clamp(1.85rem, 8.2vw, 2.45rem) !important;
-    letter-spacing: -0.2px !important;
+    font-size: clamp(1.7rem, 7.8vw, 2.35rem) !important;
+    letter-spacing: -0.015em !important;
+  }
+  .rotator-text,
+  .rotator-keyword-blue {
+    -webkit-text-stroke-width: 1.1px;
   }
 }
 
