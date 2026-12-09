@@ -448,6 +448,12 @@ const OXFORD_COURSE_SPECIALIZATIONS = {
     'Logistics & Supply Chain Management',
     'Aviation & Airport Management'
   ],
+  'mba:2': [
+    'MBA - Finance + IBM Certification in Predictive Analytics & Data Science'
+  ],
+  'mba:3': [
+    'MBA - International Business & Analytics + IBM Business Intelligence & AI + International Study Tour (Flagship Programme)'
+  ],
   'management:0': [
     'BBA (General)',
     'Aviation Management',
