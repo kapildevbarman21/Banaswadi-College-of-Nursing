@@ -6302,8 +6302,7 @@ html.lenis, html.lenis body {
   background-position: center bottom;
   background-attachment: fixed;
   background-repeat: no-repeat;
-  border-bottom-left-radius: 36px;
-  border-bottom-right-radius: 36px;
+  border-radius: 0;
   box-shadow: 0 24px 60px rgba(7, 26, 54, 0.16);
   padding: 6rem 0 6.5rem 0;
 }
@@ -6347,7 +6346,7 @@ html.lenis, html.lenis body {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   padding: 2.25rem 2rem;
-  border-radius: 24px;
+  border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 16px 45px rgba(0, 0, 0, 0.3);
 }
@@ -6536,7 +6535,7 @@ html.lenis, html.lenis body {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
   margin-bottom: 1.75rem;
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -6546,38 +6545,16 @@ html.lenis, html.lenis body {
   will-change: transform, opacity;
 }
 
+.hallmark-spotlight-row:last-child {
+  margin-bottom: 0;
+}
+
 .hallmark-spotlight-row.in-spotlight {
   opacity: 1.0;
   background: rgba(7, 26, 54, 0.62);
   transform: translateY(0) scale(1.0);
   border-color: rgba(1, 146, 63, 0.65);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(1, 146, 63, 0.35);
-}
-
-.hallmark-spotlight-row.in-spotlight .row-corner-crosshair {
-  color: #4ade80;
-  opacity: 1;
-}
-
-.row-corner-crosshair {
-  position: absolute;
-  font-family: monospace;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.35);
-  user-select: none;
-  pointer-events: none;
-  line-height: 1;
-}
-
-.row-corner-crosshair.top-left {
-  top: -8px;
-  left: 0;
-}
-
-.row-corner-crosshair.top-right {
-  top: -8px;
-  right: 0;
 }
 
 .hallmark-row-content {
@@ -6785,8 +6762,7 @@ html.lenis, html.lenis body {
 @media (max-width: 768px) {
   .hallmarks-split-section {
     padding: 3.5rem 0 4rem 0;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
+    border-radius: 0;
     background-image: linear-gradient(180deg, rgba(30, 29, 64, 0.45) 0%, rgba(7, 26, 54, 0.35) 100%), url('../images/why-choose-bg.webp');
     background-size: cover;
     background-position: center bottom;
