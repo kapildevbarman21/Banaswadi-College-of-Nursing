@@ -1,14 +1,16 @@
 /**
- * Banaswadi College of Nursing - Main JavaScript
- * Interactive Features inspired by Kristu Jayanti University Portal
+ * Banaswadi Group of Institutions (BGI) - Main JavaScript
+ * Multi-Disciplinary Academic Portal Interactions
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  ensureGlobalModals();
   initStickyHeader();
   initHeroCarousel();
   initHeroTextRotator();
   initStatsCounters();
   initProgramFilters();
+  initEligibilityFilters();
   initGalleryFilters();
   initModals();
   initMobileDrawer();
@@ -21,6 +23,197 @@ document.addEventListener('DOMContentLoaded', () => {
   initHallmarksMotion();
   initPinReviewsDeck();
 });
+
+const BGI_ADMISSION_MODAL_HTML = `
+  <div class="modal-backdrop" id="admissionModal">
+    <div class="modal-content-card query-modal-card">
+      <button class="btn-close-modal" onclick="closeModal('admissionModal')" aria-label="Close inquiry form"><i class="fa-solid fa-xmark"></i></button>
+      <div class="query-modal-header">
+        <span class="query-modal-eyebrow">Admissions 2027–28</span>
+        <h3 id="admissionModalHeading" class="query-modal-title">Admission Inquiry</h3>
+        <p id="admissionModalSubtitle" class="query-modal-subtitle">Share your details and our admissions counselor will reach out.</p>
+      </div>
+      <form id="admissionsApplyForm" class="query-modal-form">
+        <div class="form-group" id="admissionCourseSelectGroup">
+          <label class="form-label" for="admissionCourseSelect">Program of Interest *</label>
+          <select id="admissionCourseSelect" name="course" class="form-control" required>
+            <option value="">-- Choose Program --</option>
+            <optgroup label="Nursing Programs">
+              <option value="B.Sc. Nursing (Basic 4 Years)">B.Sc. Nursing (4 Years)</option>
+              <option value="General Nursing &amp; Midwifery (GNM)">GNM Diploma (3 Years)</option>
+              <option value="Post Basic B.Sc. Nursing (2 Years)">Post Basic B.Sc. Nursing (2 Years)</option>
+              <option value="M.Sc. Nursing (Medical Surgical)">M.Sc. Nursing (Medical-Surgical)</option>
+              <option value="M.Sc. Nursing (OBG / Maternity)">M.Sc. Nursing (OBG / Maternity)</option>
+              <option value="M.Sc. Nursing (Paediatric / Child Health)">M.Sc. Nursing (Paediatric)</option>
+              <option value="M.Sc. Nursing (Psychiatric Nursing)">M.Sc. Nursing (Psychiatric)</option>
+              <option value="M.Sc. Nursing (Community Health)">M.Sc. Nursing (Community Health)</option>
+            </optgroup>
+            <optgroup label="Pharmacy Programs">
+              <option value="B.Pharm (Bachelor of Pharmacy 4 Years)">B.Pharm (4 Years)</option>
+              <option value="B.Pharm Lateral Entry (3 Years)">B.Pharm Lateral Entry (3 Years)</option>
+              <option value="D.Pharm (Diploma in Pharmacy 2 Years)">D.Pharm (2 Years)</option>
+            </optgroup>
+            <optgroup label="Paramedical Diplomas">
+              <option value="DMLT (Medical Laboratory Technology)">DMLT (Medical Lab Technology)</option>
+              <option value="DDT (Dialysis Technology)">DDT (Dialysis Technology)</option>
+              <option value="DMIT (Medical Imaging Technology)">DMIT (Medical Imaging Technology)</option>
+              <option value="DHI (Health Inspector)">DHI (Health Inspector)</option>
+              <option value="DOT &amp; AT (Operation Theatre &amp; Anaesthesia)">DOT &amp; AT (Operation Theatre &amp; Anaesthesia)</option>
+            </optgroup>
+            <optgroup label="Engineering &amp; Technology">
+              <option value="B.Tech Computer Science Engineering">B.Tech - Computer Science (CSE)</option>
+              <option value="B.Tech CSE (AI &amp; Machine Learning)">B.Tech - CSE (AI &amp; ML)</option>
+              <option value="B.Tech CSE (AI &amp; Data Science)">B.Tech - CSE (AI &amp; DS)</option>
+              <option value="B.Tech Electronics &amp; Communication">B.Tech - Electronics &amp; Communication (ECE)</option>
+              <option value="B.Tech Information Science Engineering">B.Tech - Information Science (ISE)</option>
+            </optgroup>
+            <optgroup label="MBA &amp; Postgraduate Management">
+              <option value="MBA (Dual: Finance / HR / Marketing)">MBA (Dual: Finance / HR / Marketing)</option>
+              <option value="MBA in Healthcare &amp; Hospital Administration">MBA in Healthcare &amp; Hospital Administration</option>
+              <option value="MBA in Business Analytics &amp; Data Science">MBA in Business Analytics &amp; Data Science</option>
+              <option value="MBA in Logistics &amp; Supply Chain">MBA in Logistics &amp; Supply Chain</option>
+            </optgroup>
+            <optgroup label="Management, IT &amp; Commerce">
+              <option value="BBA (General &amp; Aviation Management)">BBA (Aviation, Digital, Logistics)</option>
+              <option value="BCA (AI, Cyber Security, Cloud, Data)">BCA (AI, Cyber Security, Cloud, Data)</option>
+              <option value="B.Com (ACCA, CMA, Logistics, Fintech)">B.Com (ACCA, CMA, Logistics, Fintech)</option>
+            </optgroup>
+            <optgroup label="Pre-University College (PUC)">
+              <option value="PU Science (PCMB / PCMC Regular)">PU Science (PCMB / PCMC)</option>
+              <option value="PU + K-CET Integrated">PU + K-CET Integrated</option>
+              <option value="PU + NEET Integrated">PU + NEET Integrated</option>
+              <option value="PU + IIT-JEE Integrated">PU + IIT-JEE Integrated</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group" id="admissionLockedCourseGroup" style="display:none;">
+          <label class="form-label">Course</label>
+          <div class="locked-course-display" id="admissionLockedCourseDisplay">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="admissionLockedCourseText"></span>
+          </div>
+          <input type="hidden" id="admissionLockedCourseInput" name="course" value="" disabled>
+        </div>
+        <div class="form-group" id="admissionSpecializationGroup" style="display:none;">
+          <label class="form-label" for="admissionSpecializationSelect">Specialization *</label>
+          <select id="admissionSpecializationSelect" name="specialization" class="form-control" disabled>
+            <option value="">-- Choose Specialization --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admissionFullName">Full Name *</label>
+          <input id="admissionFullName" type="text" name="full_name" class="form-control" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="admissionPhone">Mobile Number *</label>
+            <input id="admissionPhone" type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admissionEmail">Email Address *</label>
+            <input id="admissionEmail" type="email" name="email" class="form-control" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admissionMessage">Message <span class="label-optional">(Optional)</span></label>
+          <textarea id="admissionMessage" name="message" class="form-control query-textarea" rows="2" placeholder="Questions about fees, eligibility, or campus visit?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary-apply query-submit-btn">
+          <span>Submit Inquiry</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <p class="query-modal-note">Our admissions team typically responds within 24 hours.</p>
+      </form>
+    </div>
+  </div>
+`;
+
+const BGI_CALLBACK_OPTIONS_HTML = `
+  <option value="B.Sc. Nursing">B.Sc. Nursing (4 Years)</option>
+  <option value="GNM Diploma">GNM Diploma (3 Years)</option>
+  <option value="P.B.B.Sc. Nursing">Post Basic B.Sc. Nursing (2 Years)</option>
+  <option value="M.Sc. Nursing">M.Sc. Nursing (5 Specialties)</option>
+  <option value="B.Pharm / D.Pharm">Pharmacy (B.Pharm / Lateral / D.Pharm)</option>
+  <option value="Paramedical Sciences">Paramedical (DMLT, DDT, DMIT, DHI, DOT)</option>
+  <option value="BE / B.Tech Engineering">Engineering (CSE, AI&amp;ML, AI&amp;DS, ECE, ISE)</option>
+  <option value="MBA Programs">MBA (Dual &amp; Healthcare Administration)</option>
+  <option value="Management & IT">UG Management &amp; IT (BBA / BCA / B.Com)</option>
+  <option value="PUC Science">PU College (PCMC / PCMB / NEET / JEE / KCET)</option>
+`;
+
+function ensureGlobalModals() {
+  const existingAdmission = document.getElementById('admissionModal');
+  if (!existingAdmission) {
+    document.body.insertAdjacentHTML('beforeend', BGI_ADMISSION_MODAL_HTML);
+  } else if (!existingAdmission.querySelector('#admissionLockedCourseGroup')) {
+    existingAdmission.outerHTML = BGI_ADMISSION_MODAL_HTML;
+  }
+
+  const existingCallback = document.getElementById('callbackModal');
+  if (!existingCallback) {
+    const callbackHtml = `
+      <div class="modal-backdrop" id="callbackModal">
+        <div class="modal-content-card" style="max-width:480px;">
+          <button class="btn-close-modal" onclick="closeModal('callbackModal')"><i class="fa-solid fa-xmark"></i></button>
+          <div style="text-align:center; margin-bottom:1.5rem;">
+            <div style="width:56px; height:56px; background:#f3e8ff; color:#9333ea; border-radius:var(--radius-full); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin:0 auto 0.75rem auto;">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 style="font-size:1.4rem; color:var(--primary-navy);">Request a Call Back</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Have questions about eligibility, fee structures, or admissions across BGI institutions? We will call you back.</p>
+          </div>
+          <form id="callbackRequestForm">
+            <div class="form-group">
+              <label class="form-label">Your Name *</label>
+              <input type="text" name="cb_name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Phone Number *</label>
+              <input type="tel" name="cb_phone" class="form-control" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Program of Interest</label>
+              <select name="cb_program" class="form-control">${BGI_CALLBACK_OPTIONS_HTML}</select>
+            </div>
+            <button type="submit" class="btn-primary-apply" style="width:100%; justify-content:center;">
+              Request Call Back
+            </button>
+          </form>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', callbackHtml);
+  } else {
+    const cbSubtitle = existingCallback.querySelector('p');
+    if (cbSubtitle && cbSubtitle.textContent.includes('hospital clinical postings')) {
+      cbSubtitle.textContent = 'Have questions about eligibility, fee structures, or admissions across BGI institutions? We will call you back.';
+    }
+    const cbSelect = existingCallback.querySelector('select[name="cb_program"]');
+    if (cbSelect && cbSelect.options.length < 6) {
+      cbSelect.innerHTML = BGI_CALLBACK_OPTIONS_HTML;
+    }
+  }
+}
+
+function initEligibilityFilters() {
+  const filterBtns = document.querySelectorAll('.eligibility-filter-tabs .filter-btn');
+  const rows = document.querySelectorAll('#eligibilityTable tbody tr[data-division]');
+
+  if (!filterBtns.length || !rows.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const division = btn.getAttribute('data-division');
+      rows.forEach(row => {
+        const rowDiv = row.getAttribute('data-division');
+        row.style.display = (division === 'all' || rowDiv === division) ? '' : 'none';
+      });
+    });
+  });
+}
 
 /* ==========================================================================
    1. STICKY HEADER
@@ -386,12 +579,12 @@ window.openOxfordCourseModal = function(deptKey, courseIndex) {
   let courseTitle = '';
   let deptTitle = '';
   if (deptRow) {
-    const deptHeader = deptRow.querySelector('.oxford-dept-active-name, .oxford-dept-title');
-    if (deptHeader) deptTitle = deptHeader.innerText.trim();
+    const deptHeader = deptRow.querySelector('.oxford-dept-active-name') || deptRow.querySelector('.oxford-dept-title');
+    if (deptHeader) deptTitle = deptHeader.textContent.trim();
     const items = deptRow.querySelectorAll('.oxford-course-item');
     if (items[courseIndex]) {
       const titleSpan = items[courseIndex].querySelector('.oxford-course-name');
-      if (titleSpan) courseTitle = titleSpan.innerText.trim();
+      if (titleSpan) courseTitle = titleSpan.textContent.trim();
     }
   }
 
@@ -541,43 +734,39 @@ function openLightbox(imgSrc, title) {
    6. MODALS MANAGEMENT
    ========================================================================== */
 function initModals() {
-  // Triggers for Admission Modal
-  document.querySelectorAll('[data-open-modal="admissionModal"]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal('admissionModal');
-    });
-  });
-
-  // Triggers for Callback Modal
-  document.querySelectorAll('[data-open-modal="callbackModal"]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal('callbackModal');
-    });
-  });
-
-  // Delegated trigger for dynamically added or cloned elements (e.g. InfiniteSlider cards)
+  // Delegated trigger for all static & dynamic [data-open-modal] buttons
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-open-modal]');
     if (trigger) {
       e.preventDefault();
       const modalId = trigger.getAttribute('data-open-modal');
-      openModal(modalId);
+      const courseTitle = trigger.getAttribute('data-course-title');
+      if (modalId === 'admissionModal' && courseTitle) {
+        const deptTitle = trigger.getAttribute('data-course-dept') || '';
+        const specsAttr = trigger.getAttribute('data-course-specs') || '';
+        const specializations = specsAttr ? specsAttr.split('|').map(s => s.trim()).filter(Boolean) : [];
+        openModal(modalId, { courseTitle, deptTitle, specializations });
+      } else {
+        openModal(modalId);
+      }
     }
   });
 
-  // Close when clicking backdrop
-  document.querySelectorAll('.modal-backdrop').forEach(modal => {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('open');
-      }
-    });
+  // Close when clicking any modal backdrop (supports dynamically created modals too)
+  document.addEventListener('click', (e) => {
+    if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+      e.target.classList.remove('open');
+    }
   });
 }
 
 window.openModal = function(modalId, options) {
+  // Close mobile drawer if open so modals are never covered on mobile/tablet
+  const mobileDrawer = document.querySelector('.mobile-nav-drawer');
+  const mobileBackdrop = document.querySelector('.mobile-drawer-backdrop');
+  if (mobileDrawer) mobileDrawer.classList.remove('open');
+  if (mobileBackdrop) mobileBackdrop.classList.remove('open');
+
   if (modalId === 'admissionModal') {
     if (options && options.courseTitle) {
       configureAdmissionModalForCourse(
@@ -660,17 +849,24 @@ function initSearch() {
   if (!searchBtn || !searchModal || !searchInput) return;
 
   const searchableIndex = [
-    { title: 'B.Sc. Nursing (Basic 4 Years)', url: 'programs.html#bsc-nursing', cat: 'Academics' },
-    { title: 'Post Basic B.Sc. Nursing (P.B.B.Sc)', url: 'programs.html#pbbsc-nursing', cat: 'Academics' },
-    { title: 'M.Sc. Nursing (5 Specialties)', url: 'programs.html#msc-nursing', cat: 'Academics' },
-    { title: 'GNM (General Nursing & Midwifery)', url: 'programs.html#gnm', cat: 'Diploma' },
-    { title: 'Admissions 2027-28 & Eligibility', url: 'admissions.html', cat: 'Admissions' },
+    { title: 'B.Sc. Nursing (Basic 4 Years)', url: 'programs.html#bsc-nursing', cat: 'Nursing' },
+    { title: 'Post Basic B.Sc. Nursing (P.B.B.Sc)', url: 'programs.html#pbbsc-nursing', cat: 'Nursing' },
+    { title: 'M.Sc. Nursing (5 Clinical Specialties)', url: 'programs.html#msc-nursing', cat: 'Nursing' },
+    { title: 'GNM (General Nursing & Midwifery)', url: 'programs.html#gnm', cat: 'Nursing' },
+    { title: 'Pharmacy — B.Pharm, Lateral Entry & D.Pharm', url: 'programs.html#pharmacy', cat: 'Pharmacy' },
+    { title: 'Paramedical — DMLT, DDT, DMIT, DHI & DOT&AT', url: 'programs.html#paramedical', cat: 'Paramedical' },
+    { title: 'Engineering — BE/B.Tech CSE, AI&ML, AI&DS, ECE, ISE', url: 'programs.html#engineering', cat: 'Engineering' },
+    { title: 'MBA Programs (Dual & Healthcare Administration)', url: 'programs.html#management', cat: 'Management' },
+    { title: 'BBA, BCA & B.Com Undergraduate Degrees', url: 'programs.html#management', cat: 'Management & IT' },
+    { title: 'PU College — PCMC, PCMB, K-CET, NEET & IIT-JEE', url: 'programs.html#puc', cat: 'PU College' },
+    { title: 'Eligibility Criteria 2027-28 (All Courses)', url: 'admissions.html#eligibility', cat: 'Admissions' },
+    { title: 'Admissions 2027-28 & Online Application', url: 'admissions.html', cat: 'Admissions' },
     { title: 'Clinical Training & Associated Hospitals', url: 'clinical-training.html', cat: 'Clinical' },
-    { title: 'Simulation Labs & Infrastructure', url: 'campus-life.html#labs', cat: 'Campus Life' },
+    { title: 'Simulation Labs & Infrastructure', url: 'campus-life.html#infrastructure', cat: 'Campus Life' },
     { title: 'Hostels & Campus Accommodation', url: 'campus-life.html#hostels', cat: 'Facilities' },
     { title: 'Helinet Digital Medical Library', url: 'campus-life.html#library', cat: 'Library' },
-    { title: 'Global Placements (NHS UK, USA, Gulf)', url: 'placements.html', cat: 'Careers' },
-    { title: 'About Banaswadi College of Nursing', url: 'about.html', cat: 'Institutional' },
+    { title: 'Global Placements & Career Cell', url: 'placements.html', cat: 'Careers' },
+    { title: 'About Banaswadi Group of Institutions (BGI)', url: 'about.html', cat: 'Institutional' },
     { title: 'Contact Us & Campus Directions', url: 'contact.html', cat: 'Contact' }
   ];
 
@@ -813,7 +1009,27 @@ function initInfiniteSlider() {
 let globalLenis = null;
 
 function initSmoothScroll() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Always enable anchor smooth scrolling (works on mobile/touch & desktop alike)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (href && href.length > 1 && !href.startsWith('#!')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          if (globalLenis && !prefersReducedMotion) {
+            globalLenis.scrollTo(target, { offset: -70, duration: 0.85 });
+          } else {
+            const top = target.getBoundingClientRect().top + window.scrollY - 70;
+            window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          }
+        }
+      }
+    });
+  });
+
+  if (prefersReducedMotion) return;
 
   // Don't hijack mobile/touch devices; mobile browsers have hardware 120Hz native momentum
   const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 820);
@@ -842,25 +1058,6 @@ function initSmoothScroll() {
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
-
-    // Synchronize anchor jumps with Lenis
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', (e) => {
-        const href = anchor.getAttribute('href');
-        if (href && href.length > 1 && !href.startsWith('#!')) {
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            if (globalLenis) {
-              globalLenis.scrollTo(target, { offset: -70, duration: 0.85 });
-            } else {
-              const top = target.getBoundingClientRect().top + window.scrollY - 70;
-              window.scrollTo({ top, behavior: 'smooth' });
-            }
-          }
-        }
-      });
-    });
 
     // Notify listeners or update progress
     globalLenis.on('scroll', (e) => {
@@ -933,8 +1130,7 @@ function initScrollReveal() {
     '.alumni-card',
     '.alumni-slide',
     '.leadership-card',
-    '.founder-quote-box',
-    '.footer-col'
+    '.founder-quote-box'
   ];
 
   // Group elements into grid / parent stagger batches
@@ -947,8 +1143,7 @@ function initScrollReveal() {
     '.events-cards-grid',
     '.notice-board-grid',
     '.gallery-grid',
-    '.alumni-cards-grid',
-    '.footer-grid'
+    '.alumni-cards-grid'
   ];
 
   gridSelectors.forEach(gridSel => {

@@ -1,13 +1,80 @@
 /**
- * Banaswadi College of Nursing - Form Submission & Validation Handler
+ * Banaswadi Group of Institutions (BGI) - Form Submission & Validation Handler
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initAdmissionForm();
+  initAdmissionsPageForm();
   initCallbackForm();
   initContactForm();
   initNewsletterForm();
 });
+
+const ADMISSIONS_PAGE_SPECIALIZATIONS = {
+  'M.Sc. Nursing': [
+    'Medical Surgical Nursing',
+    'Obstetrics and Gynaecology (OBG) Nursing',
+    'Child Health (Paediatric) Nursing',
+    'Psychiatric (Mental Health) Nursing',
+    'Community Health Nursing'
+  ],
+  'MBA Dual': [
+    'Finance / HR / Marketing (Dual)',
+    'Business Analytics & Data Science',
+    'Logistics & Supply Chain Management',
+    'Aviation & Airport Management'
+  ],
+  'BBA': [
+    'BBA (General)',
+    'Aviation Management',
+    'Digital Marketing',
+    'Data Analysis',
+    'Ecommerce',
+    'Logistics'
+  ],
+  'BCA': [
+    'BCA (General)',
+    'Artificial Intelligence (AI)',
+    'Data Analytics',
+    'Ethical Hacking',
+    'Cyber Security',
+    'Digital Marketing',
+    'Cloud Computing',
+    'Python'
+  ],
+  'B.Com': [
+    'B.Com (General)',
+    'Logistic & Supply Chain',
+    'ACCA',
+    'CMA',
+    'Digital Marketing',
+    'Digital Transformation',
+    'Ecommerce'
+  ],
+  'PU Science': [
+    'PCMC (Physics, Chemistry, Mathematics, Computer Science)',
+    'PCMB (Physics, Chemistry, Mathematics, Biology)'
+  ],
+  'PU KCET': [
+    'PCMC (Physics, Chemistry, Mathematics, Computer Science)',
+    'PCMB (Physics, Chemistry, Mathematics, Biology)'
+  ]
+};
+
+function sanitizeText(str) {
+  return String(str || '').replace(/[&<>'"]/g, tag => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag
+  ));
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isValidPhone(phone) {
+  const digits = phone.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
+}
 
 function initAdmissionForm() {
   const form = document.getElementById('admissionsApplyForm');
@@ -29,6 +96,16 @@ function initAdmissionForm() {
       return;
     }
 
+    if (!isValidEmail(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    if (!isValidPhone(phone)) {
+      alert('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
     if (specSelect && !specSelect.disabled && specSelect.required && !specialization) {
       alert('Please select a specialization.');
       return;
@@ -47,7 +124,87 @@ function initAdmissionForm() {
       closeModal('admissionModal');
       form.reset();
 
-      // Show comprehensive success modal
+      showAdmissionSuccessModal(fullName, displayCourse);
+    }, 1000);
+  });
+}
+
+function initAdmissionsPageForm() {
+  const form = document.getElementById('admissionsPageForm');
+  if (!form) return;
+
+  const courseSelect = form.querySelector('[name="course"]');
+  const specGroup = document.getElementById('admissionsPageSpecGroup');
+  const specSelect = form.querySelector('[name="specialization"]');
+
+  if (courseSelect && specGroup && specSelect) {
+    courseSelect.addEventListener('change', () => {
+      const specs = ADMISSIONS_PAGE_SPECIALIZATIONS[courseSelect.value] || [];
+      specSelect.innerHTML = '<option value="">-- Choose Specialization --</option>';
+      if (specs.length > 0) {
+        specs.forEach(spec => {
+          const opt = document.createElement('option');
+          opt.value = spec;
+          opt.textContent = spec;
+          specSelect.appendChild(opt);
+        });
+        specGroup.style.display = 'block';
+        specSelect.disabled = false;
+        specSelect.required = true;
+      } else {
+        specGroup.style.display = 'none';
+        specSelect.disabled = true;
+        specSelect.required = false;
+        specSelect.value = '';
+      }
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const fullName = form.querySelector('[name="full_name"]')?.value.trim();
+    const parentName = form.querySelector('[name="parent_name"]')?.value.trim();
+    const email = form.querySelector('[name="email"]')?.value.trim();
+    const phone = form.querySelector('[name="phone"]')?.value.trim();
+    const course = courseSelect?.value?.trim();
+    const specialization = (specSelect && !specSelect.disabled) ? specSelect.value.trim() : '';
+
+    if (!fullName || !parentName || !email || !phone || !course) {
+      alert('Please fill in all mandatory fields.');
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    if (!isValidPhone(phone)) {
+      alert('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    if (specSelect && !specSelect.disabled && specSelect.required && !specialization) {
+      alert('Please select a specialization for your chosen program.');
+      return;
+    }
+
+    const displayCourse = specialization ? `${course} — ${specialization}` : course;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Application...';
+
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+      form.reset();
+      if (specGroup && specSelect) {
+        specGroup.style.display = 'none';
+        specSelect.disabled = true;
+        specSelect.required = false;
+      }
       showAdmissionSuccessModal(fullName, displayCourse);
     }, 1000);
   });
@@ -67,6 +224,11 @@ function initCallbackForm() {
       return;
     }
 
+    if (!isValidPhone(phone)) {
+      alert('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Requesting...';
@@ -76,7 +238,7 @@ function initCallbackForm() {
       btn.innerHTML = 'Request Call Back';
       closeModal('callbackModal');
       form.reset();
-      showToast(`Thank you ${name}! Our admissions counselor will call you within 2 business hours.`);
+      showToast(`Thank you ${sanitizeText(name)}! Our admissions counselor will call you within 2 business hours.`);
     }, 1000);
   });
 }
@@ -87,6 +249,17 @@ function initContactForm() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const email = form.querySelector('[name="email"], input[type="email"]')?.value.trim();
+    const phone = form.querySelector('[name="phone"], input[type="tel"]')?.value.trim();
+    if (email && !isValidEmail(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+    if (phone && !isValidPhone(phone)) {
+      alert('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending message...';
@@ -95,7 +268,7 @@ function initContactForm() {
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
       form.reset();
-      showToast('Your message has been sent successfully! Our administrative office will get back to you shortly.');
+      showToast('Your message has been sent successfully! Our BGI administrative office will get back to you shortly.');
     }, 1200);
   });
 }
@@ -108,15 +281,21 @@ function initNewsletterForm() {
     e.preventDefault();
     const input = form.querySelector('input[type="email"]');
     if (input && input.value) {
+      if (!isValidEmail(input.value.trim())) {
+        alert('Please enter a valid email address.');
+        return;
+      }
       input.value = '';
-      showToast('Thank you for subscribing to Banaswadi Nursing academic updates & CNE alerts!');
+      showToast('Thank you for subscribing to Banaswadi Group of Institutions academic updates & admission alerts!');
     }
   });
 }
 
 function showAdmissionSuccessModal(applicantName, courseName) {
   let modal = document.getElementById('applicationSuccessModal');
-  const appNo = 'BCN-2027-' + Math.floor(100000 + Math.random() * 900000);
+  const appNo = 'BGI-2027-' + Math.floor(100000 + Math.random() * 900000);
+  const safeName = sanitizeText(applicantName);
+  const safeCourse = sanitizeText(courseName);
 
   if (!modal) {
     modal = document.createElement('div');
@@ -132,7 +311,7 @@ function showAdmissionSuccessModal(applicantName, courseName) {
       </div>
       <h3 style="font-size:1.35rem; font-weight:700; color:var(--primary-navy); margin-bottom:0.4rem;">Inquiry Received</h3>
       <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:1.25rem;">
-        Thank you, <strong>${applicantName}</strong>. Your inquiry for <strong>${courseName}</strong> has been received for the 2027–2028 session.
+        Thank you, <strong>${safeName}</strong>. Your inquiry for <strong>${safeCourse}</strong> has been received for the 2027–2028 session.
       </p>
       <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:0.85rem 1rem; border-radius:8px; margin-bottom:1.25rem; text-align:left;">
         <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem; font-size:0.82rem;">

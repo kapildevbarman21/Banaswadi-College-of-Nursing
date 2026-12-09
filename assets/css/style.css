@@ -612,11 +612,18 @@ button, input, select, textarea {
 .hero-carousel-container {
   position: relative;
   width: 100%;
-  height: calc(100vh - 100px);
-  height: calc(100dvh - 100px);
-  min-height: 520px;
+  height: calc(100vh - 134px);
+  height: calc(100dvh - 134px);
+  min-height: 480px;
   overflow: hidden;
   background: #071a36;
+}
+
+@media (max-width: 1280px) and (min-width: 769px) {
+  .hero-carousel-container {
+    height: calc(100vh - 120px);
+    height: calc(100dvh - 120px);
+  }
 }
 
 .hero-slide {
@@ -2798,12 +2805,13 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   font-family: var(--font-system);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: #444444;
-  line-height: 1.05;
+  line-height: 1.1;
   padding-bottom: 2px;
   letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 
 .event-month-stack span {
@@ -5040,6 +5048,7 @@ button, input, select, textarea {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
+  padding-right: 4.5rem;
 }
 
 .footer-legal-links {
@@ -5063,7 +5072,7 @@ button, input, select, textarea {
 .floating-apply-badge {
   position: fixed;
   right: -32px;
-  top: 50%;
+  top: 72%;
   transform: translateY(-50%) rotate(-90deg);
   background: var(--med-green);
   color: #ffffff;
@@ -5366,6 +5375,112 @@ button, input, select, textarea {
   margin: 0.75rem 0 0;
 }
 
+/* Eligibility Filter Tabs & Multi-Division Cards */
+.eligibility-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.eligibility-filter-tabs .filter-btn {
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--primary-navy);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.eligibility-filter-tabs .filter-btn:hover,
+.eligibility-filter-tabs .filter-btn:focus-visible {
+  border-color: var(--primary-navy);
+  background: var(--bg-slate);
+  color: var(--primary-navy);
+  outline: none;
+}
+
+.eligibility-filter-tabs .filter-btn.active,
+.eligibility-filter-tabs .filter-btn.active:hover,
+.eligibility-filter-tabs .filter-btn.active:focus-visible {
+  background: var(--primary-navy);
+  color: #ffffff;
+  border-color: var(--primary-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.division-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.division-nursing { background: #e8f7ee; color: #017a35; }
+.division-pharmacy { background: #e0f2fe; color: #0369a1; }
+.division-paramedical { background: #f3e8ff; color: #7e22ce; }
+.division-engineering { background: #e2e8f0; color: #0f172a; }
+.division-management { background: #fef3c7; color: #b45309; }
+.division-puc { background: #fee2e2; color: #b91c1c; }
+
+.bgi-division-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.bgi-division-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.bgi-course-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bgi-course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.bgi-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bgi-course-meta span {
+  background: var(--bg-slate);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .bgi-division-grid,
+  .bgi-division-grid.two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .query-modal-form .form-row {
     grid-template-columns: 1fr;
@@ -5416,6 +5531,19 @@ html, body {
   }
   .footer-top-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991px) {
+  [style*="grid-template-columns:repeat(3"],
+  [style*="grid-template-columns:repeat(4"],
+  [style*="grid-template-columns:repeat(5"],
+  [style*="grid-template-columns:1.2fr"],
+  [style*="grid-template-columns:1fr 1.2fr"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  [style*="grid-template-columns"] > * {
+    min-width: 0;
   }
 }
 
@@ -5502,9 +5630,9 @@ html, body {
 
   /* 3. Hero Section on Mobile */
   .hero-carousel-container {
-    height: calc(100vh - 88px) !important;
-    height: calc(100dvh - 88px) !important;
-    min-height: 480px !important;
+    height: calc(100vh - 94px) !important;
+    height: calc(100dvh - 94px) !important;
+    min-height: 440px !important;
     max-height: none !important;
     width: 100% !important;
     position: relative !important;
@@ -5783,10 +5911,16 @@ html, body {
     padding-bottom: 4.5rem !important;
   }
 
+  .footer-bottom-bar {
+    padding: 1.5rem 0 5rem 0 !important;
+  }
+
   .footer-bottom-inner {
     flex-direction: column !important;
     text-align: center !important;
     gap: 0.75rem !important;
+    padding-right: 0 !important;
+    justify-content: center !important;
   }
 
   .footer-legal-links {
@@ -6589,18 +6723,35 @@ html.lenis, html.lenis body {
 /* Responsive Rules */
 @media (max-width: 991px) {
   .hallmarks-layout {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+  .hallmarks-layout > *,
+  .hallmarks-sticky-rail,
+  .hallmarks-sticky-inner,
+  .hallmarks-scroll-col,
+  .hallmarks-lead-statement,
+  .hallmarks-rows-stack,
+  .hallmark-spotlight-row,
+  .hallmark-row-content,
+  .hallmark-row-info,
+  .hallmark-row-visual,
+  .hallmark-card-frame,
+  .hallmarks-rail-actions {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .hallmarks-sticky-rail {
     position: static;
   }
   .hallmark-row-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
   .hallmark-spotlight-row {
-    padding: 2rem 1.75rem;
+    padding: 1.75rem 1.5rem;
     opacity: 0.92;
     transform: none;
     filter: none;
@@ -6619,19 +6770,20 @@ html.lenis, html.lenis body {
     background-size: cover;
     background-position: center bottom;
     background-attachment: scroll;
+    overflow-x: clip;
   }
   .hallmarks-sticky-inner {
-    padding: 1.75rem 1.25rem;
+    padding: 1.5rem 1.15rem;
     background: rgba(7, 26, 54, 0.6);
   }
   .hallmarks-lead-statement {
-    padding: 1.5rem 1.25rem;
+    padding: 1.35rem 1.15rem;
     background: rgba(7, 26, 54, 0.55);
     border-radius: 16px;
     margin-bottom: 1.5rem;
   }
   .hallmark-spotlight-row {
-    padding: 1.75rem 1.25rem;
+    padding: 1.5rem 1.15rem;
     border-radius: 18px;
     margin-bottom: 1.25rem;
     background: rgba(7, 26, 54, 0.55);
@@ -6640,7 +6792,7 @@ html.lenis, html.lenis body {
     font-size: 1.85rem;
   }
   .scrub-lead-text {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
   .hallmark-row-title {
     font-size: 1.25rem;
@@ -7062,6 +7214,31 @@ html.lenis, html.lenis body {
   color: #002C62;
 }
 
+.pin-tag-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-transform: uppercase;
+  font-family: var(--font-system);
+  margin-bottom: 0.15rem;
+}
+
+.pin-brand-main {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: #002C62;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.pin-brand-sub {
+  font-weight: 700;
+  font-size: 0.58rem;
+  color: #b45309;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
 .pin-tag-sub {
   font-size: 0.72rem;
   color: #64748b;
@@ -7240,6 +7417,32 @@ html.lenis, html.lenis body {
   font-size: 0.95rem;
   color: #ffffff;
   margin-bottom: 0.25rem;
+}
+
+.inst-brand-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-transform: uppercase;
+  font-family: var(--font-system);
+  margin-bottom: 0.45rem;
+}
+
+.inst-brand-main {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.036em;
+  line-height: 1.05;
+}
+
+.inst-brand-sub {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #f3c64c;
+  letter-spacing: 0.052em;
+  line-height: 1.15;
+  margin-top: 0.12em;
 }
 
 .location-info-row .info-text a {
