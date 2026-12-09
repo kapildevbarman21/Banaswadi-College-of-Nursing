@@ -3130,16 +3130,16 @@ button, input, select, textarea {
   box-sizing: border-box;
 }
 
+.campus-tour-title {
+  margin-bottom: 1.25rem;
+}
+
 .campus-tour-header-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
   margin-bottom: 2.25rem;
-}
-
-.campus-tour-header-copy {
-  max-width: 820px;
 }
 
 .campus-tour-lead {
@@ -3285,7 +3285,7 @@ button, input, select, textarea {
 }
 
 .campus-pillar-title {
-  font-family: 'Plus Jakarta Sans', var(--font-system);
+  font-family: var(--font-system);
   font-size: 0.9rem;
   font-weight: 500;
   color: #ffffff;
@@ -3331,7 +3331,7 @@ button, input, select, textarea {
 }
 
 .campus-pillar-desc {
-  font-family: 'Plus Jakarta Sans', var(--font-system);
+  font-family: var(--font-system);
   font-size: 0.85rem;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.86);
@@ -3351,7 +3351,7 @@ button, input, select, textarea {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', var(--font-system);
+  font-family: var(--font-system);
   font-size: 0.76rem;
   font-weight: 600;
   text-decoration: none;
