@@ -3131,52 +3131,12 @@ button, input, select, textarea {
 }
 
 .campus-tour-title {
-  margin-bottom: 1.25rem;
-}
-
-.campus-tour-header-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.1rem;
 }
 
 .campus-tour-lead {
-  max-width: 680px;
-}
-
-.campus-tour-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.campus-tour-nav-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 6px;
-  border: 1px solid #ebe9e2;
-  background: #f6f5f1;
-  color: #18181b;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 0.85rem;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.campus-tour-nav-btn:hover {
-  background: #eceae1;
-  border-color: #d6d3c7;
-  transform: translateY(-1px);
-}
-
-.campus-tour-nav-btn:focus-visible {
-  outline: 2px solid #0f3b76;
-  outline-offset: 2px;
+  max-width: 700px;
+  margin-bottom: 2.25rem;
 }
 
 .campus-pillars-deck {
@@ -3201,13 +3161,14 @@ button, input, select, textarea {
   text-align: left;
   background: #0f172a;
   cursor: pointer;
-  transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: flex 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
   will-change: flex;
 }
 
 .campus-pillar-card.is-active {
   flex: 4.5 1 0%;
   cursor: default;
+  box-shadow: 0 18px 42px -14px rgba(7, 26, 54, 0.25);
 }
 
 .campus-pillar-card:focus-visible {
@@ -3222,16 +3183,17 @@ button, input, select, textarea {
   height: 100%;
   background-size: cover;
   background-position: center;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
   will-change: transform;
 }
 
 .campus-pillar-card:not(.is-active):hover .campus-pillar-bg {
-  transform: scale(1.05);
+  transform: scale(1.06);
+  filter: brightness(1.06);
 }
 
 .campus-pillar-card.is-active:hover .campus-pillar-bg {
-  transform: scale(1.02);
+  transform: scale(1.025);
 }
 
 .campus-pillar-overlay {
@@ -3379,10 +3341,8 @@ button, input, select, textarea {
   .campus-tour-showcase {
     padding: 3.25rem 0;
   }
-  .campus-tour-header-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.15rem;
+  .campus-tour-lead {
+    margin-bottom: 1.75rem;
   }
   .campus-pillars-deck {
     flex-direction: column;

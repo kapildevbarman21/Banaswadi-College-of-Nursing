@@ -1421,8 +1421,6 @@ function initCampusTourAccordion() {
   if (!deck) return;
 
   const cards = Array.from(deck.querySelectorAll('.campus-pillar-card'));
-  const prevBtn = document.getElementById('campusTourPrev');
-  const nextBtn = document.getElementById('campusTourNext');
   if (!cards.length) return;
 
   let activeIdx = Math.max(0, cards.findIndex(c => c.classList.contains('is-active')));
@@ -1453,21 +1451,14 @@ function initCampusTourAccordion() {
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         setActive(activeIdx + 1);
-        cards[(activeIdx) % cards.length].focus();
+        cards[activeIdx].focus();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         setActive(activeIdx - 1);
-        cards[(activeIdx) % cards.length].focus();
+        cards[activeIdx].focus();
       }
     });
   });
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => setActive(activeIdx - 1));
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => setActive(activeIdx + 1));
-  }
 
   setActive(activeIdx);
 }
