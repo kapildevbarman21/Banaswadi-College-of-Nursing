@@ -3395,9 +3395,11 @@ button, input, select, textarea {
    KINETIC TYPOGRAPHY & 4 REASONS SHOWCASE (Pinterest Duotone Reference)
    ========================================================================== */
 .bgi-reasons-editorial {
-  background: #cf86c3;
-  color: #080808;
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg-slate) 50%, #ffffff 100%);
+  color: var(--primary-navy);
   padding: 0;
+  border-top: 1px solid #f0f2f5;
+  border-bottom: 1px solid #f0f2f5;
   position: relative;
   overflow: hidden;
 }
@@ -3437,7 +3439,7 @@ button, input, select, textarea {
   line-height: 0.95;
   letter-spacing: -0.012em;
   text-transform: uppercase;
-  color: #080808;
+  color: var(--primary-navy);
   white-space: nowrap;
   user-select: none;
 }
@@ -3455,10 +3457,6 @@ button, input, select, textarea {
   flex-direction: column;
   will-change: transform;
   animation: bgiKineticVerticalLoop 15s linear infinite;
-}
-
-.bgi-kinetic-stage:hover .bgi-kinetic-track {
-  animation-play-state: paused;
 }
 
 .bgi-kinetic-set {
