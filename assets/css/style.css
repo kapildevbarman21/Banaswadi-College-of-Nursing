@@ -3135,44 +3135,15 @@ button, input, select, textarea {
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
 }
 
 .campus-tour-header-copy {
-  max-width: 780px;
+  max-width: 820px;
 }
 
-.campus-tour-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: 'Plus Jakarta Sans', var(--font-system);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #52525b;
-  margin: 0 0 0.7rem 0;
-  line-height: 1.25;
-}
-
-.campus-tour-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #18181b;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.campus-tour-editorial-lead {
-  font-family: 'Georgia', 'Playfair Display', serif;
-  font-size: clamp(1.28rem, 1.95vw, 1.68rem);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: #171717;
-  margin: 0;
+.campus-tour-lead {
+  max-width: 680px;
 }
 
 .campus-tour-controls {
@@ -3450,9 +3421,6 @@ button, input, select, textarea {
 @media (max-width: 576px) {
   .campus-tour-showcase {
     padding: 2.75rem 0;
-  }
-  .campus-tour-editorial-lead {
-    font-size: 1.18rem;
   }
   .campus-pillar-card.is-active {
     min-height: 290px;
