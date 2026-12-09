@@ -4935,6 +4935,144 @@ button, input, select, textarea {
   gap: 1rem;
 }
 
+.locked-course-display {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--med-green);
+  background: #f8fafc;
+  color: var(--primary-navy);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  line-height: 1.35;
+}
+
+.locked-course-display i {
+  color: var(--med-green);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* Minimal, Clean Query Modal Styling */
+.query-modal-card {
+  max-width: 500px;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+}
+
+.query-modal-card .btn-close-modal {
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 32px;
+  height: 32px;
+  font-size: 0.95rem;
+  background: transparent;
+  color: var(--text-light);
+}
+
+.query-modal-card .btn-close-modal:hover {
+  background: #f1f5f9;
+  color: var(--primary-navy);
+}
+
+.query-modal-header {
+  text-align: left;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #eef2f6;
+  padding-right: 2rem;
+}
+
+.query-modal-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--med-green);
+}
+
+.query-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin: 0.25rem 0 0.2rem;
+  line-height: 1.25;
+}
+
+.query-modal-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.query-modal-form .form-group {
+  margin-bottom: 0.95rem;
+}
+
+.query-modal-form .form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.label-optional {
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+.query-modal-form .form-control {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+}
+
+.query-modal-form .form-control:focus {
+  border-color: var(--primary-navy);
+  box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.08);
+}
+
+.query-textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.query-submit-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.8rem 1.25rem;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  margin-top: 0.35rem;
+  gap: 0.5rem;
+}
+
+.query-modal-note {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-light);
+  margin: 0.75rem 0 0;
+}
+
+@media (max-width: 600px) {
+  .query-modal-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 /* ==========================================================================
    RESPONSIVE MEDIA QUERIES (Mobile & Tablet Perfection)
    ========================================================================== */

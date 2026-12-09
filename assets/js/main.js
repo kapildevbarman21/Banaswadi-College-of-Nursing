@@ -241,10 +241,153 @@ window.selectOxfordDept = function(deptKey) {
   });
 };
 
+const OXFORD_COURSE_SPECIALIZATIONS = {
+  'nursing:3': [
+    'Medical Surgical Nursing',
+    'Obstetrics and Gynaecology (OBG) Nursing',
+    'Child Health (Paediatric) Nursing',
+    'Psychiatric (Mental Health) Nursing',
+    'Community Health Nursing'
+  ],
+  'mba:0': [
+    'Finance / HR / Marketing (Dual)',
+    'Business Analytics & Data Science',
+    'Logistics & Supply Chain Management',
+    'Aviation & Airport Management'
+  ],
+  'management:0': [
+    'BBA (General)',
+    'Aviation Management',
+    'Digital Marketing',
+    'Data Analysis',
+    'Ecommerce',
+    'Logistics'
+  ],
+  'management:1': [
+    'BCA (General)',
+    'Artificial Intelligence (AI)',
+    'Data Analytics',
+    'Ethical Hacking',
+    'Cyber Security',
+    'Digital Marketing',
+    'Cloud Computing',
+    'Python'
+  ],
+  'management:2': [
+    'B.Com (General)',
+    'Logistic & Supply Chain',
+    'ACCA',
+    'CMA',
+    'Digital Marketing',
+    'Digital Transformation',
+    'Ecommerce'
+  ],
+  'puc:0': [
+    'PCMC (Physics, Chemistry, Mathematics, Computer Science)',
+    'PCMB (Physics, Chemistry, Mathematics, Biology)'
+  ],
+  'puc:1': [
+    'PCMC (Physics, Chemistry, Mathematics, Computer Science)',
+    'PCMB (Physics, Chemistry, Mathematics, Biology)'
+  ]
+};
+
+function configureAdmissionModalForCourse(courseTitle, deptTitle, specializations) {
+  const heading = document.getElementById('admissionModalHeading');
+  const subtitle = document.getElementById('admissionModalSubtitle');
+  const selectGroup = document.getElementById('admissionCourseSelectGroup');
+  const courseSelect = document.getElementById('admissionCourseSelect');
+  const lockedGroup = document.getElementById('admissionLockedCourseGroup');
+  const lockedText = document.getElementById('admissionLockedCourseText');
+  const lockedInput = document.getElementById('admissionLockedCourseInput');
+  const specGroup = document.getElementById('admissionSpecializationGroup');
+  const specSelect = document.getElementById('admissionSpecializationSelect');
+
+  if (!selectGroup || !courseSelect || !lockedGroup || !lockedInput) return;
+
+  if (heading) heading.textContent = 'Course Inquiry';
+  if (subtitle) {
+    subtitle.textContent = deptTitle
+      ? `${deptTitle} — share your details and our team will reach out.`
+      : 'Share your details and our admissions team will reach out.';
+  }
+
+  // Hide the full course dropdown and show the locked selected course
+  selectGroup.style.display = 'none';
+  courseSelect.disabled = true;
+  courseSelect.required = false;
+
+  lockedGroup.style.display = 'block';
+  if (lockedText) lockedText.textContent = courseTitle;
+  lockedInput.disabled = false;
+  lockedInput.value = courseTitle;
+
+  // Show specializations only if this course has any
+  if (specGroup && specSelect) {
+    specSelect.innerHTML = '<option value="">-- Choose Specialization --</option>';
+    if (Array.isArray(specializations) && specializations.length > 0) {
+      specializations.forEach(spec => {
+        const opt = document.createElement('option');
+        opt.value = spec;
+        opt.textContent = spec;
+        specSelect.appendChild(opt);
+      });
+      specGroup.style.display = 'block';
+      specSelect.disabled = false;
+      specSelect.required = true;
+    } else {
+      specGroup.style.display = 'none';
+      specSelect.disabled = true;
+      specSelect.required = false;
+      specSelect.value = '';
+    }
+  }
+}
+
+function resetAdmissionModalCourseMode() {
+  const heading = document.getElementById('admissionModalHeading');
+  const subtitle = document.getElementById('admissionModalSubtitle');
+  const selectGroup = document.getElementById('admissionCourseSelectGroup');
+  const courseSelect = document.getElementById('admissionCourseSelect');
+  const lockedGroup = document.getElementById('admissionLockedCourseGroup');
+  const lockedText = document.getElementById('admissionLockedCourseText');
+  const lockedInput = document.getElementById('admissionLockedCourseInput');
+  const specGroup = document.getElementById('admissionSpecializationGroup');
+  const specSelect = document.getElementById('admissionSpecializationSelect');
+
+  if (heading) heading.textContent = 'Admission Inquiry';
+  if (subtitle) {
+    subtitle.textContent = 'Share your details and our admissions counselor will reach out.';
+  }
+
+  if (selectGroup && courseSelect) {
+    selectGroup.style.display = '';
+    courseSelect.disabled = false;
+    courseSelect.required = true;
+  }
+
+  if (lockedGroup && lockedInput) {
+    lockedGroup.style.display = 'none';
+    if (lockedText) lockedText.textContent = '';
+    lockedInput.disabled = true;
+    lockedInput.value = '';
+  }
+
+  if (specGroup && specSelect) {
+    specGroup.style.display = 'none';
+    specSelect.disabled = true;
+    specSelect.required = false;
+    specSelect.innerHTML = '<option value="">-- Choose Specialization --</option>';
+  }
+}
+
 window.openOxfordCourseModal = function(deptKey, courseIndex) {
   const deptRow = document.querySelector(`.oxford-dept-row[data-dept="${deptKey}"]`);
   let courseTitle = '';
+  let deptTitle = '';
   if (deptRow) {
+    const deptHeader = deptRow.querySelector('.oxford-dept-active-name, .oxford-dept-title');
+    if (deptHeader) deptTitle = deptHeader.innerText.trim();
     const items = deptRow.querySelectorAll('.oxford-course-item');
     if (items[courseIndex]) {
       const titleSpan = items[courseIndex].querySelector('.oxford-course-name');
@@ -252,22 +395,14 @@ window.openOxfordCourseModal = function(deptKey, courseIndex) {
     }
   }
 
-  // Pre-fill course select in admissionModal if available
-  const courseSelect = document.querySelector('#admissionModal select[name="course"]');
-  if (courseSelect && courseTitle) {
-    for (let opt of courseSelect.options) {
-      const optText = opt.text.toLowerCase();
-      const cLow = courseTitle.toLowerCase();
-      if (optText.includes(cLow) || cLow.includes(optText.split(' ')[0])) {
-        courseSelect.value = opt.value;
-        break;
-      }
-    }
-  }
+  const specializations = OXFORD_COURSE_SPECIALIZATIONS[`${deptKey}:${courseIndex}`] || [];
 
-  // Open admissionModal
   if (typeof openModal === 'function') {
-    openModal('admissionModal');
+    openModal('admissionModal', {
+      courseTitle,
+      deptTitle,
+      specializations
+    });
   }
 };
 
@@ -442,7 +577,18 @@ function initModals() {
   });
 }
 
-window.openModal = function(modalId) {
+window.openModal = function(modalId, options) {
+  if (modalId === 'admissionModal') {
+    if (options && options.courseTitle) {
+      configureAdmissionModalForCourse(
+        options.courseTitle,
+        options.deptTitle || '',
+        options.specializations || []
+      );
+    } else {
+      resetAdmissionModalCourseMode();
+    }
+  }
   const modal = document.getElementById(modalId);
   if (modal) modal.classList.add('open');
 };
