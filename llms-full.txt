@@ -12,7 +12,6 @@
 - **GPS Coordinates:** Latitude `13.0696983`, Longitude `77.6528874`
 - **Google Maps Reference:** Banaswadi Group of Institutions / Hennur-Bagalur Main Road, Kothanur Post, Bengaluru 560077
 - **Admissions Helpline & WhatsApp:** `+91 87489 70735`
-- **Administrative Office Phone:** `+91 80 2844 5556`
 - **Admissions & General Email:** `info@banaswadigroupofinstitutions.com`
 - **Principal Desk Email (Nursing):** `principal@banaswadinursing.org`
 - **Working Hours:**
