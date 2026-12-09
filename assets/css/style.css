@@ -4107,6 +4107,10 @@ button, input, select, textarea {
   animation: recruitersInfiniteScroll 34s linear infinite;
 }
 
+.recruiters-slider-track.enterprise-scroll {
+  animation: recruitersInfiniteScrollReverse 40s linear infinite;
+}
+
 .recruiters-slider-container:hover .recruiters-slider-track {
   animation-play-state: paused;
 }
@@ -4220,6 +4224,23 @@ button, input, select, textarea {
 .recruiter-logo-img.logo-cliantha { max-height: 52px; }
 .recruiter-logo-img.logo-dabur { max-height: 60px; }
 .recruiter-logo-img.logo-tcs { max-height: 48px; }
+
+/* Row 4: Global Enterprises, Aviation & Tech optical sizing */
+.recruiter-logo-img.logo-itc { max-height: 56px; }
+.recruiter-logo-img.logo-indigo { max-height: 44px; }
+.recruiter-logo-img.logo-ola-mark { max-height: 50px; }
+.recruiter-logo-img.logo-ola { max-height: 38px; }
+.recruiter-logo-img.logo-deccan { max-height: 40px; }
+.recruiter-logo-img.logo-cultfit { max-height: 44px; }
+.recruiter-logo-img.logo-decathlon { max-height: 36px; }
+.recruiter-logo-img.logo-oracle { max-height: 32px; }
+.recruiter-logo-img.logo-deloitte { max-height: 38px; }
+.recruiter-logo-img.logo-amazon-corp { max-height: 44px; }
+.recruiter-logo-img.logo-tcs-corp { max-height: 48px; }
+.recruiter-logo-img.logo-lg { max-height: 44px; }
+.recruiter-logo-img.logo-wipro { max-height: 56px; }
+.recruiter-logo-img.logo-sbi { max-height: 42px; }
+.recruiter-logo-img.logo-bosch { max-height: 44px; }
 
 .recruiters-more-banner {
   text-align: center;
