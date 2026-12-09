@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initHallmarksMotion();
   initPinReviewsDeck();
+  initCampusTourAccordion();
 });
 
 const BGI_ADMISSION_MODAL_HTML = `
@@ -1410,4 +1411,63 @@ function initPinReviewsDeck() {
   }
 
   renderSlots();
+}
+
+/* ==========================================================================
+   CAMPUS TOUR HORIZONTAL EXPANDING ACCORDION
+   ========================================================================== */
+function initCampusTourAccordion() {
+  const deck = document.getElementById('campusPillarsDeck');
+  if (!deck) return;
+
+  const cards = Array.from(deck.querySelectorAll('.campus-pillar-card'));
+  const prevBtn = document.getElementById('campusTourPrev');
+  const nextBtn = document.getElementById('campusTourNext');
+  if (!cards.length) return;
+
+  let activeIdx = Math.max(0, cards.findIndex(c => c.classList.contains('is-active')));
+
+  function setActive(index) {
+    activeIdx = ((index % cards.length) + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      const isCurrent = i === activeIdx;
+      card.classList.toggle('is-active', isCurrent);
+      card.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+    });
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a.campus-pillar-btn')) return;
+      if (idx !== activeIdx) {
+        setActive(idx);
+      }
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (document.activeElement === card) {
+          e.preventDefault();
+          setActive(idx);
+        }
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActive(activeIdx + 1);
+        cards[(activeIdx) % cards.length].focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActive(activeIdx - 1);
+        cards[(activeIdx) % cards.length].focus();
+      }
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => setActive(activeIdx - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => setActive(activeIdx + 1));
+  }
+
+  setActive(activeIdx);
 }

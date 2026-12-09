@@ -1329,106 +1329,144 @@
   </section>
 
   <!-- ==========================================================================
-       CAMPUS TOUR & LEARNING INFRASTRUCTURE (Interactive 5-Pillar Photo Showcase)
+       CAMPUS TOUR & LEARNING INFRASTRUCTURE (Expanding Horizontal Showcase)
        ========================================================================== -->
   <section class="campus-tour-showcase" id="facilities">
-    <!-- Header Container matching Courses style -->
-    <div class="campus-tour-header-container">
-      <div class="container">
-        <div class="oxford-directory-header">
-          <h2 class="oxford-directory-title">Campus Tour &amp; Learning Infrastructure</h2>
-        </div>
-        <div class="campus-tour-lead-wrap">
-          <p class="oxford-lead-text">
-            Explore our vibrant Bengaluru campus&mdash;from clinical simulation &amp; modern laboratories to academic blocks, digital libraries, student clubs, merit scholarships, and on-campus residences.
+    <div class="container">
+      <div class="campus-tour-header-row">
+        <div class="campus-tour-header-copy">
+          <h2 class="campus-tour-eyebrow">
+            <span class="campus-tour-dot" aria-hidden="true"></span>
+            <span>Campus Tour &amp; Learning Infrastructure</span>
+          </h2>
+          <p class="campus-tour-editorial-lead">
+            Explore our vibrant healthcare campus&mdash;from clinical simulation labs and academic programs to student clubs, merit scholarships, and modern on-campus residences.
           </p>
+        </div>
+        <div class="campus-tour-controls" aria-label="Campus infrastructure navigation">
+          <button type="button" class="campus-tour-nav-btn" id="campusTourPrev" aria-label="Previous campus facility">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="campus-tour-nav-btn" id="campusTourNext" aria-label="Next campus facility">
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
-    </div>
 
-    <!-- 5-Pillar Full-Bleed Edge-to-Edge Interactive Photo Accordion -->
-    <div class="campus-pillars-deck" id="campusPillarsDeck">
-      
-      <!-- Pillar 1: ADVANCED CLINICAL SIMULATION LAB -->
-      <a href="clinical-training.html#simulation" class="campus-pillar-card" title="Advanced Clinical Simulation Lab">
-        <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/simulation-lab.webp');"></div>
-        <div class="campus-pillar-overlay"></div>
-        <div class="campus-pillar-content">
-          <h3 class="campus-pillar-title">ADVANCED CLINICAL SIMULATION LAB</h3>
-          <span class="campus-pillar-accent"></span>
-          <p class="campus-pillar-desc">
-            High-fidelity patient simulators, multi-parameter ICU telemetry, and hands-on clinical stations for immersive practical mastery.
-          </p>
-          <span class="campus-pillar-btn">
-            <span>Explore Lab</span> <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
+      <!-- 5-Card Interactive Horizontal Expanding Showcase -->
+      <div class="campus-pillars-deck" id="campusPillarsDeck">
 
-      <!-- Pillar 2: ANATOMY & PHYSIOLOGY LAB -->
-      <a href="campus-life.html#infrastructure" class="campus-pillar-card" title="Anatomy & Physiology Lab at Banaswadi">
-        <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/anatomy-lab.webp');"></div>
-        <div class="campus-pillar-overlay"></div>
-        <div class="campus-pillar-content">
-          <h3 class="campus-pillar-title">ANATOMY &amp; PHYSIOLOGY LAB</h3>
-          <span class="campus-pillar-accent"></span>
-          <p class="campus-pillar-desc">
-            Full-sized human skeletons, articulated organ models, 3D anatomical charts, and micro-histology specimens for foundational clinical mastery.
-          </p>
-          <span class="campus-pillar-btn">
-            <span>Explore Lab</span> <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
+        <!-- Pillar 1: ADVANCED CLINICAL SIMULATION LAB -->
+        <article class="campus-pillar-card is-active" data-pillar-index="0" tabindex="0" aria-expanded="true">
+          <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/simulation-lab.webp');"></div>
+          <div class="campus-pillar-overlay"></div>
+          <div class="campus-pillar-content">
+            <span class="campus-pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/></svg>
+            </span>
+            <h3 class="campus-pillar-title">Advanced Clinical Simulation Lab</h3>
+            <div class="campus-pillar-details">
+              <div class="campus-pillar-details-inner">
+                <p class="campus-pillar-desc">
+                  High-fidelity patient simulators, multi-parameter ICU telemetry, and hands-on clinical stations for immersive practical mastery.
+                </p>
+                <a href="clinical-training.html#simulation" class="campus-pillar-btn">
+                  <span>Explore Lab</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <!-- Pillar 3: NUTRITION & DIETETICS LAB -->
-      <a href="campus-life.html#infrastructure" class="campus-pillar-card" title="Nutrition &amp; Dietetics Lab at Banaswadi">
-        <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/nutrition-lab.webp');"></div>
-        <div class="campus-pillar-overlay"></div>
-        <div class="campus-pillar-content">
-          <h3 class="campus-pillar-title">NUTRITION &amp; DIETETICS LAB</h3>
-          <span class="campus-pillar-accent"></span>
-          <p class="campus-pillar-desc">
-            Therapeutic diet planning, nutritional calorimetry workstations, and specialized culinary stations for clinical dietary management.
-          </p>
-          <span class="campus-pillar-btn">
-            <span>Explore Lab</span> <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
+        <!-- Pillar 2: ANATOMY & PHYSIOLOGY LAB -->
+        <article class="campus-pillar-card" data-pillar-index="1" tabindex="0" aria-expanded="false">
+          <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/anatomy-lab.webp');"></div>
+          <div class="campus-pillar-overlay"></div>
+          <div class="campus-pillar-content">
+            <span class="campus-pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            </span>
+            <h3 class="campus-pillar-title">Anatomy &amp; Physiology Lab</h3>
+            <div class="campus-pillar-details">
+              <div class="campus-pillar-details-inner">
+                <p class="campus-pillar-desc">
+                  Full-sized human skeletons, articulated organ models, 3D anatomical charts, and micro-histology specimens for foundational clinical mastery.
+                </p>
+                <a href="campus-life.html#infrastructure" class="campus-pillar-btn">
+                  <span>Explore Lab</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <!-- Pillar 4: HELINET DIGITAL MEDICAL LIBRARY -->
-      <a href="campus-life.html#library" class="campus-pillar-card" title="Helinet Digital Medical Library & Consortium">
-        <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/helinet-library.webp');"></div>
-        <div class="campus-pillar-overlay"></div>
-        <div class="campus-pillar-content">
-          <h3 class="campus-pillar-title">HELINET DIGITAL MEDICAL LIBRARY</h3>
-          <span class="campus-pillar-accent"></span>
-          <p class="campus-pillar-desc">
-            24/7 access to over 5,000 international biomedical journals, digital e-books, Medline research repositories, and clinical pharmacology databases.
-          </p>
-          <span class="campus-pillar-btn">
-            <span>Explore Library</span> <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
+        <!-- Pillar 3: NUTRITION & DIETETICS LAB -->
+        <article class="campus-pillar-card" data-pillar-index="2" tabindex="0" aria-expanded="false">
+          <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/nutrition-lab.webp');"></div>
+          <div class="campus-pillar-overlay"></div>
+          <div class="campus-pillar-content">
+            <span class="campus-pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.4a2 2 0 0 1-.45 1.26L4.6 15.8A3 3 0 0 0 6.94 21h10.12a3 3 0 0 0 2.34-5.2l-4.95-6.14A2 2 0 0 1 14 8.4V3"/></svg>
+            </span>
+            <h3 class="campus-pillar-title">Nutrition &amp; Dietetics Lab</h3>
+            <div class="campus-pillar-details">
+              <div class="campus-pillar-details-inner">
+                <p class="campus-pillar-desc">
+                  Therapeutic diet planning, nutritional calorimetry workstations, and specialized culinary stations for clinical dietary management.
+                </p>
+                <a href="campus-life.html#infrastructure" class="campus-pillar-btn">
+                  <span>Explore Lab</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <!-- Pillar 5: RESIDENCE -->
-      <a href="campus-life.html#hostels" class="campus-pillar-card" title="Hostels & Student Living">
-        <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/residence.webp');"></div>
-        <div class="campus-pillar-overlay"></div>
-        <div class="campus-pillar-content">
-          <h3 class="campus-pillar-title">RESIDENCE</h3>
-          <span class="campus-pillar-accent"></span>
-          <p class="campus-pillar-desc">
-            Where you live plays an important role. Dedicated modern hostels for boys and girls with hygienic dining, Wi-Fi lounges, and 24/7 security.
-          </p>
-          <span class="campus-pillar-btn">
-            <span>Hostel Facilities</span> <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
+        <!-- Pillar 4: HELINET DIGITAL MEDICAL LIBRARY -->
+        <article class="campus-pillar-card" data-pillar-index="3" tabindex="0" aria-expanded="false">
+          <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/helinet-library.webp');"></div>
+          <div class="campus-pillar-overlay"></div>
+          <div class="campus-pillar-content">
+            <span class="campus-pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <h3 class="campus-pillar-title">Helinet Digital Medical Library</h3>
+            <div class="campus-pillar-details">
+              <div class="campus-pillar-details-inner">
+                <p class="campus-pillar-desc">
+                  24/7 access to over 5,000 international biomedical journals, digital e-books, Medline research repositories, and clinical pharmacology databases.
+                </p>
+                <a href="campus-life.html#library" class="campus-pillar-btn">
+                  <span>Explore Library</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
 
+        <!-- Pillar 5: RESIDENCE -->
+        <article class="campus-pillar-card" data-pillar-index="4" tabindex="0" aria-expanded="false">
+          <div class="campus-pillar-bg" style="background-image: url('assets/images/campus-pillars/residence.webp');"></div>
+          <div class="campus-pillar-overlay"></div>
+          <div class="campus-pillar-content">
+            <span class="campus-pillar-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            </span>
+            <h3 class="campus-pillar-title">Residence</h3>
+            <div class="campus-pillar-details">
+              <div class="campus-pillar-details-inner">
+                <p class="campus-pillar-desc">
+                  Where you live plays an important role. Dedicated modern hostels for boys and girls with hygienic dining, Wi-Fi lounges, and 24/7 security.
+                </p>
+                <a href="campus-life.html#hostels" class="campus-pillar-btn">
+                  <span>Hostel Facilities</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
     </div>
   </section>
 
