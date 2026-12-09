@@ -1435,6 +1435,13 @@ function initCampusTourAccordion() {
   }
 
   cards.forEach((card, idx) => {
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (idx !== activeIdx) {
+        setActive(idx);
+      }
+    });
+
     card.addEventListener('click', (e) => {
       if (e.target.closest('a.campus-pillar-btn')) return;
       if (idx !== activeIdx) {
