@@ -1,0 +1,106 @@
+# Banaswadi Group of Institutions (BGI) — Complete Knowledge Base
+
+> Authoritative structured overview for search engines and AI assistants (ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude) covering institutional identity, campus address and GPS coordinates, all academic programs, eligibility criteria, statutory approvals, campus facilities, clinical training, placements, and admissions FAQ.
+
+## 1. Institution Identity & Contact Details
+- **Institution Group Name:** Banaswadi Group of Institutions (BGI)
+- **Established:** 2005
+- **Leadership:** Mr. Sanjeev Chincholi, Chairman
+- **Constituent Academic Identity:** Multidisciplinary campus in Bengaluru spanning Healthcare, Technology, Management, and Pre-University education (including flagship constituent Banaswadi College of Nursing).
+- **Planned Website URL:** https://www.banaswadigroupofinstitutions.com/
+- **Full Street Address:** No. 33/1, Byrathi Extension, Hennur-Bagalur Main Road, Opp. Bible College, Kothanur Post, Visthar, Byrathi, Bengaluru - 560077, Karnataka, India
+- **GPS Coordinates:** Latitude `13.0696983`, Longitude `77.6528874`
+- **Google Maps Reference:** Banaswadi Group of Institutions / Hennur-Bagalur Main Road, Kothanur Post, Bengaluru 560077
+- **Admissions Helpline & WhatsApp:** `+91 87489 70735`
+- **Administrative Office Phone:** `+91 80 2844 5556`
+- **Admissions & General Email:** `info@banaswadigroupofinstitutions.com`
+- **Principal Desk Email (Nursing):** `principal@banaswadinursing.org`
+- **Working Hours:**
+  - Administrative Office: Monday to Saturday, 9:00 AM - 5:00 PM IST
+  - Admissions Counseling Desk: Open all 7 days during admission season, 9:00 AM - 6:00 PM IST
+
+## 2. How to Reach the Campus (Transit Directions)
+- **From Kempegowda International Airport (BLR):** ~22 km south via State Highway 104 / Bagalur-Hennur Link Road (~25-30 minutes by car/taxi).
+- **From Majestic (KSR Bengaluru Railway Station & Bus Stand):** ~16 km; direct BMTC bus routes `293`, `293A`, `294`, `295` to Kothanur / Byrathi Gate.
+- **Nearest Metro Connections:** Baiyappanahalli Metro Station (Purple Line) and Nagawara / Hebbal hubs connected by frequent BMTC feeder buses.
+
+## 3. Statutory Approvals & University Affiliations
+- **Indian Nursing Council (INC)**, New Delhi
+- **Karnataka State Nursing Council (KSNC)**, Bengaluru
+- **Rajiv Gandhi University of Health Sciences (RGUHS)**, Karnataka
+- **Pharmacy Council of India (PCI)**, New Delhi
+- **All India Council for Technical Education (AICTE)**, New Delhi
+- **Visvesvaraya Technological University (VTU)**, Belagavi
+- **Bengaluru City University (BCU)**
+- **Karnataka Paramedical Board (PMB)**, Bengaluru
+- **Karnataka State Diploma in Nursing Examination Board (KSDNEB)**
+- **Department of Pre-University Education (DPUE)** & **Government of Karnataka**
+
+## 4. Academic Divisions, Courses & Eligibility (2027-2028)
+
+### A. Nursing Sciences
+1. **B.Sc. Nursing (Basic)** — 4 Years (8 Semesters). Eligibility: Pass in 10+2 / II PUC with Physics, Chemistry, Biology (PCB) and English, min 45% aggregate in PCB (40% for reserved categories), minimum age 17 years as on Dec 31 of admission year.
+2. **General Nursing & Midwifery (GNM)** — 3 Years (Diploma). Eligibility: Pass in 10+2 / II PUC in any stream (Science/Arts/Commerce) with min 40% aggregate marks and English; age 17-35 years.
+3. **Post Basic B.Sc. Nursing (P.B.B.Sc.)** — 2 Years. Eligibility: Completed GNM Diploma with active RN/RM registration with KSNC or equivalent State Nursing Council.
+4. **M.Sc. Nursing (Postgraduate)** — 2 Years. Eligibility: B.Sc. or P.B.B.Sc. Nursing with min 55% aggregate, valid RN/RM registration, and minimum 1 year clinical/teaching experience. Specializations (5):
+   - Medical Surgical Nursing
+   - Obstetrics and Gynaecology (OBG) Nursing
+   - Child Health (Paediatric) Nursing
+   - Psychiatric (Mental Health) Nursing
+   - Community Health Nursing
+
+### B. Pharmacy Sciences (PCI & RGUHS Approved)
+1. **Bachelor of Pharmacy (B.Pharm)** — 4 Years. Eligibility: Pass in 10+2 / PUC with PCB or PCM (min 45% aggregate; 40% reserved) OR D.Pharm qualification.
+2. **B.Pharm (Lateral Entry - Direct 2nd Year)** — 3 Years. Eligibility: Pass in PCI-approved Diploma in Pharmacy (D.Pharm).
+3. **Diploma in Pharmacy (D.Pharm)** — 2 Years. Eligibility: Pass in 10+2 / PUC with Physics, Chemistry, and Biology/Mathematics.
+
+### C. Paramedical & Allied Health Sciences (Karnataka Paramedical Board)
+1. **Diploma in Medical Laboratory Technology (DMLT)**
+2. **Diploma in Dialysis Technology (DDT)**
+3. **Diploma in Medical Imaging Technology / X-Ray (DMIT)**
+4. **Diploma in Health Inspector (DHI)**
+5. **Diploma in Operation Theatre & Anaesthesia Technology (DOT & AT)**
+- **Duration & Eligibility:** 2 Years after II PUC / 10+2 Science (PCB/PCM) OR 3 Years after SSLC / 10th Standard.
+
+### D. Engineering & Technology (AICTE Approved, VTU Affiliated BE / B.Tech)
+- **Programs:**
+  - BE / B.Tech Computer Science & Engineering (CSE)
+  - BE / B.Tech CSE (Artificial Intelligence & Machine Learning - AI & ML)
+  - BE / B.Tech CSE (Artificial Intelligence & Data Science - AI & DS)
+  - BE / B.Tech Electronics & Communication Engineering (ECE)
+  - BE / B.Tech Information Science & Engineering (ISE)
+- **Duration:** 4 Years (Lateral Entry via Diploma eligible for 3 years).
+- **Eligibility:** Pass in 10+2 / PUC with Physics, Mathematics, and Chemistry/CS/Electronics/Biotech with min 45% aggregate (40% reserved) and valid KCET / COMEDK / JEE scorecard as applicable.
+
+### E. MBA & Undergraduate Management, Commerce & IT
+1. **MBA (Master of Business Administration)** — 2 Years. Eligibility: Recognized Bachelor's Degree in any discipline with min 50% aggregate (45% reserved) + KMAT / PGCET / MAT / CAT. Specializations / Tracks:
+   - Finance / HR / Marketing (Dual Specialization)
+   - Business Analytics & Data Science
+   - Logistics & Supply Chain Management
+   - Aviation & Airport Management
+   - MBA in Healthcare & Hospital Administration (MHA)
+2. **BBA / BCA / B.Com (Undergraduate, 3 Years)** — Eligibility: Pass in 10+2 / PUC in any stream (Maths/CS preferred for BCA). Specializations / Add-On Tracks:
+   - **BBA:** General, Aviation & Hospitality Management, Business Analytics & Digital Marketing, Entrepreneurship & International Business
+   - **BCA:** General, Artificial Intelligence & Machine Learning, Data Analytics & Cloud Computing, Cyber Security & Ethical Hacking, Python & Full-Stack Development
+   - **B.Com:** General, ACCA Integrated, CMA & Corporate Accounting, Logistics & Supply Chain, E-Commerce & Digital Finance
+
+### F. Pre-University College (PU Science - DPUE Karnataka)
+- **Streams:** PCMC & PCMB Regular (2 Years), plus PU + K-CET Integrated, PU + NEET Integrated, and PU + IIT-JEE Integrated.
+- **Eligibility:** Pass in 10th Standard / SSLC / CBSE / ICSE or equivalent.
+
+## 5. Clinical Training, Facilities & Placements
+- **Clinical Immersion:** 1,000+ hospital beds through Bengaluru hospital tie-ups, 1:5 clinical preceptor-to-student ratio, high-fidelity OSCE clinical simulation labs, Anatomy & Physiology lab, Nutrition & Dietetics lab, and community health postings.
+- **Campus Infrastructure:** Multi-disciplinary labs across Healthcare, Pharmacy, Engineering/AI, and Management; RGUHS Helinet & IEEE/DELNET Digital Library (5,000+ international journals); separate Boys and Girls hostels with Wi-Fi and hygienic dining; Student Clubs & SNA/NSS; strict UGC/AICTE/INC anti-ragging compliance.
+- **Placement Highlights:** 98.6% placement track record, 50+ recruiting partners spanning hospitals (Manipal, Apollo, Cytecare, Sparsh, Regal, Trilife, Aster CMI, Narayana Health, Fortis, NHS UK, Cleveland Clinic Abu Dhabi, Hamad Medical Corporation), pharmaceutical & life sciences companies (Dr. Reddy's, Alembic, Glenmark, Mylan, Lupin, GSK, Eris, JB Pharma, Macleods, Cliantha, Dabur), and technology/corporate employers (TCS, Amazon, Google, Wipro, Deloitte, Infosys/corporate enterprises).
+- **International Licensure Guidance:** Dedicated cell supporting UK NMC CBT & OSCE, USA/Canada NCLEX-RN & CGFNS, Middle East (DHA, HAAD/DoH, Saudi Prometric, Qatar QCHP), and OET & IELTS preparation.
+- **Scholarships & Aid:** BGI Academic Merit Scholarship (up to 25% fee waiver for >85% aggregate in qualifying exams), Karnataka SSP Post-Matric SC/ST/OBC/Minority scholarship facilitation, and education loan documentation support.
+
+## 6. Frequently Asked Questions (FAQ)
+- **Where is Banaswadi Group of Institutions located?**
+  No. 33/1, Byrathi Extension, Hennur-Bagalur Main Road, Opp. Bible College, Kothanur Post, Visthar, Byrathi, Bengaluru - 560077, Karnataka, India.
+- **What courses are offered at Banaswadi Group of Institutions?**
+  Nursing (B.Sc., GNM, P.B.B.Sc., M.Sc.), Pharmacy (B.Pharm, Lateral B.Pharm, D.Pharm), Paramedical Diplomas (DMLT, DDT, DMIT, DHI, DOT & AT), Engineering BE/B.Tech (CSE, AI&ML, AI&DS, ECE, ISE), MBA (Dual, Business Analytics, Logistics, Aviation, Healthcare MHA), BBA, BCA, B.Com, and PU Science (PCMC/PCMB + KCET/NEET/JEE Integrated).
+- **How can I apply for Admission 2027-2028 or contact admissions?**
+  Apply online at https://www.banaswadigroupofinstitutions.com/admissions.html, call or WhatsApp +91 87489 70735, or email info@banaswadigroupofinstitutions.com.
+- **Are hostel and transport facilities available?**
+  Yes, separate modern boys' and girls' hostels with hygienic dining and Wi-Fi study lounges are available on/near campus, with BMTC connectivity (Routes 293, 293A, 294, 295) and campus transit guidance.

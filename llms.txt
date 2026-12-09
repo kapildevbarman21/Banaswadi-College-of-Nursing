@@ -1,0 +1,31 @@
+# Banaswadi Group of Institutions (BGI)
+
+> Banaswadi Group of Institutions (BGI), established in 2005 in Bengaluru, Karnataka, India, is a multidisciplinary higher-education group offering statutory-approved programs across Nursing Sciences, Pharmacy Sciences, Paramedical & Allied Health, Engineering & Technology, MBA & Undergraduate Management/Commerce/IT, and Pre-University (PU) Science education. Constituent institutions include Banaswadi College of Nursing.
+
+## Quick Facts
+- **Official Name:** Banaswadi Group of Institutions (BGI)
+- **Flagship Constituent College:** Banaswadi College of Nursing (Est. 2005)
+- **Website (Planned Canonical Domain):** https://www.banaswadigroupofinstitutions.com/
+- **Chairman:** Mr. Sanjeev Chincholi
+- **Location / Campus Address:** No. 33/1, Byrathi Extension, Hennur-Bagalur Main Road, Opp. Bible College, Kothanur Post, Visthar, Byrathi, Bengaluru - 560077, Karnataka, India
+- **GPS Coordinates:** 13.0696983° N, 77.6528874° E
+- **Admissions Helpline & WhatsApp:** +91 87489 70735
+- **Administrative Desk:** +91 80 2844 5556
+- **Official Email:** info@banaswadigroupofinstitutions.com
+- **Principal Desk (Nursing):** principal@banaswadinursing.org
+- **Office Hours:** Admin Office Mon-Sat 9:00 AM - 5:00 PM; Admissions Counseling Desk Open 7 Days (9:00 AM - 6:00 PM) during admission season
+- **Approvals & Affiliations:** INC (Indian Nursing Council), KSNC (Karnataka State Nursing Council), RGUHS (Rajiv Gandhi University of Health Sciences), PCI (Pharmacy Council of India), AICTE, VTU (Visvesvaraya Technological University), Bengaluru City University (BCU), Karnataka Paramedical Board (PMB), KSDNEB, DPUE Karnataka, and Govt. of Karnataka
+
+## Core Pages
+- [Home & Institutional Overview](https://www.banaswadigroupofinstitutions.com/): Highlights, statutory bodies, course directory, campus infrastructure, placements, alumni reviews, and campus map.
+- [Academic Programs](https://www.banaswadigroupofinstitutions.com/programs.html): Detailed curriculum and specializations for Nursing, Pharmacy, Paramedical, Engineering, MBA/BBA/BCA/B.Com, and PU Science (PCMC/PCMB).
+- [Admissions 2027-2028](https://www.banaswadigroupofinstitutions.com/admissions.html): Division-wise eligibility matrix, 5-step admission workflow, required documents checklist, scholarships, and online application form.
+- [About BGI & Governance](https://www.banaswadigroupofinstitutions.com/about.html): History since 2005, Vision & Mission, Chairman message, Statutory Accreditations, and Governing Council.
+- [Clinical Training & Hospitals](https://www.banaswadigroupofinstitutions.com/clinical-training.html): 1,000+ hospital beds, 1:5 clinical preceptor ratio, OSCE simulation labs, and Bengaluru multi-specialty hospital tie-ups.
+- [Campus Life & Facilities](https://www.banaswadigroupofinstitutions.com/campus-life.html): Multi-disciplinary laboratories, RGUHS Helinet & IEEE/DELNET Digital Library, separate boys & girls hostels, Student Clubs & SNA, and Anti-Ragging Compliance.
+- [Placements & Global Careers](https://www.banaswadigroupofinstitutions.com/placements.html): 98.6% placement rate, 50+ recruiting partners (hospitals, pharma, IT, corporate), and international licensing guidance (UK NHS NMC, USA/Canada NCLEX-RN, Gulf DHA/HAAD/Prometric/QCHP, OET & IELTS).
+- [Contact & Campus Directions](https://www.banaswadigroupofinstitutions.com/contact.html): Phone/email directory, online enquiry form, directions from Kempegowda International Airport (BLR), Majestic Railway Station, and Namma Metro, plus interactive map.
+
+## Extended AI Context
+- [Complete Institutional Knowledge Dossier (llms-full.txt)](https://www.banaswadigroupofinstitutions.com/llms-full.txt): Full structured dataset of every program, eligibility rule, address, transit route, placement partner, and FAQ for AI answer engines.
+- [XML Sitemap](https://www.banaswadigroupofinstitutions.com/sitemap.xml): Machine-readable index of all public pages.
