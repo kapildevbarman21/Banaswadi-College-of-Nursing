@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initHallmarksMotion();
   initPinReviewsDeck();
+  initAccredWheel();
 });
 
 /* ==========================================================================
@@ -1209,4 +1210,139 @@ function initPinReviewsDeck() {
   }
 
   renderSlots();
+}
+
+/* ==========================================================================
+   UNDER THE RADAR RADIAL ACCREDITATION WHEEL
+   ========================================================================== */
+function initAccredWheel() {
+  const stage = document.getElementById('accredWheelStage');
+  const cards = Array.from(document.querySelectorAll('.accred-wheel-card'));
+  const prevBtn = document.getElementById('accredWheelPrev');
+  const nextBtn = document.getElementById('accredWheelNext');
+  const statusEl = document.getElementById('accredWheelLabel');
+  if (!stage || cards.length === 0) return;
+
+  const total = cards.length;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shortLabels = cards.map(c => c.querySelector('.wheel-card-pill')?.textContent.trim() || '');
+
+  let currentOffset = 0; // floating card index at apex (0 .. total)
+  let targetOffset = 0;
+  let isPaused = false;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartOffset = 0;
+  let draggedDistance = 0;
+  let lastTime = performance.now();
+
+  function getWheelParams() {
+    const mobile = window.innerWidth <= 768;
+    return {
+      radius: mobile ? 520 : 1080,
+      stepDeg: mobile ? 29 : 14.5
+    };
+  }
+
+  function wrapDelta(delta) {
+    // Wrap delta symmetrically to [-total/2, total/2)
+    let d = ((delta % total) + total) % total;
+    if (d >= total / 2) d -= total;
+    return d;
+  }
+
+  function render() {
+    const { radius, stepDeg } = getWheelParams();
+    let bestIdx = 0;
+    let bestAbs = Infinity;
+
+    cards.forEach((card, i) => {
+      const d = wrapDelta(i - currentOffset);
+      const absD = Math.abs(d);
+      if (absD < bestAbs) {
+        bestAbs = absD;
+        bestIdx = i;
+      }
+
+      const deg = d * stepDeg;
+      const rad = (deg * Math.PI) / 180;
+      const x = radius * Math.sin(rad);
+      const y = radius * (1 - Math.cos(rad));
+      const scale = Math.max(0.86, 1 - absD * 0.025);
+
+      card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${deg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      card.style.zIndex = String(Math.max(1, Math.round(50 - absD * 6)));
+      card.classList.toggle('is-apex', absD < 0.38);
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `${shortLabels[bestIdx]} \u2022 ${bestIdx + 1} / ${total}`;
+    }
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    if (!isPaused && !isDragging && !reducedMotion) {
+      targetOffset += dt * 0.28; // Gentle continuous clockwork rotation
+    }
+
+    const diff = targetOffset - currentOffset;
+    if (Math.abs(diff) > 0.0005) {
+      currentOffset += diff * (isDragging ? 0.35 : 0.12);
+      render();
+    } else if (!isPaused && !isDragging && !reducedMotion) {
+      currentOffset = targetOffset;
+      render();
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  stage.addEventListener('mouseenter', () => { isPaused = true; });
+  stage.addEventListener('mouseleave', () => { isPaused = false; });
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.accred-wheel-controls')) return;
+    isDragging = true;
+    dragStartX = e.clientX;
+    dragStartOffset = targetOffset;
+    draggedDistance = 0;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    draggedDistance = Math.abs(dx);
+    targetOffset = dragStartOffset - dx / 220;
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+  });
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (draggedDistance > 8) return;
+      const d = wrapDelta(i - currentOffset);
+      targetOffset = currentOffset + d;
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      targetOffset = Math.round(targetOffset) - 1;
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      targetOffset = Math.round(targetOffset) + 1;
+    });
+  }
+
+  window.addEventListener('resize', render);
+  render();
+  requestAnimationFrame(tick);
 }

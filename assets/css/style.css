@@ -1461,6 +1461,246 @@ button, input, select, textarea {
   }
 }
 
+/* ==========================================================================
+   UNDER THE RADAR RADIAL ACCREDITATION CARD WHEEL
+   ========================================================================== */
+.accreditations-strip.accred-wheel-section {
+  scroll-margin-top: 84px;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f3f7 68%, #e8ebf1 100%);
+  padding: 5rem 0 3.5rem 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.accred-wheel-section .statutory-lead-wrap {
+  margin-bottom: 1.75rem;
+}
+
+.accred-wheel-stage {
+  position: relative;
+  width: 100%;
+  height: 465px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.accred-wheel-stage:active {
+  cursor: grabbing;
+}
+
+.accred-wheel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.accred-wheel-card {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 222px;
+  height: 312px;
+  margin-left: -111px;
+  border-radius: 18px;
+  padding: 1.25rem 1.1rem 1.3rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transform-origin: center center;
+  will-change: transform;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.accred-wheel-card:hover {
+  box-shadow: 0 28px 58px rgba(7, 26, 54, 0.26), 0 0 0 2px rgba(255, 255, 255, 0.65);
+  z-index: 95 !important;
+}
+
+.accred-wheel-card.is-apex {
+  box-shadow: 0 26px 56px rgba(7, 26, 54, 0.22), 0 0 0 2px rgba(229, 183, 59, 0.55);
+}
+
+/* Curated "Under The Radar" Poster Card Color Palettes */
+.accred-wheel-card.theme-navy    { background: linear-gradient(160deg, #0b2545 0%, #071a36 100%); }
+.accred-wheel-card.theme-sky     { background: linear-gradient(160deg, #0ea5e9 0%, #0369a1 100%); }
+.accred-wheel-card.theme-obsidian{ background: linear-gradient(160deg, #1e293b 0%, #090d16 100%); }
+.accred-wheel-card.theme-earth   { background: linear-gradient(160deg, #9a5833 0%, #6d3a1e 100%); }
+.accred-wheel-card.theme-indigo  { background: linear-gradient(160deg, #4f46e5 0%, #312e81 100%); }
+.accred-wheel-card.theme-emerald { background: linear-gradient(160deg, #059669 0%, #065f46 100%); }
+.accred-wheel-card.theme-crimson { background: linear-gradient(160deg, #be123c 0%, #881337 100%); }
+.accred-wheel-card.theme-slate   { background: linear-gradient(160deg, #475569 0%, #1e293b 100%); }
+.accred-wheel-card.theme-teal    { background: linear-gradient(160deg, #0d9488 0%, #115e59 100%); }
+.accred-wheel-card.theme-cobalt  { background: linear-gradient(160deg, #2563eb 0%, #1e3a8a 100%); }
+
+/* White Focal Emblem Showcase Window inside Each Card */
+.wheel-card-emblem {
+  width: 118px;
+  height: 118px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
+.wheel-emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.wheel-card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.wheel-card-title {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.wheel-card-role {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.wheel-card-pill {
+  margin-top: 0.35rem;
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.25rem 0.68rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+
+/* Wheel Navigation Controls centered neatly under top apex */
+.accred-wheel-controls {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 0.4rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+}
+
+.wheel-ctrl-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.wheel-ctrl-btn:hover {
+  transform: scale(1.08);
+  border-color: #0f172a;
+}
+
+.wheel-ctrl-dark {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.wheel-ctrl-dark:hover {
+  background: #071a36;
+}
+
+.wheel-ctrl-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.3px;
+  min-width: 148px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .accreditations-strip.accred-wheel-section {
+    padding: 3.25rem 0 2.75rem 0;
+  }
+  .accred-wheel-stage {
+    height: 390px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .accred-wheel-card {
+    top: 20px;
+    width: 184px;
+    height: 264px;
+    margin-left: -92px;
+    padding: 1rem 0.85rem 1.05rem;
+    border-radius: 16px;
+  }
+  .wheel-card-emblem {
+    width: 96px;
+    height: 96px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .wheel-card-title {
+    font-size: 0.88rem;
+  }
+  .wheel-card-role {
+    font-size: 0.66rem;
+  }
+  .wheel-card-pill {
+    font-size: 0.58rem;
+    padding: 0.2rem 0.55rem;
+  }
+  .wheel-ctrl-status {
+    min-width: 122px;
+    font-size: 0.72rem;
+  }
+}
+
 
 /* ==========================================================================
    FAST FACTS / ABOUT BANASWADI (Editorial University Showcase - Reference Image Match)
