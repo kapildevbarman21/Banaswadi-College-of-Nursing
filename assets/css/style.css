@@ -3928,6 +3928,10 @@ button, input, select, textarea {
   animation: recruitersInfiniteScrollReverse 56s linear infinite;
 }
 
+.recruiters-slider-track.pharma-scroll {
+  animation: recruitersInfiniteScroll 34s linear infinite;
+}
+
 .recruiters-slider-container:hover .recruiters-slider-track {
   animation-play-state: paused;
 }
@@ -4026,6 +4030,21 @@ button, input, select, textarea {
 .recruiter-logo-img.logo-dell { max-height: 50px; }
 .recruiter-logo-img.logo-bata { max-height: 44px; }
 .recruiter-logo-img.logo-icici { max-height: 38px; }
+
+/* Row 3: Pharmaceutical & Clinical Research Partners optical sizing */
+.recruiter-logo-img.logo-dr-reddys { max-height: 44px; }
+.recruiter-logo-img.logo-alembic { max-height: 50px; }
+.recruiter-logo-img.logo-glenmark { max-height: 58px; }
+.recruiter-logo-img.logo-mylan { max-height: 46px; }
+.recruiter-logo-img.logo-lupin { max-height: 60px; }
+.recruiter-logo-img.logo-gsk { max-height: 52px; }
+.recruiter-logo-img.logo-eris { max-height: 56px; }
+.recruiter-logo-img.logo-jb { max-height: 54px; }
+.recruiter-logo-img.logo-macleods { max-height: 46px; }
+.recruiter-logo-img.logo-klabs { max-height: 54px; }
+.recruiter-logo-img.logo-cliantha { max-height: 52px; }
+.recruiter-logo-img.logo-dabur { max-height: 60px; }
+.recruiter-logo-img.logo-tcs { max-height: 48px; }
 
 .recruiters-more-banner {
   text-align: center;
