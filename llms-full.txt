@@ -68,6 +68,7 @@
   - BE / B.Tech CSE (Artificial Intelligence & Data Science - AI & DS)
   - BE / B.Tech Electronics & Communication Engineering (ECE)
   - BE / B.Tech Information Science & Engineering (ISE)
+  - BE / B.Tech VLSI Design & Technology
 - **Duration:** 4 Years (Lateral Entry via Diploma eligible for 3 years).
 - **Eligibility:** Pass in 10+2 / PUC with Physics, Mathematics, and Chemistry/CS/Electronics/Biotech with min 45% aggregate (40% reserved) and valid KCET / COMEDK / JEE scorecard as applicable.
 
@@ -87,10 +88,15 @@
 - **Streams:** PCMC & PCMB Regular (2 Years), plus PU + K-CET Integrated, PU + NEET Integrated, and PU + IIT-JEE Integrated.
 - **Eligibility:** Pass in 10th Standard / SSLC / CBSE / ICSE or equivalent.
 
-## 5. Clinical Training, Facilities & Placements
-- **Clinical Immersion:** 1,000+ hospital beds through Bengaluru hospital tie-ups, 1:5 clinical preceptor-to-student ratio, high-fidelity OSCE clinical simulation labs, Anatomy & Physiology lab, Nutrition & Dietetics lab, and community health postings.
+## 5. Training & Placement Across Departments, Facilities & Placements
+- **Department-Wise Training Partners:**
+  - **BCA, MBA, BBA & B.Com:** IBM SkillsBuild, Microsoft Learn (Azure, Power BI), Google Career Certificates, Cisco Networking Academy, Salesforce Trailhead, HubSpot Academy, Deloitte & BFSI readiness.
+  - **Engineering & VLSI Design & Technology:** AWS Academy, NVIDIA Deep Learning, Arm University (VLSI & Embedded), Intel, Red Hat Academy, Microsoft Azure, Oracle Academy, and Bosch.
+  - **Paramedical & Nursing Hospital Rotations:** 1,000+ hospital beds (1:5 preceptor ratio) & OSCE simulation labs across Bowring & Lady Curzon Hospitals, Aster CMI & Columbia Asia, KC General & Ebenezer Hospital, Manipal Hospitals, Apollo Hospitals, Cytecare Cancer Hospitals, Sparsh, Regal, Trilife, Narayana Health, and Fortis Healthcare.
+  - **Pharmacy Sciences:** Industrial GMP, QA/QC, formulation & clinical trial readiness with Dr. Reddy's, GSK, Lupin, Glenmark, Mylan, Alembic, Cliantha Research, JB Pharma, and Macleods.
+  - **PU Science:** STEM labs, coding foundations (Coursera/IBM/Microsoft), and K-CET / NEET / IIT-JEE competitive readiness.
 - **Campus Infrastructure:** Multi-disciplinary labs across Healthcare, Pharmacy, Engineering/AI, and Management; RGUHS Helinet & IEEE/DELNET Digital Library (5,000+ international journals); separate Boys and Girls hostels with Wi-Fi and hygienic dining; Student Clubs & SNA/NSS; strict UGC/AICTE/INC anti-ragging compliance.
-- **Placement Highlights:** 98.6% placement track record, 50+ recruiting partners spanning hospitals (Manipal, Apollo, Cytecare, Sparsh, Regal, Trilife, Aster CMI, Narayana Health, Fortis, NHS UK, Cleveland Clinic Abu Dhabi, Hamad Medical Corporation), pharmaceutical & life sciences companies (Dr. Reddy's, Alembic, Glenmark, Mylan, Lupin, GSK, Eris, JB Pharma, Macleods, Cliantha, Dabur), and technology/corporate employers (TCS, Amazon, Google, Wipro, Deloitte, Infosys/corporate enterprises).
+- **Placement Highlights:** 98.6% placement track record, 50+ recruiting partners spanning hospitals (Manipal, Apollo, Cytecare, Sparsh, Regal, Trilife, Aster CMI, Narayana Health, Fortis, NHS UK, Cleveland Clinic Abu Dhabi, Hamad Medical Corporation), pharmaceutical & life sciences companies (Dr. Reddy's, Alembic, Glenmark, Mylan, Lupin, GSK, Eris, JB Pharma, Macleods, Cliantha, Dabur), and technology/corporate employers (TCS, Amazon, Google, Wipro, Deloitte, Infosys, Microsoft, IBM, Oracle).
 - **International Licensure Guidance:** Dedicated cell supporting UK NMC CBT & OSCE, USA/Canada NCLEX-RN & CGFNS, Middle East (DHA, HAAD/DoH, Saudi Prometric, Qatar QCHP), and OET & IELTS preparation.
 - **Scholarships & Aid:** BGI Academic Merit Scholarship (up to 25% fee waiver for >85% aggregate in qualifying exams), Karnataka SSP Post-Matric SC/ST/OBC/Minority scholarship facilitation, and education loan documentation support.
 
@@ -98,7 +104,7 @@
 - **Where is Banaswadi Group of Institutions located?**
   No. 33/1, Byrathi Extension, Hennur-Bagalur Main Road, Opp. Bible College, Kothanur Post, Visthar, Byrathi, Bengaluru - 560077, Karnataka, India.
 - **What courses are offered at Banaswadi Group of Institutions?**
-  Nursing (B.Sc., GNM, P.B.B.Sc., M.Sc.), Pharmacy (B.Pharm, Lateral B.Pharm, D.Pharm), Paramedical Diplomas (DMLT, DDT, DMIT, DHI, DOT & AT), Engineering BE/B.Tech (CSE, AI&ML, AI&DS, ECE, ISE), MBA (Dual, Business Analytics, Logistics, Aviation, Healthcare MHA), BBA, BCA, B.Com, and PU Science (PCMC/PCMB + KCET/NEET/JEE Integrated).
+  Nursing (B.Sc., GNM, P.B.B.Sc., M.Sc.), Pharmacy (B.Pharm, Lateral B.Pharm, D.Pharm), Paramedical Diplomas (DMLT, DDT, DMIT, DHI, DOT & AT), Engineering BE/B.Tech (CSE, AI&ML, AI&DS, ECE, ISE, VLSI Design & Technology), MBA (Dual, Business Analytics, Logistics, Aviation, Healthcare MHA), BBA, BCA, B.Com, and PU Science (PCMC/PCMB + KCET/NEET/JEE Integrated).
 - **How can I apply for Admission 2027-2028 or contact admissions?**
   Apply online at https://www.banaswadigroupofinstitutions.com/admissions.html, call or WhatsApp +91 87489 70735, or email info@banaswadigroupofinstitutions.com.
 - **Are hostel and transport facilities available?**

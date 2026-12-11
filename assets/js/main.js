@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounters();
   initProgramFilters();
   initEligibilityFilters();
+  initTrainingPartnerFilters();
   initGalleryFilters();
   initModals();
   initMobileDrawer();
@@ -67,6 +68,7 @@ const BGI_ADMISSION_MODAL_HTML = `
               <option value="B.Tech CSE (AI &amp; Data Science)">B.Tech - CSE (AI &amp; DS)</option>
               <option value="B.Tech Electronics &amp; Communication">B.Tech - Electronics &amp; Communication (ECE)</option>
               <option value="B.Tech Information Science Engineering">B.Tech - Information Science (ISE)</option>
+              <option value="B.Tech VLSI Design &amp; Technology">BE / B.Tech - VLSI Design &amp; Technology</option>
             </optgroup>
             <optgroup label="MBA &amp; Postgraduate Management">
               <option value="MBA (Dual: Finance / HR / Marketing)">MBA (Dual: Finance / HR / Marketing)</option>
@@ -136,7 +138,7 @@ const BGI_CALLBACK_OPTIONS_HTML = `
   <option value="M.Sc. Nursing">M.Sc. Nursing (5 Specialties)</option>
   <option value="B.Pharm / D.Pharm">Pharmacy (B.Pharm / Lateral / D.Pharm)</option>
   <option value="Paramedical Sciences">Paramedical (DMLT, DDT, DMIT, DHI, DOT)</option>
-  <option value="BE / B.Tech Engineering">Engineering (CSE, AI&amp;ML, AI&amp;DS, ECE, ISE)</option>
+  <option value="BE / B.Tech Engineering">Engineering (CSE, AI&amp;ML, AI&amp;DS, ECE, ISE, VLSI)</option>
   <option value="MBA Programs">MBA (Dual &amp; Healthcare Administration)</option>
   <option value="Management & IT">UG Management &amp; IT (BBA / BCA / B.Com)</option>
   <option value="PUC Science">PU College (PCMC / PCMB / NEET / JEE / KCET)</option>
@@ -211,6 +213,25 @@ function initEligibilityFilters() {
       rows.forEach(row => {
         const rowDiv = row.getAttribute('data-division');
         row.style.display = (division === 'all' || rowDiv === division) ? '' : 'none';
+      });
+    });
+  });
+}
+
+function initTrainingPartnerFilters() {
+  const filterBtns = document.querySelectorAll('.tp-filter-btn');
+  const cards = document.querySelectorAll('.tp-dept-card[data-tp-dept]');
+  if (!filterBtns.length || !cards.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const dept = btn.getAttribute('data-tp-filter');
+      cards.forEach(card => {
+        const cardDept = card.getAttribute('data-tp-dept');
+        card.style.display = (dept === 'all' || cardDept === dept) ? 'flex' : 'none';
       });
     });
   });
@@ -862,17 +883,18 @@ function initSearch() {
     { title: 'GNM (General Nursing & Midwifery)', url: 'programs.html#gnm', cat: 'Nursing' },
     { title: 'Pharmacy — B.Pharm, Lateral Entry & D.Pharm', url: 'programs.html#pharmacy', cat: 'Pharmacy' },
     { title: 'Paramedical — DMLT, DDT, DMIT, DHI & DOT&AT', url: 'programs.html#paramedical', cat: 'Paramedical' },
-    { title: 'Engineering — BE/B.Tech CSE, AI&ML, AI&DS, ECE, ISE', url: 'programs.html#engineering', cat: 'Engineering' },
+    { title: 'Engineering — BE/B.Tech CSE, AI&ML, AI&DS, ECE, ISE, VLSI Design & Tech', url: 'programs.html#engineering', cat: 'Engineering' },
     { title: 'MBA Programs (Dual & Healthcare Administration)', url: 'programs.html#management', cat: 'Management' },
     { title: 'BBA, BCA & B.Com Undergraduate Degrees', url: 'programs.html#management', cat: 'Management & IT' },
     { title: 'PU College — PCMC, PCMB, K-CET, NEET & IIT-JEE', url: 'programs.html#puc', cat: 'PU College' },
     { title: 'Eligibility Criteria 2027-28 (All Courses)', url: 'admissions.html#eligibility', cat: 'Admissions' },
     { title: 'Admissions 2027-28 & Online Application', url: 'admissions.html', cat: 'Admissions' },
-    { title: 'Clinical Training & Associated Hospitals', url: 'clinical-training.html', cat: 'Clinical' },
+    { title: 'Training & Placement — Department Partners (IBM, Microsoft, AWS, Cisco, NVIDIA)', url: 'placements.html#department-training', cat: 'Training & Placement' },
+    { title: 'Hospital Clinical Training & OSCE Labs (1000+ Beds)', url: 'placements.html#hospitals', cat: 'Training & Placement' },
     { title: 'Simulation Labs & Infrastructure', url: 'campus-life.html#infrastructure', cat: 'Campus Life' },
     { title: 'Hostels & Campus Accommodation', url: 'campus-life.html#hostels', cat: 'Facilities' },
     { title: 'Helinet Digital Medical Library', url: 'campus-life.html#library', cat: 'Library' },
-    { title: 'Global Placements & Career Cell', url: 'placements.html', cat: 'Careers' },
+    { title: 'Global Placements, International Pathways & Recruiters', url: 'placements.html', cat: 'Training & Placement' },
     { title: 'About Banaswadi Group of Institutions (BGI)', url: 'about.html', cat: 'Institutional' },
     { title: 'Contact Us & Campus Directions', url: 'contact.html', cat: 'Contact' }
   ];

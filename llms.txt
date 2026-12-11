@@ -20,9 +20,8 @@
 - [Academic Programs](https://www.banaswadigroupofinstitutions.com/programs.html): Detailed curriculum and specializations for Nursing, Pharmacy, Paramedical, Engineering, MBA/BBA/BCA/B.Com, and PU Science (PCMC/PCMB).
 - [Admissions 2027-2028](https://www.banaswadigroupofinstitutions.com/admissions.html): Division-wise eligibility matrix, 5-step admission workflow, required documents checklist, scholarships, and online application form.
 - [About BGI & Governance](https://www.banaswadigroupofinstitutions.com/about.html): History since 2005, Vision & Mission, Chairman message, Statutory Accreditations, and Governing Council.
-- [Clinical Training & Hospitals](https://www.banaswadigroupofinstitutions.com/clinical-training.html): 1,000+ hospital beds, 1:5 clinical preceptor ratio, OSCE simulation labs, and Bengaluru multi-specialty hospital tie-ups.
+- [Training & Placement Cell](https://www.banaswadigroupofinstitutions.com/placements.html): Integrated department-wise training partners (IBM SkillsBuild, Microsoft Learn, AWS Academy, Cisco, NVIDIA, Arm VLSI, Salesforce, HubSpot), 1,000+ bed hospital clinical postings (Manipal, Apollo, Aster CMI, Fortis, Narayana Health, Sparsh, Cytecare), OSCE simulation labs, 98.6% placement rate, 50+ recruiters, and international pathways.
 - [Campus Life & Facilities](https://www.banaswadigroupofinstitutions.com/campus-life.html): Multi-disciplinary laboratories, RGUHS Helinet & IEEE/DELNET Digital Library, separate boys & girls hostels, Student Clubs & SNA, and Anti-Ragging Compliance.
-- [Placements & Global Careers](https://www.banaswadigroupofinstitutions.com/placements.html): 98.6% placement rate, 50+ recruiting partners (hospitals, pharma, IT, corporate), and international licensing guidance (UK NHS NMC, USA/Canada NCLEX-RN, Gulf DHA/HAAD/Prometric/QCHP, OET & IELTS).
 - [Contact & Campus Directions](https://www.banaswadigroupofinstitutions.com/contact.html): Phone/email directory, online enquiry form, directions from Kempegowda International Airport (BLR), Majestic Railway Station, and Namma Metro, plus interactive map.
 
 ## Extended AI Context
