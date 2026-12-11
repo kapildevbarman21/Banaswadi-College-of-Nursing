@@ -4420,10 +4420,18 @@ button, input, select, textarea {
   z-index: 2;
 }
 
+.pin-reviews-fullsection .oxford-directory-header {
+  margin-bottom: 0;
+}
+
+.pin-reviews-fullsection .oxford-directory-title {
+  margin-bottom: 0.55rem;
+}
+
 .alumni-lead-wrap {
   max-width: 780px;
-  margin-top: 1.25rem;
-  margin-bottom: 3rem;
+  margin-top: 0;
+  margin-bottom: 2.5rem;
   text-align: left;
 }
 
