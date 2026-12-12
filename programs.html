@@ -70,7 +70,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261212-2">
   <link rel="stylesheet" href="assets/css/animations.css">
 </head>
 <body>
@@ -179,16 +179,41 @@
     </div>
   </header>
 
-  <!-- Banner -->
-  <section style="background:linear-gradient(135deg, var(--primary-navy-dark) 0%, var(--primary-navy) 100%); color:#ffffff; padding:4rem 0;">
-    <div class="container">
-      <div style="font-size:0.85rem; color:rgba(255,255,255,0.7); margin-bottom:0.75rem;">
-        <a href="index.html" style="color:#ffffff;">Home</a> / <span style="color:var(--med-green);">Academic Programs</span>
+  <!-- Editorial Atmospheric Programs Hero (Reference Match) -->
+  <section class="programs-strive-hero" aria-label="Academic Programs Across BGI">
+    <div class="programs-strive-scrim" aria-hidden="true"></div>
+    <div class="programs-strive-inner">
+      <!-- Top Studio Micro-Nav Row -->
+      <div class="programs-strive-topbar">
+        <a href="index.html" class="programs-strive-brand">BGI<sup>&reg;</sup></a>
+        <nav class="programs-strive-links" aria-label="Academic divisions">
+          <a href="#nursing">Nursing</a>,
+          <a href="#pharmacy">Pharmacy</a>,
+          <a href="#paramedical">Paramedical</a>,
+          <a href="#engineering">Engineering</a>,
+          <a href="#management">Management</a>,
+          <a href="#puc">Pre-University</a>
+        </nav>
+        <a href="#" data-open-modal="admissionModal" class="programs-strive-cta">Get in touch</a>
       </div>
-      <h1 style="color:#ffffff; font-size:2.75rem; margin-bottom:0.75rem;">Academic Programs Across BGI</h1>
-      <p style="max-width:780px; font-size:1.1rem; color:rgba(255,255,255,0.85); line-height:1.6;">
-        Comprehensive career-focused programs across Nursing, Pharmacy, Paramedical Sciences, Engineering &amp; Technology, Management (MBA, BBA, BCA, B.Com), and Pre-University College.
-      </p>
+
+      <!-- Center Asymmetric Split: Title Left, Editorial Statement Right -->
+      <div class="programs-strive-center">
+        <h1 class="programs-strive-title">Academic Programs<br>Across BGI</h1>
+        <p class="programs-strive-statement">
+          Comprehensive career-focused programs across Nursing, Pharmacy, Paramedical Sciences, Engineering &amp; Technology, Management (MBA, BBA, BCA, B.Com), and Pre-University College.
+        </p>
+      </div>
+
+      <!-- Bottom Micro Row -->
+      <div class="programs-strive-bottom">
+        <div class="programs-strive-crumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Academic Programs</span>
+        </div>
+        <a href="#nursing" class="programs-strive-scroll">(scroll down)</a>
+      </div>
     </div>
   </section>
 
