@@ -6106,27 +6106,25 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-/* Top Scroll Progress Indicator */
+/* Top Scroll Progress Indicator (Spring Motion Gradient Track) */
 .global-scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 3.5px;
+  height: 2px;
   z-index: 99999;
-  background: transparent;
+  background: rgba(17, 17, 17, 0.35);
   pointer-events: none;
 }
 
 .scroll-progress-fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #01923f 0%, #10b981 35%, #e5b73b 75%, #f59e0b 100%);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #ffffff 75%, #ffffff 100%);
   transform-origin: left center;
   transform: scaleX(0);
   will-change: transform;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
-  transition: transform 0.08s linear;
 }
 
 /* Scroll-Driven Entrance & Stagger System */

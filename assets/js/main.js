@@ -1107,8 +1107,54 @@ function initSmoothScroll() {
 }
 
 /* ==========================================================================
-   12. TOP SCROLL PROGRESS INDICATOR
+   12. TOP SCROLL PROGRESS INDICATOR (Spring Options: 280 / 18 / 0.3)
    ========================================================================== */
+const scrollProgressSpring = {
+  stiffness: 280,
+  damping: 18,
+  mass: 0.3,
+  current: 0,
+  target: 0,
+  velocity: 0,
+  rafId: null,
+  lastTime: 0,
+  fillEl: null
+};
+
+function stepScrollProgressSpring(now) {
+  const s = scrollProgressSpring;
+  if (!s.fillEl) {
+    s.fillEl = document.querySelector('.scroll-progress-fill');
+  }
+
+  const dt = s.lastTime ? Math.min(0.032, (now - s.lastTime) / 1000) : 0.016;
+  s.lastTime = now;
+
+  const force = -s.stiffness * (s.current - s.target);
+  const damper = -s.damping * s.velocity;
+  const accel = (force + damper) / s.mass;
+  s.velocity += accel * dt;
+  s.current += s.velocity * dt;
+
+  const settled = Math.abs(s.target - s.current) < 0.0002 && Math.abs(s.velocity) < 0.0002;
+  if (settled) {
+    s.current = s.target;
+    s.velocity = 0;
+  }
+
+  if (s.fillEl) {
+    const clamped = Math.max(0, Math.min(1, s.current));
+    s.fillEl.style.transform = `scaleX(${clamped})`;
+  }
+
+  if (!settled) {
+    s.rafId = requestAnimationFrame(stepScrollProgressSpring);
+  } else {
+    s.rafId = null;
+    s.lastTime = 0;
+  }
+}
+
 function initScrollProgress() {
   let bar = document.querySelector('.global-scroll-progress');
   if (!bar) {
@@ -1117,21 +1163,33 @@ function initScrollProgress() {
     bar.innerHTML = '<div class="scroll-progress-fill"></div>';
     document.body.prepend(bar);
   }
+  scrollProgressSpring.fillEl = bar.querySelector('.scroll-progress-fill');
 
-  window.addEventListener('scroll', () => {
+  function syncNativeScroll() {
     if (!globalLenis) {
       const scrollH = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollH > 0 ? window.scrollY / scrollH : 0;
       updateScrollProgress(progress);
     }
-  }, { passive: true });
+  }
+
+  window.addEventListener('scroll', syncNativeScroll, { passive: true });
+  syncNativeScroll();
 }
 
 function updateScrollProgress(progress) {
-  const fill = document.querySelector('.scroll-progress-fill');
-  if (fill) {
-    const p = Math.max(0, Math.min(1, progress || 0));
-    fill.style.transform = `scaleX(${p})`;
+  const p = Math.max(0, Math.min(1, progress || 0));
+  const s = scrollProgressSpring;
+  s.target = p;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    s.current = p;
+    s.velocity = 0;
+    if (s.fillEl) s.fillEl.style.transform = `scaleX(${p})`;
+    return;
+  }
+  if (!s.rafId) {
+    s.lastTime = 0;
+    s.rafId = requestAnimationFrame(stepScrollProgressSpring);
   }
 }
 
