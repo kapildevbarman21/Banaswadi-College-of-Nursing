@@ -7671,6 +7671,10 @@ html.lenis, html.lenis body {
   color: #ffffff;
 }
 
+.programs-strive-hero + .quick-actions-slider-section {
+  border-top: none;
+}
+
 .programs-strive-scrim {
   position: absolute;
   inset: 0;
