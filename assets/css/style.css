@@ -7860,19 +7860,35 @@ html.lenis, html.lenis body {
    PHARMACY DISCLOSURE CARDS (Motion DisclosureCard Spring Reference)
    ========================================================================== */
 
+.pharmacy-editorial-header {
+  text-align: left;
+  max-width: 780px;
+  margin: 0 0 2.75rem 0;
+}
+
+.pharmacy-kicker {
+  margin-bottom: 0.85rem;
+}
+
+.pharmacy-title {
+  margin-bottom: 0.6rem;
+}
+
+.pharmacy-lead {
+  max-width: 720px;
+}
+
 .bgi-disclosure-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  justify-items: center;
+  gap: 1.75rem;
   align-items: start;
 }
 
 .disclosure-card {
   position: relative;
-  height: 360px;
+  height: 375px;
   width: 100%;
-  max-width: 340px;
   overflow: hidden;
   border-radius: 12px;
   background: #18181b;
@@ -8028,6 +8044,8 @@ html.lenis, html.lenis body {
     grid-template-columns: minmax(0, 1fr);
   }
   .disclosure-card {
-    max-width: 360px;
+    max-width: 420px;
+    margin: 0 auto;
+    height: 350px;
   }
 }
