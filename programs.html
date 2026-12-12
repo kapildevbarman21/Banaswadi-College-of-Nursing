@@ -70,7 +70,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="assets/css/style.css?v=20261212-3">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261212-4">
   <link rel="stylesheet" href="assets/css/animations.css">
 </head>
 <body>
@@ -498,57 +498,84 @@
         </p>
       </div>
 
-      <div class="bgi-division-grid">
-        <div class="bgi-course-card">
-          <div>
-            <span class="division-badge division-pharmacy">4 Years &bull; Undergraduate</span>
-            <h3 style="color:var(--primary-navy); margin:0.75rem 0 0.5rem;">Bachelor of Pharmacy (B.Pharm)</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;">
-              Comprehensive 8-semester degree covering pharmaceutics, pharmacology, pharmaceutical chemistry, pharmacognosy, and clinical hospital pharmacy.
-            </p>
+      <div class="bgi-disclosure-grid">
+        <!-- Pharmacy Card 1: B.Pharm -->
+        <article class="disclosure-card" data-disclosure-card>
+          <div class="disclosure-media-wrap">
+            <img src="assets/images/hero-campus-3.webp" alt="B.Pharm pharmaceutical titration and lab training at BGI" class="disclosure-card-img" loading="lazy">
           </div>
-          <div class="bgi-course-meta">
-            <span>Eligibility: 10+2 PCB/PCM (45%)</span>
-            <span>Hostel &amp; Food Included</span>
+          <div class="disclosure-panel">
+            <button type="button" class="disclosure-trigger" aria-expanded="false">
+              <span>Bachelor of Pharmacy (B.Pharm)</span>
+              <span class="disclosure-pill">4 Yrs <i class="fa-solid fa-chevron-up disclosure-chevron" aria-hidden="true"></i></span>
+            </button>
+            <div class="disclosure-content">
+              <div class="disclosure-content-inner">
+                <div class="disclosure-body">
+                  <p class="disclosure-highlight">PCI Approved &bull; Eligibility: 10+2 PCB/PCM (45%) &bull; Hostel &amp; Food Included</p>
+                  <p class="disclosure-desc">
+                    Comprehensive 8-semester degree covering pharmaceutics, pharmacology, pharmaceutical chemistry, pharmacognosy, and clinical hospital pharmacy.
+                  </p>
+                  <button type="button" class="disclosure-cta-btn" data-open-modal="admissionModal" data-course-title="Bachelor of Pharmacy (B.Pharm)" data-course-dept="Pharmacy Sciences">
+                    Learn More &amp; Apply
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <button class="btn-primary-apply" data-open-modal="admissionModal" data-course-title="Bachelor of Pharmacy (B.Pharm)" data-course-dept="Pharmacy Sciences">
-            Inquire / Apply for B.Pharm
-          </button>
-        </div>
+        </article>
 
-        <div class="bgi-course-card">
-          <div>
-            <span class="division-badge division-pharmacy">3 Years &bull; Lateral Entry</span>
-            <h3 style="color:var(--primary-navy); margin:0.75rem 0 0.5rem;">B.Pharm (Lateral Entry to 2nd Year)</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;">
-              Direct 2nd-year entry pathway enabling Diploma in Pharmacy holders to upgrade to a full Bachelor of Pharmacy degree.
-            </p>
+        <!-- Pharmacy Card 2: B.Pharm Lateral Entry -->
+        <article class="disclosure-card" data-disclosure-card>
+          <div class="disclosure-media-wrap">
+            <img src="assets/images/paramedical.webp" alt="Formulation research and analytical instrumentation lab at BGI" class="disclosure-card-img" loading="lazy">
           </div>
-          <div class="bgi-course-meta">
-            <span>Eligibility: PCI-Approved D.Pharm Pass</span>
-            <span>Hostel &amp; Food Included</span>
+          <div class="disclosure-panel">
+            <button type="button" class="disclosure-trigger" aria-expanded="false">
+              <span>B.Pharm (Lateral Entry)</span>
+              <span class="disclosure-pill">3 Yrs <i class="fa-solid fa-chevron-up disclosure-chevron" aria-hidden="true"></i></span>
+            </button>
+            <div class="disclosure-content">
+              <div class="disclosure-content-inner">
+                <div class="disclosure-body">
+                  <p class="disclosure-highlight">Direct 2nd Year &bull; Eligibility: PCI-Approved D.Pharm Pass &bull; Hostel Included</p>
+                  <p class="disclosure-desc">
+                    Direct 2nd-year entry pathway enabling Diploma in Pharmacy holders to upgrade to a full Bachelor of Pharmacy degree.
+                  </p>
+                  <button type="button" class="disclosure-cta-btn" data-open-modal="admissionModal" data-course-title="B.Pharm (Lateral Entry to 2nd Year)" data-course-dept="Pharmacy Sciences">
+                    Learn More &amp; Apply
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <button class="btn-primary-apply" data-open-modal="admissionModal" data-course-title="B.Pharm (Lateral Entry to 2nd Year)" data-course-dept="Pharmacy Sciences">
-            Inquire / Apply for Lateral Entry
-          </button>
-        </div>
+        </article>
 
-        <div class="bgi-course-card">
-          <div>
-            <span class="division-badge division-pharmacy">2 Years &bull; Diploma</span>
-            <h3 style="color:var(--primary-navy); margin:0.75rem 0 0.5rem;">Diploma in Pharmacy (D.Pharm)</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;">
-              Career-ready diploma equipping students for hospital dispensary management, retail pharmacy practice, and pharmaceutical manufacturing.
-            </p>
+        <!-- Pharmacy Card 3: D.Pharm -->
+        <article class="disclosure-card" data-disclosure-card>
+          <div class="disclosure-media-wrap">
+            <img src="assets/images/pharmacy.webp" alt="Diploma in Pharmacy clinical dispensary program at BGI" class="disclosure-card-img" loading="lazy">
           </div>
-          <div class="bgi-course-meta">
-            <span>Eligibility: 10+2 PCB/PCM (40%)</span>
-            <span>PCI Approved</span>
+          <div class="disclosure-panel">
+            <button type="button" class="disclosure-trigger" aria-expanded="false">
+              <span>Diploma in Pharmacy (D.Pharm)</span>
+              <span class="disclosure-pill">2 Yrs <i class="fa-solid fa-chevron-up disclosure-chevron" aria-hidden="true"></i></span>
+            </button>
+            <div class="disclosure-content">
+              <div class="disclosure-content-inner">
+                <div class="disclosure-body">
+                  <p class="disclosure-highlight">PCI Approved &bull; Eligibility: 10+2 PCB/PCM (40%)</p>
+                  <p class="disclosure-desc">
+                    Career-ready diploma equipping students for hospital dispensary management, retail pharmacy practice, and pharmaceutical manufacturing.
+                  </p>
+                  <button type="button" class="disclosure-cta-btn" data-open-modal="admissionModal" data-course-title="Diploma in Pharmacy (D.Pharm)" data-course-dept="Pharmacy Sciences">
+                    Learn More &amp; Apply
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <button class="btn-primary-apply" data-open-modal="admissionModal" data-course-title="Diploma in Pharmacy (D.Pharm)" data-course-dept="Pharmacy Sciences">
-            Inquire / Apply for D.Pharm
-          </button>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1093,7 +1120,7 @@
 
   <!-- Scripts -->
   <script src="assets/js/lenis.min.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261212"></script>
   <script src="assets/js/form-handler.js"></script>
 </body>
 </html>

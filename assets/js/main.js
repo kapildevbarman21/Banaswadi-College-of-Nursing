@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHallmarksMotion();
   initPinReviewsDeck();
   initCampusTourAccordion();
+  initDisclosureCards();
 });
 
 const BGI_ADMISSION_MODAL_HTML = `
@@ -1490,4 +1491,32 @@ function initCampusTourAccordion() {
   });
 
   setActive(activeIdx);
+}
+
+/* ==========================================================================
+   DISCLOSURE CARDS (Pharmacy Sciences Spring Reveal)
+   ========================================================================== */
+function initDisclosureCards() {
+  const cards = document.querySelectorAll('[data-disclosure-card]');
+  if (!cards.length) return;
+
+  cards.forEach(card => {
+    const trigger = card.querySelector('.disclosure-trigger');
+
+    function toggleCard() {
+      const nextState = !card.classList.contains('is-open');
+      card.classList.toggle('is-open', nextState);
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+      }
+    }
+
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.disclosure-cta-btn')) return;
+      if (e.target.closest('.disclosure-trigger')) {
+        e.stopPropagation();
+      }
+      toggleCard();
+    });
+  });
 }
