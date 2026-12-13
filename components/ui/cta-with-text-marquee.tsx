@@ -161,12 +161,12 @@ export default function CTAWithVerticalMarquee() {
         </div>
         <div className="mt-10 flex justify-center">
           <a
-            href="https://banaswadi-college-of-nursing.vercel.app"
+            href="https://www.banaswadigroupofinstitutions.com"
             target="_blank"
             rel="noreferrer"
             className="text-[10px] tracking-wide text-muted-foreground/60 transition-colors hover:text-muted-foreground"
           >
-            banaswadi-college-of-nursing.vercel.app
+            www.banaswadigroupofinstitutions.com
           </a>
         </div>
       </div>
