@@ -1,22 +1,20 @@
-# robots.txt for Banaswadi Group of Institutions (BGI) — Official Website
+# robots.txt for Banaswadi Group of Institutions (BGI)
 # https://www.banaswadigroupofinstitutions.com/
-# AI & LLM Knowledge Index: https://www.banaswadigroupofinstitutions.com/llms.txt
+# AI Context: https://www.banaswadigroupofinstitutions.com/llms.txt
 
 User-agent: *
 Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /sitemap.xml
-Disallow: /*.bak$
-Disallow: /preview-screenshot*.png$
 
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
-User-agent: GoogleOther
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -35,9 +33,6 @@ User-agent: ClaudeBot
 Allow: /
 
 User-agent: anthropic-ai
-Allow: /
-
-User-agent: Bingbot
 Allow: /
 
 User-agent: Applebot-Extended
