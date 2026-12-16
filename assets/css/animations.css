@@ -109,6 +109,7 @@
   opacity: 1;
 }
 
-.toast-notice i {
+.toast-notice i,
+.toast-notice .bgi-icon {
   color: #4ade80;
 }

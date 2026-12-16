@@ -77,10 +77,9 @@ function isValidPhone(phone) {
 }
 
 function initAdmissionForm() {
-  const form = document.getElementById('admissionsApplyForm');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form || form.id !== 'admissionsApplyForm') return;
     e.preventDefault();
 
     const fullName = form.querySelector('[name="full_name"]')?.value.trim();
@@ -116,7 +115,7 @@ function initAdmissionForm() {
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Inquiry...';
+    submitBtn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Sending Inquiry...';
 
     setTimeout(() => {
       submitBtn.disabled = false;
@@ -194,7 +193,7 @@ function initAdmissionsPageForm() {
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Application...';
+    submitBtn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Submitting Application...';
 
     setTimeout(() => {
       submitBtn.disabled = false;
@@ -211,10 +210,9 @@ function initAdmissionsPageForm() {
 }
 
 function initCallbackForm() {
-  const form = document.getElementById('callbackRequestForm');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form || form.id !== 'callbackRequestForm') return;
     e.preventDefault();
     const name = form.querySelector('[name="cb_name"]')?.value.trim();
     const phone = form.querySelector('[name="cb_phone"]')?.value.trim();
@@ -231,7 +229,7 @@ function initCallbackForm() {
 
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Requesting...';
+    btn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Requesting...';
 
     setTimeout(() => {
       btn.disabled = false;
@@ -262,11 +260,11 @@ function initContactForm() {
 
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending message...';
+    btn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Sending message...';
 
     setTimeout(() => {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      btn.innerHTML = '<svg class="bgi-icon" viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9L229.2 276.1c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8l496.9-178z"/></svg> Send Message';
       form.reset();
       showToast('Your message has been sent successfully! Our BGI administrative office will get back to you shortly.');
     }, 1200);
@@ -307,7 +305,7 @@ function showAdmissionSuccessModal(applicantName, courseName) {
   modal.innerHTML = `
     <div class="modal-content-card query-modal-card" style="text-align:center; max-width:460px;">
       <div style="width:56px; height:56px; background:var(--med-green-light); color:var(--med-green); border-radius:var(--radius-full); display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin:0 auto 1rem auto;">
-        <i class="fa-solid fa-check"></i>
+        <svg class="bgi-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></svg>
       </div>
       <h3 style="font-size:1.35rem; font-weight:700; color:var(--primary-navy); margin-bottom:0.4rem;">Inquiry Received</h3>
       <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-bottom:1.25rem;">

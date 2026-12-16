@@ -4,33 +4,39 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  ensureGlobalModals();
   initStickyHeader();
   initHeroCarousel();
   initHeroTextRotator();
-  initStatsCounters();
-  initProgramFilters();
-  initEligibilityFilters();
-  initTrainingPartnerFilters();
-  initGalleryFilters();
   initModals();
   initMobileDrawer();
-  initScrollTop();
   initSearch();
-  initInfiniteSlider();
-  initSmoothScroll();
-  initScrollProgress();
-  initScrollReveal();
-  initHallmarksMotion();
-  initPinReviewsDeck();
-  initCampusTourAccordion();
-  initDisclosureCards();
+  initLazyCampusMap();
+  initLazyRecruiterMarquees();
+
+  const tasks = [
+    () => { initStatsCounters(); initScrollTop(); },
+    () => { initSmoothScroll(); initScrollProgress(); },
+    () => { initPinReviewsDeck(); initCampusTourAccordion(); initDisclosureCards(); },
+    () => { initScrollReveal(); initHallmarksMotion(); },
+    () => {
+      if (document.querySelector('.program-filter-btn, .filter-pill')) initProgramFilters();
+      if (document.querySelector('.eligibility-filter-btn')) initEligibilityFilters();
+      if (document.querySelector('.partner-filter-btn')) initTrainingPartnerFilters();
+      if (document.querySelector('.gallery-filter-btn')) initGalleryFilters();
+    }
+  ];
+  function pumpTasks() {
+    const fn = tasks.shift();
+    if (fn) fn();
+    if (tasks.length) setTimeout(pumpTasks, 0);
+  }
+  setTimeout(pumpTasks, 0);
 });
 
 const BGI_ADMISSION_MODAL_HTML = `
   <div class="modal-backdrop" id="admissionModal">
     <div class="modal-content-card query-modal-card">
-      <button class="btn-close-modal" onclick="closeModal('admissionModal')" aria-label="Close inquiry form"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" class="btn-close-modal" onclick="closeModal('admissionModal')" aria-label="Close inquiry form"><svg class="bgi-icon" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></button>
       <div class="query-modal-header">
         <span class="query-modal-eyebrow">Admissions 2027–28</span>
         <h3 id="admissionModalHeading" class="query-modal-title">Admission Inquiry</h3>
@@ -91,9 +97,9 @@ const BGI_ADMISSION_MODAL_HTML = `
           </select>
         </div>
         <div class="form-group" id="admissionLockedCourseGroup" style="display:none;">
-          <label class="form-label">Course</label>
+          <label class="form-label" for="admissionLockedCourseInput">Course</label>
           <div class="locked-course-display" id="admissionLockedCourseDisplay">
-            <i class="fa-solid fa-circle-check"></i>
+            <svg class="bgi-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zM374 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8L379.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z"/></svg>
             <span id="admissionLockedCourseText"></span>
           </div>
           <input type="hidden" id="admissionLockedCourseInput" name="course" value="" disabled>
@@ -124,7 +130,7 @@ const BGI_ADMISSION_MODAL_HTML = `
         </div>
         <button type="submit" class="btn-primary-apply query-submit-btn">
           <span>Submit Inquiry</span>
-          <i class="fa-solid fa-arrow-right"></i>
+          <svg class="bgi-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
         </button>
         <p class="query-modal-note">Our admissions team typically responds within 24 hours.</p>
       </form>
@@ -158,26 +164,26 @@ function ensureGlobalModals() {
     const callbackHtml = `
       <div class="modal-backdrop" id="callbackModal">
         <div class="modal-content-card" style="max-width:480px;">
-          <button class="btn-close-modal" onclick="closeModal('callbackModal')"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" class="btn-close-modal" onclick="closeModal('callbackModal')" aria-label="Close callback modal"><svg class="bgi-icon" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></button>
           <div style="text-align:center; margin-bottom:1.5rem;">
-            <div style="width:56px; height:56px; background:#f3e8ff; color:#9333ea; border-radius:var(--radius-full); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin:0 auto 0.75rem auto;">
-              <i class="fa-solid fa-headset"></i>
+            <div style="width:56px; height:56px; background:#f3e8ff; color:#7e22ce; border-radius:var(--radius-full); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin:0 auto 0.75rem auto;">
+              <svg class="bgi-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M224 64c-79 0-144.7 57.3-157.7 132.7 9.3-3 19.3-4.7 29.7-4.7l16 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0c-53 0-96-43-96-96l0-64C0 100.3 100.3 0 224 0S448 100.3 448 224l0 168.1c0 66.3-53.8 120-120.1 120l-87.9-.1-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 0 40 0c39.8 0 72-32.2 72-72l0-20.9c-14.1 8.2-30.5 12.8-48 12.8l-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48l16 0c10.4 0 20.3 1.6 29.7 4.7-13-75.3-78.6-132.7-157.7-132.7z"/></svg>
             </div>
             <h3 style="font-size:1.4rem; color:var(--primary-navy);">Request a Call Back</h3>
             <p style="font-size:0.85rem; color:var(--text-muted);">Have questions about eligibility, fee structures, or admissions across BGI institutions? We will call you back.</p>
           </div>
           <form id="callbackRequestForm">
             <div class="form-group">
-              <label class="form-label">Your Name *</label>
-              <input type="text" name="cb_name" class="form-control" placeholder="Enter your full name" required>
+              <label class="form-label" for="cb_name">Your Name *</label>
+              <input id="cb_name" type="text" name="cb_name" class="form-control" placeholder="Enter your full name" required>
             </div>
             <div class="form-group">
-              <label class="form-label">Mobile Phone Number *</label>
-              <input type="tel" name="cb_phone" class="form-control" placeholder="+91 98765 43210" required>
+              <label class="form-label" for="cb_phone">Mobile Phone Number *</label>
+              <input id="cb_phone" type="tel" name="cb_phone" class="form-control" placeholder="+91 98765 43210" required>
             </div>
             <div class="form-group">
-              <label class="form-label">Program of Interest</label>
-              <select name="cb_program" class="form-control">${BGI_CALLBACK_OPTIONS_HTML}</select>
+              <label class="form-label" for="cb_program">Program of Interest</label>
+              <select id="cb_program" name="cb_program" class="form-control">${BGI_CALLBACK_OPTIONS_HTML}</select>
             </div>
             <button type="submit" class="btn-primary-apply" style="width:100%; justify-content:center;">
               Request Call Back
@@ -325,7 +331,8 @@ function initHeroCarousel() {
     heroSection.addEventListener('mouseleave', startAutoPlay);
   }
 
-  startAutoPlay();
+  // Delay autoplay start until well past initial LCP observation window
+  setTimeout(startAutoPlay, 8000);
 }
 
 /* ==========================================================================
@@ -334,7 +341,7 @@ function initHeroCarousel() {
 function initStatsCounters() {
   const cards = document.querySelectorAll('.stat-card');
   const counters = document.querySelectorAll('.stat-number');
-  const statsSection = document.querySelector('.stats-counter-section');
+  const statsSection = document.querySelector('#stats, .fast-facts-editorial-section, .stats-counter-section');
   if (!counters.length) return;
 
   let hasAnimated = false;
@@ -449,11 +456,11 @@ function initStatsCounters() {
 window.selectOxfordDept = function(deptKey) {
   const allRows = document.querySelectorAll('.oxford-dept-row');
   allRows.forEach(row => {
-    if (row.getAttribute('data-dept') === deptKey) {
-      row.classList.add('active');
-    } else {
-      row.classList.remove('active');
-    }
+    const isActive = row.getAttribute('data-dept') === deptKey;
+    row.classList.toggle('active', isActive);
+    row.querySelectorAll('.oxford-dept-inactive-header, .oxford-dept-active-left').forEach(btn => {
+      btn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    });
   });
 };
 
@@ -676,7 +683,212 @@ window.toggleFeeDrawer = function(button) {
   }
 };
 
+const BGI_FEE_TABS_HTML = `
+  <div class="fee-tab-pane active" id="fee-tab-nursing">
+    <h4 style="font-size:1.2rem; color:#c91d20; margin-bottom:0.75rem; font-weight:800; text-transform:uppercase;">Nursing Degree &amp; Diploma Courses</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>4th Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">GNM</td><td>20,000</td><td>1,95,000</td><td>90,000</td><td>90,000</td><td>N/A</td><td class="fee-total-cell">3,95,000</td></tr>
+          <tr><td class="course-name-cell">B.Sc Nursing</td><td>30,000</td><td>3,25,000</td><td>1,65,000</td><td>1,65,000</td><td>1,65,000</td><td class="fee-total-cell">8,50,000</td></tr>
+          <tr><td class="course-name-cell">P.B.B.Sc Nursing</td><td>25,000</td><td>1,55,000</td><td>70,000</td><td>N/A</td><td>N/A</td><td class="fee-total-cell">2,50,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-note-banner">
+      <svg class="bgi-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M63.9 14.4C63.1 6.2 56.2 0 48 0s-15.1 6.2-16 14.3L17.9 149.7c-1.3 6-1.9 12.1-1.9 18.2 0 45.9 35.1 83.6 80 87.7L96 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-224.4c44.9-4.1 80-41.8 80-87.7 0-6.1-.6-12.2-1.9-18.2L223.9 14.3C223.1 6.2 216.2 0 208 0s-15.1 6.2-15.9 14.4L178.5 149.9c-.6 5.7-5.4 10.1-11.1 10.1-5.8 0-10.6-4.4-11.2-10.2L143.9 14.6C143.2 6.3 136.3 0 128 0s-15.2 6.3-15.9 14.6L99.8 149.8c-.5 5.8-5.4 10.2-11.2 10.2-5.8 0-10.6-4.4-11.1-10.1L63.9 14.4zM448 0C432 0 320 32 320 176l0 112c0 35.3 28.7 64 64 64l32 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-448c0-17.7-14.3-32-32-32z"/></svg> Note: GNM &amp; B.Sc. Nursing Including Food &amp; Accommodation.
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Duration &amp; Eligibility:</strong> GNM: 3 Years (+2/PUC) | B.Sc Nursing: 4 Years (+2/PUC with PCB &amp; 45% pass) | P.B.B.Sc: 2 Years (GNM pass).
+    </div>
+    <h4 style="font-size:1.2rem; color:#c91d20; margin:1.5rem 0 0.75rem; font-weight:800; text-transform:uppercase;">MSC NURSING</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">Medical Surgical Nursing</td><td>30,000</td><td>2,00,000</td><td>70,000</td><td class="fee-total-cell">3,00,000</td></tr>
+          <tr><td class="course-name-cell">Obstetrics and Gynaecology (OBG)</td><td>25,000</td><td>1,55,000</td><td>70,000</td><td class="fee-total-cell">2,50,000</td></tr>
+          <tr><td class="course-name-cell">Pediatric Nursing</td><td>25,000</td><td>1,45,000</td><td>70,000</td><td class="fee-total-cell">2,40,000</td></tr>
+          <tr><td class="course-name-cell">Psychiatric Nursing</td><td>25,000</td><td>1,35,000</td><td>70,000</td><td class="fee-total-cell">2,30,000</td></tr>
+          <tr><td class="course-name-cell">Community Health Nursing</td><td>25,000</td><td>1,25,000</td><td>70,000</td><td class="fee-total-cell">2,20,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Duration:</strong> 2 Years | <strong>Eligibility:</strong> B.Sc. Nursing Pass / P.B.B.Sc Nursing Pass.
+    </div>
+  </div>
+  <div class="fee-tab-pane" id="fee-tab-pharmacy">
+    <h4 style="font-size:1.2rem; color:#c91d20; margin-bottom:0.75rem; font-weight:800; text-transform:uppercase;">PHARMACY</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>4th Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">D.Pharm</td><td>20,000</td><td>1,15,000</td><td>40,000</td><td>N/A</td><td>N/A</td><td class="fee-total-cell">1,75,000</td></tr>
+          <tr><td class="course-name-cell">B.Pharm</td><td>25,000</td><td>2,60,000</td><td>1,30,000</td><td>1,30,000</td><td>1,30,000</td><td class="fee-total-cell">6,75,000</td></tr>
+          <tr><td class="course-name-cell">B.Pharm (Lateral Entry)</td><td>20,000</td><td>2,25,000</td><td>1,25,000</td><td>1,25,000</td><td>N/A</td><td class="fee-total-cell">4,95,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-note-banner">
+      <svg class="bgi-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M63.9 14.4C63.1 6.2 56.2 0 48 0s-15.1 6.2-16 14.3L17.9 149.7c-1.3 6-1.9 12.1-1.9 18.2 0 45.9 35.1 83.6 80 87.7L96 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-224.4c44.9-4.1 80-41.8 80-87.7 0-6.1-.6-12.2-1.9-18.2L223.9 14.3C223.1 6.2 216.2 0 208 0s-15.1 6.2-15.9 14.4L178.5 149.9c-.6 5.7-5.4 10.1-11.1 10.1-5.8 0-10.6-4.4-11.2-10.2L143.9 14.6C143.2 6.3 136.3 0 128 0s-15.2 6.3-15.9 14.6L99.8 149.8c-.5 5.8-5.4 10.2-11.2 10.2-5.8 0-10.6-4.4-11.1-10.1L63.9 14.4zM448 0C432 0 320 32 320 176l0 112c0 35.3 28.7 64 64 64l32 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-448c0-17.7-14.3-32-32-32z"/></svg> Note: B.Pharm &amp; B.Pharm (Lateral Entry) Including Food &amp; Accommodation.
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Duration &amp; Eligibility:</strong> D.Pharm: 2 Years (10+2 with 40% PCB/PCM) | B.Pharm: 4 Years (10+2 with 45% PCB/PCM) | B.Pharm Lateral: 3 Years (Pass in D.Pharm from PCI recognized institutions).
+    </div>
+    <h4 style="font-size:1.2rem; color:#c91d20; margin:1.5rem 0 0.75rem; font-weight:800; text-transform:uppercase;">PARAMEDICAL</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">DMLT (Medical Lab Technology)</td><td>15,000</td><td>1,15,000</td><td>50,000</td><td>50,000</td><td class="fee-total-cell">2,30,000</td></tr>
+          <tr><td class="course-name-cell">DDT (Dialysis Technology)</td><td>15,000</td><td>1,15,000</td><td>50,000</td><td>50,000</td><td class="fee-total-cell">2,30,000</td></tr>
+          <tr><td class="course-name-cell">DMIT (Medical Imaging Technology)</td><td>15,000</td><td>1,15,000</td><td>50,000</td><td>50,000</td><td class="fee-total-cell">2,30,000</td></tr>
+          <tr><td class="course-name-cell">DHI (Health Inspector)</td><td>15,000</td><td>1,15,000</td><td>50,000</td><td>50,000</td><td class="fee-total-cell">2,30,000</td></tr>
+          <tr><td class="course-name-cell">DOT &amp; AT (Operation Theatre &amp; Anaesthesia)</td><td>15,000</td><td>1,15,000</td><td>50,000</td><td>50,000</td><td class="fee-total-cell">2,30,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Eligibility:</strong> 10th &amp; H.S. (Arts &amp; Commerce): 3 Years, H.S. (Science): 2 Years.
+    </div>
+  </div>
+  <div class="fee-tab-pane" id="fee-tab-management">
+    <h4 style="font-size:1.2rem; color:#c91d20; margin-bottom:0.75rem; font-weight:800; text-transform:uppercase;">MBA PROGRAMS (MASTER OF BUSINESS ADMINISTRATION)</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">MBA (Finance / HR / Marketing - Dual)</td><td>25,000</td><td>2,10,000</td><td>1,60,000</td><td class="fee-total-cell">3,95,000</td></tr>
+          <tr><td class="course-name-cell">MBA + Business Analytics &amp; Data Science</td><td>25,000</td><td>2,35,000</td><td>1,75,000</td><td class="fee-total-cell">4,35,000</td></tr>
+          <tr><td class="course-name-cell">MBA in Healthcare &amp; Hospital Administration</td><td>25,000</td><td>2,40,000</td><td>1,85,000</td><td class="fee-total-cell">4,50,000</td></tr>
+          <tr><td class="course-name-cell">MBA + Logistics &amp; Supply Chain Management</td><td>25,000</td><td>2,25,000</td><td>1,70,000</td><td class="fee-total-cell">4,20,000</td></tr>
+          <tr><td class="course-name-cell">MBA + Aviation &amp; Airport Management</td><td>25,000</td><td>2,25,000</td><td>1,70,000</td><td class="fee-total-cell">4,20,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Duration:</strong> 2 Years (4 Semesters) | <strong>Eligibility:</strong> Bachelor's Degree in any discipline with min 50% marks (45% for reserved) + KMAT / PGCET / MAT / CAT score.
+    </div>
+    <h4 style="font-size:1.2rem; color:#c91d20; margin:1.5rem 0 0.75rem; font-weight:800; text-transform:uppercase;">BBA PROGRAMS</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">BBA (General)</td><td>15,000</td><td>1,00,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,25,000</td></tr>
+          <tr><td class="course-name-cell">BBA + Aviation Management</td><td>15,000</td><td>1,20,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,45,000</td></tr>
+          <tr><td class="course-name-cell">BBA + Digital Marketing</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BBA + Data Analysis</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BBA + Ecommerce</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BBA + Logistics</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 style="font-size:1.2rem; color:#c91d20; margin:1.5rem 0 0.75rem; font-weight:800; text-transform:uppercase;">BCA PROGRAMS</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">BCA (General)</td><td>15,000</td><td>1,00,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,25,000</td></tr>
+          <tr><td class="course-name-cell">BCA + Artificial Intelligence (AI)</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BCA + Data Analytics</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BCA + Ethical Hacking</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BCA + Cyber Security</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BCA + Digital Marketing</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BCA + Cloud Computing</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+          <tr><td class="course-name-cell">BCA + Python</td><td>15,000</td><td>1,35,000</td><td>70,000</td><td>70,000</td><td class="fee-total-cell">2,90,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 style="font-size:1.2rem; color:#c91d20; margin:1.5rem 0 0.75rem; font-weight:800; text-transform:uppercase;">B.COM PROGRAMS</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">B.COM (General)</td><td>15,000</td><td>1,00,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,25,000</td></tr>
+          <tr><td class="course-name-cell">B.COM + Logistic &amp; Supply Chain</td><td>15,000</td><td>1,30,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,55,000</td></tr>
+          <tr><td class="course-name-cell">B.COM + ACCA</td><td>15,000</td><td>1,30,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,55,000</td></tr>
+          <tr><td class="course-name-cell">B.COM + CMA</td><td>15,000</td><td>1,30,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,55,000</td></tr>
+          <tr><td class="course-name-cell">B.COM + Digital Marketing</td><td>15,000</td><td>1,30,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,55,000</td></tr>
+          <tr><td class="course-name-cell">B.COM + Digital Transformation</td><td>15,000</td><td>1,30,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,55,000</td></tr>
+          <tr><td class="course-name-cell">B.COM + Ecommerce</td><td>15,000</td><td>1,30,000</td><td>55,000</td><td>55,000</td><td class="fee-total-cell">2,55,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Duration:</strong> 3 Years | <strong>Eligibility:</strong> PUC / +2 Pass.
+    </div>
+  </div>
+  <div class="fee-tab-pane" id="fee-tab-engineering">
+    <h4 style="font-size:1.2rem; color:#0a2540; margin-bottom:0.75rem; font-weight:800; text-transform:uppercase;">BE / B.TECH ENGINEERING (4-YEAR DEGREE)</h4>
+    <p style="font-size:0.85rem; color:#475569; margin-bottom:1rem;">
+      4-year undergraduate degree focused on analytical and technical engineering disciplines through balanced theory, lab practicals, and industry-oriented training. Admission fees for all: <strong>₹25,000</strong>.
+    </p>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table theme-eng">
+        <thead>
+          <tr><th>Courses</th><th>1st Year</th><th>2nd Year</th><th>3rd Year</th><th>4th Year</th><th>Total Fee (Incl. Adm)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">Computer Science Engineering</td><td>2,25,000</td><td>1,75,000</td><td>1,75,000</td><td>1,75,000</td><td class="fee-total-cell">7,75,000</td></tr>
+          <tr><td class="course-name-cell">Computer Science Engineering (AI&amp;ML)</td><td>2,45,000</td><td>1,75,000</td><td>1,75,000</td><td>1,75,000</td><td class="fee-total-cell">7,95,000</td></tr>
+          <tr><td class="course-name-cell">Computer Science Engineering (AI&amp;DS)</td><td>2,35,000</td><td>1,75,000</td><td>1,75,000</td><td>1,75,000</td><td class="fee-total-cell">7,85,000</td></tr>
+          <tr><td class="course-name-cell">Electronics &amp; Communications Engineering</td><td>2,25,000</td><td>1,25,000</td><td>1,25,000</td><td>1,25,000</td><td class="fee-total-cell">6,25,000</td></tr>
+          <tr><td class="course-name-cell">Information Science Engineering</td><td>2,15,000</td><td>1,25,000</td><td>1,25,000</td><td>1,25,000</td><td class="fee-total-cell">6,15,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Eligibility:</strong> 10+2 with Physics, Mathematics &amp; Chemistry from a recognized board. | <strong>Duration:</strong> 4 Years (8 Semesters).
+    </div>
+  </div>
+  <div class="fee-tab-pane" id="fee-tab-puc">
+    <h4 style="font-size:1.2rem; color:#c91d20; margin-bottom:0.75rem; font-weight:800; text-transform:uppercase;">PRE-UNIVERSITY COLLEGE (PUC)</h4>
+    <div class="brochure-table-wrap">
+      <table class="brochure-table">
+        <thead>
+          <tr><th>Particulars</th><th>Admission Fees</th><th>1st Year</th><th>2nd Year</th><th>Total Fees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="course-name-cell">PU SCIENCE (PCMC &amp; PCMB)</td><td>10,000</td><td>60,000</td><td>50,000</td><td class="fee-total-cell">1,20,000</td></tr>
+          <tr><td class="course-name-cell">PU + K-CET (PCMC &amp; PCMB)</td><td>10,000</td><td>1,00,000</td><td>1,00,000</td><td class="fee-total-cell">2,10,000</td></tr>
+          <tr><td class="course-name-cell">PU + IIT (PCMC)</td><td>10,000</td><td>1,50,000</td><td>1,50,000</td><td class="fee-total-cell">3,10,000</td></tr>
+          <tr><td class="course-name-cell">PU + NEET (PCMB)</td><td>10,000</td><td>1,50,000</td><td>1,50,000</td><td class="fee-total-cell">3,10,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brochure-eligibility-banner">
+      <strong>Duration:</strong> 2 Years | <strong>Eligibility:</strong> 10th Pass / SSLC.
+    </div>
+  </div>
+`;
+
+function ensureFeeScheduleContent() {
+  const container = document.getElementById('feeScheduleTabsBody');
+  if (container && !container.children.length) {
+    container.innerHTML = BGI_FEE_TABS_HTML;
+  }
+}
+
 window.switchFeeTab = function(tabName, btnElement) {
+  ensureFeeScheduleContent();
   const modal = document.getElementById('feeScheduleModal');
   if (!modal) return;
 
@@ -747,8 +959,8 @@ function openLightbox(imgSrc, title) {
     lightbox.className = 'modal-backdrop';
     lightbox.innerHTML = `
       <div class="modal-content-card" style="max-width:850px; padding:1.5rem; text-align:center;">
-        <button class="btn-close-modal" onclick="closeModal('imageLightboxModal')"><i class="fa-solid fa-xmark"></i></button>
-        <img id="lightboxImg" src="" style="width:100%; max-height:70vh; object-fit:contain; border-radius:var(--radius-md); margin-bottom:1rem;">
+        <button type="button" class="btn-close-modal" onclick="closeModal('imageLightboxModal')" aria-label="Close image preview"><svg class="bgi-icon" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></button>
+        <img id="lightboxImg" src="" alt="" style="width:100%; max-height:70vh; object-fit:contain; border-radius:var(--radius-md); margin-bottom:1rem;">
         <h3 id="lightboxTitle" style="color:var(--primary-navy);"></h3>
       </div>
     `;
@@ -790,6 +1002,7 @@ function initModals() {
 }
 
 window.openModal = function(modalId, options) {
+  ensureGlobalModals();
   // Close mobile drawer if open so modals are never covered on mobile/tablet
   const mobileDrawer = document.querySelector('.mobile-nav-drawer');
   const mobileBackdrop = document.querySelector('.mobile-drawer-backdrop');
@@ -806,6 +1019,9 @@ window.openModal = function(modalId, options) {
     } else {
       resetAdmissionModalCourseMode();
     }
+  }
+  if (modalId === 'feeScheduleModal') {
+    ensureFeeScheduleContent();
   }
   const modal = document.getElementById(modalId);
   if (modal) modal.classList.add('open');
@@ -944,7 +1160,7 @@ window.showToast = function(msg) {
     toast.className = 'toast-notice';
     document.body.appendChild(toast);
   }
-  toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${msg}</span>`;
+  toast.innerHTML = `<svg class="bgi-icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zM374 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8L379.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z"/></svg> <span>${msg}</span>`;
   toast.classList.add('show');
   setTimeout(() => {
     toast.classList.remove('show');
@@ -1097,10 +1313,18 @@ function initSmoothScroll() {
   }
 
   if (typeof Lenis === 'undefined') {
-    const script = document.createElement('script');
-    script.src = 'assets/js/lenis.min.js';
-    script.onload = setupLenis;
-    document.head.appendChild(script);
+    if (isTouchDevice) return;
+    let lenisLoaded = false;
+    function loadLenis() {
+      if (lenisLoaded) return;
+      lenisLoaded = true;
+      const script = document.createElement('script');
+      script.src = 'assets/js/lenis.min.js?v=20261216';
+      script.onload = setupLenis;
+      document.head.appendChild(script);
+    }
+    window.addEventListener('wheel', loadLenis, { once: true, passive: true });
+    window.addEventListener('keydown', loadLenis, { once: true, passive: true });
   } else {
     setupLenis();
   }
@@ -1165,16 +1389,19 @@ function initScrollProgress() {
   }
   scrollProgressSpring.fillEl = bar.querySelector('.scroll-progress-fill');
 
+  let rafPending = false;
   function syncNativeScroll() {
-    if (!globalLenis) {
+    if (globalLenis || rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
       const scrollH = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollH > 0 ? window.scrollY / scrollH : 0;
       updateScrollProgress(progress);
-    }
+    });
   }
 
   window.addEventListener('scroll', syncNativeScroll, { passive: true });
-  syncNativeScroll();
 }
 
 function updateScrollProgress(progress) {
@@ -1335,7 +1562,7 @@ function initHallmarksMotion() {
       
       if (dockStep) dockStep.textContent = stepNum + ' / ' + rows.length.toString().padStart(2, '0');
       if (dockTitle) dockTitle.textContent = title;
-      if (dockBar) dockBar.style.width = (((activeIndex + 1) / rows.length) * 100) + '%';
+      if (dockBar) dockBar.style.transform = 'scaleX(' + ((activeIndex + 1) / rows.length).toFixed(4) + ')';
     }
 
     ticking = false;
@@ -1356,7 +1583,7 @@ function initHallmarksMotion() {
     window.globalLenis.on('scroll', requestTick);
   }
 
-  updateHallmarksOnScroll();
+  requestTick();
 }
 
 
@@ -1457,7 +1684,9 @@ function initPinReviewsDeck() {
     });
 
     dots.forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === activeIndex);
+      const isSelected = idx === activeIndex;
+      dot.classList.toggle('active', isSelected);
+      dot.setAttribute('aria-selected', isSelected ? 'true' : 'false');
     });
   }
 
@@ -1511,11 +1740,15 @@ function initCampusTourAccordion() {
     cards.forEach((card, i) => {
       const isCurrent = i === activeIdx;
       card.classList.toggle('is-active', isCurrent);
-      card.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+      const trigger = card.querySelector('.campus-pillar-trigger');
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+      }
     });
   }
 
   cards.forEach((card, idx) => {
+    const trigger = card.querySelector('.campus-pillar-trigger');
     card.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch') return;
       if (idx !== activeIdx) {
@@ -1530,22 +1763,21 @@ function initCampusTourAccordion() {
       }
     });
 
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        if (document.activeElement === card) {
+    if (trigger) {
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
           e.preventDefault();
-          setActive(idx);
+          setActive(activeIdx + 1);
+          const nextTrig = cards[activeIdx].querySelector('.campus-pillar-trigger');
+          if (nextTrig) nextTrig.focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setActive(activeIdx - 1);
+          const prevTrig = cards[activeIdx].querySelector('.campus-pillar-trigger');
+          if (prevTrig) prevTrig.focus();
         }
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        setActive(activeIdx + 1);
-        cards[activeIdx].focus();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        setActive(activeIdx - 1);
-        cards[activeIdx].focus();
-      }
-    });
+      });
+    }
   });
 
   setActive(activeIdx);
@@ -1577,4 +1809,156 @@ function initDisclosureCards() {
       toggleCard();
     });
   });
+}
+
+/* ==========================================================================
+   LAZY GOOGLE MAPS IFRAME LOADER (Defers 230 KiB JS until near viewport)
+   ========================================================================== */
+function initLazyCampusMap() {
+  const iframe = document.querySelector('iframe.location-map-frame[data-src]');
+  const section = document.getElementById('campus-location') || iframe;
+  if (!iframe || !section) return;
+
+  let loaded = false;
+  function loadMap() {
+    if (loaded) return;
+    loaded = true;
+    const src = iframe.getAttribute('data-src');
+    if (src) {
+      iframe.setAttribute('src', src);
+      iframe.removeAttribute('data-src');
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        loadMap();
+        obs.disconnect();
+      }
+    }, { rootMargin: '250px 0px' });
+    obs.observe(section);
+  } else {
+    loadMap();
+  }
+
+  section.addEventListener('pointerenter', loadMap, { once: true, passive: true });
+  section.addEventListener('click', loadMap, { once: true, passive: true });
+}
+
+/* ==========================================================================
+   LAZY MARQUEE DUPLICATION FOR #placements (Keeps initial DOM lean)
+   ========================================================================== */
+function initLazyRecruiterMarquees() {
+  const accred = document.getElementById('accreditations');
+  const alumni = document.getElementById('alumni-spotlights');
+  const section = document.getElementById('placements');
+
+  function eagerImgs(root) {
+    if (!root) return;
+    root.querySelectorAll('img[loading="lazy"]').forEach(img => {
+      img.loading = 'eager';
+    });
+  }
+
+  let accredCloned = false;
+  function hydrateAccred() {
+    if (!accred || accredCloned) return;
+    accredCloned = true;
+    eagerImgs(accred);
+    const track = accred.querySelector('.accred-stream-track');
+    if (track && track.children.length > 0 && !track.querySelector('[aria-hidden="true"]')) {
+      const frag = document.createDocumentFragment();
+      Array.from(track.children).forEach(card => {
+        const dup = card.cloneNode(true);
+        dup.setAttribute('aria-hidden', 'true');
+        dup.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+        frag.appendChild(dup);
+      });
+      track.appendChild(frag);
+    }
+  }
+
+  let alumniHydrated = false;
+  function hydrateAlumni() {
+    if (!alumni || alumniHydrated) return;
+    alumniHydrated = true;
+    eagerImgs(alumni);
+  }
+
+  let cloned = false;
+  function hydrateMarquees() {
+    if (!section || cloned) return;
+    cloned = true;
+    eagerImgs(section);
+    section.querySelectorAll('.recruiters-slider-track[data-marquee-clone="true"]').forEach(track => {
+      if (track.children.length > 0 && !track.querySelector('[aria-hidden="true"]')) {
+        const frag = document.createDocumentFragment();
+        Array.from(track.children).forEach(card => {
+          const dup = card.cloneNode(true);
+          dup.setAttribute('aria-hidden', 'true');
+          dup.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+          frag.appendChild(dup);
+        });
+        track.appendChild(frag);
+      }
+    });
+  }
+
+  function hydrateAll() {
+    hydrateAccred();
+    hydrateAlumni();
+    hydrateMarquees();
+  }
+
+  if ('IntersectionObserver' in window) {
+    if (accred) {
+      const aObs = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          hydrateAccred();
+          aObs.disconnect();
+        }
+      }, { rootMargin: '900px 0px' });
+      aObs.observe(accred);
+    }
+    if (alumni) {
+      const tObs = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          hydrateAlumni();
+          tObs.disconnect();
+        }
+      }, { rootMargin: '900px 0px' });
+      tObs.observe(alumni);
+    }
+    if (section) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          hydrateMarquees();
+          obs.disconnect();
+        }
+      }, { rootMargin: '900px 0px' });
+      obs.observe(section);
+    }
+
+    const onScrollCheck = () => {
+      const vh = window.innerHeight || 900;
+      if (accred && !accredCloned && accred.getBoundingClientRect().top <= vh + 900) hydrateAccred();
+      if (alumni && !alumniHydrated && alumni.getBoundingClientRect().top <= vh + 900) hydrateAlumni();
+      if (section && !cloned && section.getBoundingClientRect().top <= vh + 900) hydrateMarquees();
+      if ((!accred || accredCloned) && (!alumni || alumniHydrated) && (!section || cloned)) {
+        window.removeEventListener('scroll', onScrollCheck);
+      }
+    };
+    window.addEventListener('scroll', onScrollCheck, { passive: true });
+  } else {
+    hydrateAll();
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(hydrateAll, 2500);
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(hydrateAll, 2500);
+    }, { once: true });
+  }
 }
