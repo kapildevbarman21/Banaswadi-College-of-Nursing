@@ -1036,6 +1036,7 @@ button, input, select, textarea {
   min-width: 0;
 }
 
+.action-meta h2,
 .action-meta h4 {
   font-family: var(--font-system);
   font-size: 0.98rem;
@@ -5031,6 +5032,7 @@ button, input, select, textarea {
   transform: translateY(-3px);
 }
 
+.footer-col h3,
 .footer-col h4 {
   color: #ffffff;
   font-size: 1.05rem;
@@ -5040,6 +5042,7 @@ button, input, select, textarea {
   padding-bottom: 0.5rem;
 }
 
+.footer-col h3::after,
 .footer-col h4::after {
   content: '';
   position: absolute;
@@ -5822,7 +5825,8 @@ html, body {
     font-size: 1.1rem !important;
   }
 
-  .action-meta h4 {
+  .action-meta h2,
+.action-meta h4 {
     font-size: 0.92rem !important;
   }
 
