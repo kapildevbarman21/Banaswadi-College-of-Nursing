@@ -2,6 +2,7 @@
  * Banaswadi Group of Institutions (BGI) - Form Submission, Lead Delivery & Attribution Handler
  */
 
+const BGI_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzguH6SgbXM9hJrhF_ug6hedrJY4jo_0d-7P-Kl3wdktEACwO24mKQNMIxOOMZ1pJLE/exec';
 const BGI_LEAD_ENDPOINT = 'https://formsubmit.co/ajax/info@banaswadigroupofinstitutions.com';
 const BGI_WHATSAPP_NUMBER = '919366194139';
 
@@ -136,7 +137,7 @@ function initContactClickTracking() {
   });
 }
 
-/** Deliver form lead to info@banaswadigroupofinstitutions.com via FormSubmit AJAX with timeout. */
+/** Send lead to Google Sheet + Gmail Apps Script first, falling back to FormSubmit if needed. */
 async function submitBgiLead(subject, payload) {
   const attribution = getAdAttribution();
   const body = {
@@ -154,6 +155,35 @@ async function submitBgiLead(subject, payload) {
     ...attribution
   });
 
+  // 1. Primary: Google Sheet + Gmail Notification Apps Script (CORS simple text/plain POST)
+  if (BGI_GOOGLE_SHEET_URL) {
+    const gsController = new AbortController();
+    const gsTimer = setTimeout(() => gsController.abort(), 9000);
+    try {
+      const res = await fetch(BGI_GOOGLE_SHEET_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        signal: gsController.signal
+      });
+      const redirectedToLogin = res.url && res.url.includes('accounts.google.com');
+      if (res.ok && !redirectedToLogin) {
+        const text = await res.text();
+        try {
+          const parsed = JSON.parse(text);
+          if (parsed && parsed.status === 'ok') return true;
+        } catch (parseErr) {
+          // Non-JSON HTML (e.g., permission screen) falls through to FormSubmit fallback.
+        }
+      }
+    } catch (err) {
+      // Fall through cleanly to FormSubmit backup.
+    } finally {
+      clearTimeout(gsTimer);
+    }
+  }
+
+  // 2. Fallback: FormSubmit AJAX email delivery
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
