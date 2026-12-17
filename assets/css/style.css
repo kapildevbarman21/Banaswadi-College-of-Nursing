@@ -5626,7 +5626,7 @@ html, body {
 
   .brand-identity {
     gap: 0.38rem !important;
-    max-width: calc(100vw - 165px) !important;
+    max-width: calc(100vw - 142px) !important;
     overflow: hidden !important;
     flex-shrink: 1 !important;
     min-width: 0 !important;
@@ -5659,24 +5659,28 @@ html, body {
     letter-spacing: 0.036em;
   }
 
-  /* Header action buttons on mobile: show gold Apply Online pill with icon + hamburger */
+  /* Header action buttons on mobile: compact matching gold Apply Online pill + hamburger */
   .header-actions {
-    gap: 0.3rem !important;
+    gap: 0.28rem !important;
     margin-left: auto !important;
     flex-shrink: 0 !important;
   }
 
   .header-actions .btn-primary-apply {
     display: inline-flex !important;
-    background: linear-gradient(135deg, #e5b73b, #cba03a) !important;
+    align-items: center !important;
+    background: linear-gradient(135deg, #e5b73b, #d4af37) !important;
     color: #071a36 !important;
-    font-size: 0.72rem !important;
+    border: 1px solid rgba(255, 243, 199, 0.42) !important;
+    border-radius: 9999px !important;
+    font-size: 0.64rem !important;
     font-weight: 800 !important;
-    padding: 0.36rem 0.72rem !important;
-    gap: 0.3rem !important;
-    line-height: 1.15 !important;
-    min-height: 31px !important;
-    box-shadow: 0 3px 10px rgba(229, 183, 59, 0.35) !important;
+    letter-spacing: 0.015em !important;
+    padding: 0.26rem 0.56rem !important;
+    gap: 0.24rem !important;
+    line-height: 1.1 !important;
+    min-height: 26px !important;
+    box-shadow: 0 2px 8px rgba(7, 26, 54, 0.3) !important;
     white-space: nowrap !important;
   }
 
@@ -5686,8 +5690,8 @@ html, body {
 
   .header-apply-icon {
     display: inline-block !important;
-    width: 0.95em !important;
-    height: 0.95em !important;
+    width: 0.85em !important;
+    height: 0.85em !important;
   }
 
   .header-apply-mobile {
@@ -6252,7 +6256,7 @@ html, body {
 /* Ultra-Compact Phone Screens (< 380px: iPhone SE, Galaxy Fold) */
 @media (max-width: 380px) {
   .brand-identity {
-    max-width: calc(100vw - 145px) !important;
+    max-width: calc(100vw - 126px) !important;
   }
   .brand-title {
     font-size: 8.8px !important;
@@ -6261,10 +6265,10 @@ html, body {
     height: 32px !important;
   }
   .header-actions .btn-primary-apply {
-    font-size: 0.66rem !important;
-    padding: 0.32rem 0.58rem !important;
-    gap: 0.25rem !important;
-    min-height: 29px !important;
+    font-size: 0.59rem !important;
+    padding: 0.22rem 0.48rem !important;
+    gap: 0.2rem !important;
+    min-height: 24px !important;
   }
   .hero-title {
     font-size: 1.6rem !important;
