@@ -1397,13 +1397,22 @@ function initScrollProgress() {
     rafPending = true;
     requestAnimationFrame(() => {
       rafPending = false;
-      const scrollH = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollH > 0 ? window.scrollY / scrollH : 0;
+      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      const viewHeight = document.documentElement.clientHeight || window.innerHeight || 0;
+      const scrollH = docHeight - viewHeight;
+      const scrollTop = Math.max(0, window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
+      const progress = scrollH > 0 ? scrollTop / scrollH : 0;
       updateScrollProgress(progress);
     });
   }
 
   window.addEventListener('scroll', syncNativeScroll, { passive: true });
+  window.addEventListener('resize', syncNativeScroll, { passive: true });
+  window.addEventListener('orientationchange', syncNativeScroll, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncNativeScroll, { passive: true });
+  }
+  syncNativeScroll();
 }
 
 function updateScrollProgress(progress) {
