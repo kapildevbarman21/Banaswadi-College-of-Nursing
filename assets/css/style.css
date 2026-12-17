@@ -5619,13 +5619,15 @@ html, body {
   }
 
   .brand-identity {
-    gap: 0.45rem !important;
-    max-width: calc(100vw - 75px) !important;
+    gap: 0.4rem !important;
+    max-width: calc(100vw - 140px) !important;
     overflow: hidden !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
   }
 
   .brand-emblem-img {
-    height: 42px !important;
+    height: 38px !important;
     flex-shrink: 0 !important;
   }
 
@@ -5636,7 +5638,7 @@ html, body {
   }
 
   .brand-title {
-    font-size: 11.5px !important;
+    font-size: 10.5px !important;
   }
 
   .brand-title .brand-line-sub {
@@ -5651,13 +5653,21 @@ html, body {
     letter-spacing: 0.036em;
   }
 
-  /* Header action buttons on mobile: show search + hamburger; hide big Apply button since it's in drawer */
+  /* Header action buttons on mobile: show compact Apply Now + hamburger */
   .header-actions {
     gap: 0.35rem !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
   }
 
   .header-actions .btn-primary-apply {
-    display: none !important;
+    display: inline-flex !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    padding: 0.36rem 0.72rem !important;
+    line-height: 1.15 !important;
+    min-height: 32px !important;
+    white-space: nowrap !important;
   }
 
   .btn-search-trigger {
@@ -6217,11 +6227,19 @@ html, body {
 
 /* Ultra-Compact Phone Screens (< 380px: iPhone SE, Galaxy Fold) */
 @media (max-width: 380px) {
+  .brand-identity {
+    max-width: calc(100vw - 122px) !important;
+  }
   .brand-title {
-    font-size: 10px !important;
+    font-size: 9.2px !important;
   }
   .brand-emblem-img {
-    height: 36px !important;
+    height: 34px !important;
+  }
+  .header-actions .btn-primary-apply {
+    font-size: 0.68rem !important;
+    padding: 0.32rem 0.6rem !important;
+    min-height: 30px !important;
   }
   .hero-title {
     font-size: 1.6rem !important;
