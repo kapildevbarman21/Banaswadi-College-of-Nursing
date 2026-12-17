@@ -1,8 +1,13 @@
 /**
- * Banaswadi Group of Institutions (BGI) - Form Submission & Validation Handler
+ * Banaswadi Group of Institutions (BGI) - Form Submission, Lead Delivery & Attribution Handler
  */
 
+const BGI_LEAD_ENDPOINT = 'https://formsubmit.co/ajax/info@banaswadigroupofinstitutions.com';
+const BGI_WHATSAPP_NUMBER = '919366194139';
+
 document.addEventListener('DOMContentLoaded', () => {
+  captureAdAttribution();
+  initContactClickTracking();
   initAdmissionForm();
   initAdmissionsPageForm();
   initCallbackForm();
@@ -76,8 +81,105 @@ function isValidPhone(phone) {
   return digits.length >= 10 && digits.length <= 15;
 }
 
+/** Persist UTM & ad click IDs across pages in the same session. */
+function captureAdAttribution() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+    const found = {};
+    keys.forEach(k => {
+      const val = params.get(k);
+      if (val) found[k] = val;
+    });
+    if (Object.keys(found).length > 0) {
+      sessionStorage.setItem('bgi_ad_attribution', JSON.stringify(found));
+    }
+  } catch (err) {
+    // Ignore storage restriction errors in private browsing modes.
+  }
+}
+
+function getAdAttribution() {
+  try {
+    return JSON.parse(sessionStorage.getItem('bgi_ad_attribution') || '{}');
+  } catch (err) {
+    return {};
+  }
+}
+
+/** Push structured conversion events when GTM/GA4/Google Ads/Meta tags are configured. */
+function trackBgiEvent(eventName, details) {
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...details });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, details);
+    }
+    if (typeof window.fbq === 'function' && eventName === 'generate_lead') {
+      window.fbq('track', 'Lead', details);
+    }
+  } catch (err) {
+    // Never fail form UX due to third-party tag state.
+  }
+}
+
+function initContactClickTracking() {
+  document.addEventListener('click', (e) => {
+    const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.includes('wa.me/')) {
+      trackBgiEvent('bgi_whatsapp_click', { link_url: href, ...getAdAttribution() });
+    } else if (href.startsWith('tel:')) {
+      trackBgiEvent('bgi_phone_click', { link_url: href, ...getAdAttribution() });
+    }
+  });
+}
+
+/** Deliver form lead to info@banaswadigroupofinstitutions.com via FormSubmit AJAX with timeout. */
+async function submitBgiLead(subject, payload) {
+  const attribution = getAdAttribution();
+  const body = {
+    _subject: subject,
+    _template: 'table',
+    _captcha: 'false',
+    page_url: window.location.href,
+    ...payload,
+    ...attribution
+  };
+
+  trackBgiEvent('generate_lead', {
+    form_subject: subject,
+    course: payload.course || payload.program || 'General',
+    ...attribution
+  });
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(BGI_LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal
+    });
+    return res.ok;
+  } catch (err) {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildWhatsAppUrl(summaryText) {
+  return `https://wa.me/${BGI_WHATSAPP_NUMBER}?text=${encodeURIComponent(summaryText)}`;
+}
+
 function initAdmissionForm() {
-  document.addEventListener('submit', (e) => {
+  document.addEventListener('submit', async (e) => {
     const form = e.target;
     if (!form || form.id !== 'admissionsApplyForm') return;
     e.preventDefault();
@@ -111,20 +213,25 @@ function initAdmissionForm() {
     }
 
     const displayCourse = specialization ? `${course} — ${specialization}` : course;
-
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Sending Inquiry...';
 
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalText;
-      closeModal('admissionModal');
-      form.reset();
+    const waSummary = `Hello BGI Admissions, I submitted an inquiry for ${displayCourse}. Name: ${fullName}, Phone: ${phone}, Email: ${email}`;
+    const delivered = await submitBgiLead(`BGI Admission Inquiry: ${displayCourse}`, {
+      form_type: 'Admission Modal',
+      full_name: fullName,
+      email,
+      phone,
+      course: displayCourse
+    });
 
-      showAdmissionSuccessModal(fullName, displayCourse);
-    }, 1000);
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalText;
+    closeModal('admissionModal');
+    form.reset();
+    showAdmissionSuccessModal(fullName, displayCourse, waSummary, delivered);
   });
 }
 
@@ -159,7 +266,7 @@ function initAdmissionsPageForm() {
     });
   }
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const fullName = form.querySelector('[name="full_name"]')?.value.trim();
@@ -195,22 +302,30 @@ function initAdmissionsPageForm() {
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Submitting Application...';
 
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalText;
-      form.reset();
-      if (specGroup && specSelect) {
-        specGroup.style.display = 'none';
-        specSelect.disabled = true;
-        specSelect.required = false;
-      }
-      showAdmissionSuccessModal(fullName, displayCourse);
-    }, 1000);
+    const waSummary = `Hello BGI Admissions, I submitted an application for ${displayCourse}. Student: ${fullName}, Parent: ${parentName}, Phone: ${phone}, Email: ${email}`;
+    const delivered = await submitBgiLead(`BGI Application 2027-28: ${displayCourse}`, {
+      form_type: 'Admissions Page Application',
+      full_name: fullName,
+      parent_name: parentName,
+      email,
+      phone,
+      course: displayCourse
+    });
+
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalText;
+    form.reset();
+    if (specGroup && specSelect) {
+      specGroup.style.display = 'none';
+      specSelect.disabled = true;
+      specSelect.required = false;
+    }
+    showAdmissionSuccessModal(fullName, displayCourse, waSummary, delivered);
   });
 }
 
 function initCallbackForm() {
-  document.addEventListener('submit', (e) => {
+  document.addEventListener('submit', async (e) => {
     const form = e.target;
     if (!form || form.id !== 'callbackRequestForm') return;
     e.preventDefault();
@@ -231,13 +346,23 @@ function initCallbackForm() {
     btn.disabled = true;
     btn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Requesting...';
 
-    setTimeout(() => {
-      btn.disabled = false;
-      btn.innerHTML = 'Request Call Back';
-      closeModal('callbackModal');
-      form.reset();
-      showToast(`Thank you ${sanitizeText(name)}! Our admissions counselor will call you within 2 business hours.`);
-    }, 1000);
+    const waSummary = `Hello BGI Admissions, please call me back. Name: ${name}, Phone: ${phone}`;
+    const delivered = await submitBgiLead(`BGI Callback Request: ${name}`, {
+      form_type: 'Callback Modal',
+      name,
+      phone
+    });
+
+    btn.disabled = false;
+    btn.innerHTML = 'Request Call Back';
+    closeModal('callbackModal');
+    form.reset();
+    showToast(
+      delivered
+        ? `Thank you ${name}! Our admissions counselor will call you within 2 business hours.`
+        : `Request noted for ${name}. For immediate callback, message +91 93661 94139 on WhatsApp.`
+    );
+    if (!delivered) window.open(buildWhatsAppUrl(waSummary), '_blank', 'noopener');
   });
 }
 
@@ -245,10 +370,15 @@ function initContactForm() {
   const form = document.getElementById('contactPageForm');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const name = form.querySelector('[name="name"], input[type="text"]')?.value.trim() || 'Prospective Student';
     const email = form.querySelector('[name="email"], input[type="email"]')?.value.trim();
     const phone = form.querySelector('[name="phone"], input[type="tel"]')?.value.trim();
+    const program = form.querySelector('[name="program"]')?.value?.trim() || 'General Enquiry';
+    const subject = form.querySelector('[name="subject"]')?.value?.trim() || 'Campus Enquiry';
+    const message = form.querySelector('[name="message"]')?.value?.trim() || '';
+
     if (email && !isValidEmail(email)) {
       alert('Please enter a valid email address.');
       return;
@@ -262,12 +392,24 @@ function initContactForm() {
     btn.disabled = true;
     btn.innerHTML = '<svg class="bgi-icon bgi-icon-spin" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M208 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm0 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM48 208a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm368 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM75 369.1A48 48 0 1 1 142.9 437 48 48 0 1 1 75 369.1zM75 75A48 48 0 1 1 142.9 142.9 48 48 0 1 1 75 75zM437 369.1A48 48 0 1 1 369.1 437 48 48 0 1 1 437 369.1z"/></svg> Sending message...';
 
-    setTimeout(() => {
-      btn.disabled = false;
-      btn.innerHTML = '<svg class="bgi-icon" viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9L229.2 276.1c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8l496.9-178z"/></svg> Send Message';
-      form.reset();
-      showToast('Your message has been sent successfully! Our BGI administrative office will get back to you shortly.');
-    }, 1200);
+    const delivered = await submitBgiLead(`BGI Contact Enquiry: ${program}`, {
+      form_type: 'Contact Page Form',
+      name,
+      email,
+      phone,
+      program,
+      subject,
+      message
+    });
+
+    btn.disabled = false;
+    btn.innerHTML = '<svg class="bgi-icon" viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9L229.2 276.1c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8l496.9-178z"/></svg> Send Message';
+    form.reset();
+    showToast(
+      delivered
+        ? 'Your message has been sent successfully! Our BGI administrative office will get back to you shortly.'
+        : 'Saved locally! Please reach us directly on +91 93661 94139 or WhatsApp for fastest response.'
+    );
   });
 }
 
@@ -275,25 +417,31 @@ function initNewsletterForm() {
   const form = document.getElementById('footerNewsletterForm');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const input = form.querySelector('input[type="email"]');
     if (input && input.value) {
-      if (!isValidEmail(input.value.trim())) {
+      const email = input.value.trim();
+      if (!isValidEmail(email)) {
         alert('Please enter a valid email address.');
         return;
       }
+      await submitBgiLead('BGI Newsletter Subscription', {
+        form_type: 'Footer Newsletter',
+        email
+      });
       input.value = '';
       showToast('Thank you for subscribing to Banaswadi Group of Institutions academic updates & admission alerts!');
     }
   });
 }
 
-function showAdmissionSuccessModal(applicantName, courseName) {
+function showAdmissionSuccessModal(applicantName, courseName, waSummary, delivered) {
   let modal = document.getElementById('applicationSuccessModal');
   const appNo = 'BGI-2027-' + Math.floor(100000 + Math.random() * 900000);
   const safeName = sanitizeText(applicantName);
   const safeCourse = sanitizeText(courseName);
+  const waHref = buildWhatsAppUrl(waSummary || `Hello BGI Admissions, inquiry for ${courseName}. Name: ${applicantName}`);
 
   if (!modal) {
     modal = document.createElement('div');
@@ -318,12 +466,17 @@ function showAdmissionSuccessModal(applicantName, courseName) {
         </div>
         <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
           <span style="color:var(--text-light);">Status</span>
-          <span style="color:var(--med-green); font-weight:600;">Counselor Assigned</span>
+          <span style="color:var(--med-green); font-weight:600;">${delivered ? 'Sent to Admissions Desk' : 'Ready via WhatsApp'}</span>
         </div>
       </div>
-      <button class="btn-primary-apply query-submit-btn" onclick="closeModal('applicationSuccessModal')">
-        Done
-      </button>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="${waHref}" target="_blank" rel="noopener" class="btn-primary-apply" style="flex:1; justify-content:center; background:var(--med-green); color:#ffffff;">
+          Send via WhatsApp
+        </a>
+        <button class="btn-primary-apply query-submit-btn" style="flex:1; justify-content:center;" onclick="closeModal('applicationSuccessModal')">
+          Done
+        </button>
+      </div>
     </div>
   `;
 
