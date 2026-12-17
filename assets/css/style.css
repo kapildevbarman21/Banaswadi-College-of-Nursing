@@ -5626,7 +5626,7 @@ html, body {
 
   .brand-identity {
     gap: 0.38rem !important;
-    max-width: calc(100vw - 142px) !important;
+    max-width: calc(100vw - 92px) !important;
     overflow: hidden !important;
     flex-shrink: 1 !important;
     min-width: 0 !important;
@@ -5659,9 +5659,9 @@ html, body {
     letter-spacing: 0.036em;
   }
 
-  /* Header action buttons on mobile: compact matching gold Apply Online pill + hamburger */
+  /* Header action buttons on mobile: compact matching gold icon-only Apply button + hamburger */
   .header-actions {
-    gap: 0.28rem !important;
+    gap: 0.35rem !important;
     margin-left: auto !important;
     flex-shrink: 0 !important;
   }
@@ -5669,33 +5669,28 @@ html, body {
   .header-actions .btn-primary-apply {
     display: inline-flex !important;
     align-items: center !important;
+    justify-content: center !important;
     background: linear-gradient(135deg, #e5b73b, #d4af37) !important;
     color: #071a36 !important;
-    border: 1px solid rgba(255, 243, 199, 0.42) !important;
-    border-radius: 9999px !important;
-    font-size: 0.64rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.015em !important;
-    padding: 0.26rem 0.56rem !important;
-    gap: 0.24rem !important;
-    line-height: 1.1 !important;
-    min-height: 26px !important;
+    border: 1px solid rgba(255, 243, 199, 0.45) !important;
+    border-radius: 50% !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    gap: 0 !important;
     box-shadow: 0 2px 8px rgba(7, 26, 54, 0.3) !important;
-    white-space: nowrap !important;
   }
 
-  .header-apply-desktop {
+  .header-apply-desktop,
+  .header-apply-mobile {
     display: none !important;
   }
 
   .header-apply-icon {
-    display: inline-block !important;
-    width: 0.85em !important;
-    height: 0.85em !important;
-  }
-
-  .header-apply-mobile {
-    display: inline !important;
+    display: block !important;
+    width: 14px !important;
+    height: 14px !important;
   }
 
   .btn-search-trigger {
@@ -6256,7 +6251,7 @@ html, body {
 /* Ultra-Compact Phone Screens (< 380px: iPhone SE, Galaxy Fold) */
 @media (max-width: 380px) {
   .brand-identity {
-    max-width: calc(100vw - 126px) !important;
+    max-width: calc(100vw - 84px) !important;
   }
   .brand-title {
     font-size: 8.8px !important;
@@ -6265,10 +6260,14 @@ html, body {
     height: 32px !important;
   }
   .header-actions .btn-primary-apply {
-    font-size: 0.59rem !important;
-    padding: 0.22rem 0.48rem !important;
-    gap: 0.2rem !important;
-    min-height: 24px !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+  }
+  .header-apply-icon {
+    width: 13px !important;
+    height: 13px !important;
   }
   .hero-title {
     font-size: 1.6rem !important;
