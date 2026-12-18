@@ -1024,15 +1024,15 @@ function playMobileApplyFlight(triggerEl, onComplete) {
   document.body.appendChild(overlay);
   requestAnimationFrame(() => overlay.classList.add('is-active'));
 
-  // Smooth continuous flight path from top-right Apply icon -> upper-left arch -> counterclockwise dive -> center focal crest -> right exit
+  // Smooth continuous flight path exiting mid-right to pull Admission modal in from the right side
   const pts = [
     [sx, sy],
     [W * 0.60, H * 0.22],
     [W * 0.34, H * 0.19],
     [W * 0.16, H * 0.35],
     [W * 0.24, H * 0.57],
-    [W * 0.52, H * 0.56],
-    [W * 1.16, H * 0.34]
+    [W * 0.54, H * 0.52],
+    [W * 1.18, H * 0.44]
   ];
 
   function catmullRom(p0, p1, p2, p3, t) {
@@ -1088,7 +1088,7 @@ function playMobileApplyFlight(triggerEl, onComplete) {
     return `M${leftPts.join('L')}L${rightPts.join('L')}Z`;
   }
 
-  const duration = 1120;
+  const duration = 1180;
   const startTime = performance.now();
   const trailHistory = [];
   let modalOpened = false;
@@ -1110,7 +1110,7 @@ function playMobileApplyFlight(triggerEl, onComplete) {
     setTimeout(() => {
       overlay.remove();
       isApplyFlightPlaying = false;
-    }, 180);
+    }, 220);
   }
 
   function frame(now) {
@@ -1147,8 +1147,8 @@ function playMobileApplyFlight(triggerEl, onComplete) {
       trailPaths[i].setAttribute('d', buildRibbonD(trailHistory, maxLen, spec.width, spec.baseOff, spec.braid, u));
     }
 
-    // Open admission modal cleanly right as plane sweeps through screen center toward right exit
-    if (rawT >= 0.70 && !modalOpened) {
+    // As plane rockets toward right edge, glide Admission modal in directly from the right side
+    if (rawT >= 0.62 && !modalOpened) {
       triggerHandoffModal();
     }
 

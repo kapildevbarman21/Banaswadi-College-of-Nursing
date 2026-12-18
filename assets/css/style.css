@@ -5248,15 +5248,21 @@ button, input, select, textarea {
   transform: translateY(0);
 }
 
+.modal-backdrop.flight-handoff {
+  overflow-x: hidden;
+  transition: opacity 0.34s ease, visibility 0.34s ease;
+}
+
 .modal-backdrop.flight-handoff .modal-content-card {
   opacity: 0;
-  transform: scale(0.9) translateY(28px);
-  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease;
+  transform: translate3d(105vw, -16px, 0) scale(0.94);
+  transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
 .modal-backdrop.flight-handoff.open .modal-content-card {
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .btn-close-modal {
