@@ -1590,7 +1590,7 @@ function initScrollProgress() {
     bar = document.createElement('div');
     bar.className = 'global-scroll-progress';
     bar.innerHTML = '<div class="scroll-progress-fill"></div>';
-    document.body.prepend(bar);
+    document.body.appendChild(bar);
   }
   scrollProgressSpring.fillEl = bar.querySelector('.scroll-progress-fill');
 
@@ -1615,7 +1615,9 @@ function initScrollProgress() {
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncNativeScroll, { passive: true });
   }
-  syncNativeScroll();
+  if ((window.scrollY || window.pageYOffset || 0) > 0) {
+    syncNativeScroll();
+  }
 }
 
 function updateScrollProgress(progress) {
@@ -1729,57 +1731,63 @@ function initHallmarksMotion() {
   if (rows.length === 0) return;
 
   let ticking = false;
+  let inView = false;
+  let lastActiveIndex = -1;
+  let lastScrubState = null;
 
   function updateHallmarksOnScroll() {
+    ticking = false;
+    if (!inView && 'IntersectionObserver' in window) return;
+
     const vh = window.innerHeight;
     const focalY = vh * 0.44; // Target focal line in upper-middle viewport
-    const secRect = section.getBoundingClientRect();
 
-    // 1. Scrub lead text reveal when section scrolls into view
+    // Batch ALL layout reads before ANY DOM writes to avoid forced reflows
+    const secRect = section.getBoundingClientRect();
+    const rowRects = rows.map(row => row.getBoundingClientRect());
+
+    let nextScrubState = lastScrubState;
     if (scrubText) {
       if (secRect.top < vh * 0.72 && secRect.bottom > vh * 0.2) {
-        scrubText.classList.add('active-scrub');
+        nextScrubState = true;
       } else if (secRect.top > vh * 0.85) {
-        scrubText.classList.remove('active-scrub');
+        nextScrubState = false;
       }
     }
 
-    // 2. Determine which row is currently in or closest to the focal zone
     let activeIndex = 0;
     let minDistance = Infinity;
-
-    rows.forEach((row, idx) => {
-      const rect = row.getBoundingClientRect();
+    rowRects.forEach((rect, idx) => {
       const rowCenter = rect.top + rect.height * 0.5;
       const dist = Math.abs(rowCenter - focalY);
-
       if (dist < minDistance) {
         minDistance = dist;
         activeIndex = idx;
       }
     });
 
-    // 3. Apply spotlight class to active row, dim others
-    rows.forEach((row, idx) => {
-      if (idx === activeIndex) {
-        row.classList.add('in-spotlight');
-      } else {
-        row.classList.remove('in-spotlight');
-      }
-    });
-
-    // 4. Update the sticky progress dock
-    const activeRow = rows[activeIndex];
-    if (activeRow) {
-      const stepNum = activeRow.getAttribute('data-hallmark') || (activeIndex + 1).toString().padStart(2, '0');
-      const title = activeRow.getAttribute('data-title') || '';
-      
-      if (dockStep) dockStep.textContent = stepNum + ' / ' + rows.length.toString().padStart(2, '0');
-      if (dockTitle) dockTitle.textContent = title;
-      if (dockBar) dockBar.style.transform = 'scaleX(' + ((activeIndex + 1) / rows.length).toFixed(4) + ')';
+    // Apply DOM writes only when state changes
+    if (scrubText && nextScrubState !== lastScrubState) {
+      lastScrubState = nextScrubState;
+      scrubText.classList.toggle('active-scrub', Boolean(nextScrubState));
     }
 
-    ticking = false;
+    if (activeIndex !== lastActiveIndex) {
+      lastActiveIndex = activeIndex;
+      rows.forEach((row, idx) => {
+        row.classList.toggle('in-spotlight', idx === activeIndex);
+      });
+
+      const activeRow = rows[activeIndex];
+      if (activeRow) {
+        const stepNum = activeRow.getAttribute('data-hallmark') || (activeIndex + 1).toString().padStart(2, '0');
+        const title = activeRow.getAttribute('data-title') || '';
+
+        if (dockStep) dockStep.textContent = stepNum + ' / ' + rows.length.toString().padStart(2, '0');
+        if (dockTitle) dockTitle.textContent = title;
+        if (dockBar) dockBar.style.transform = 'scaleX(' + ((activeIndex + 1) / rows.length).toFixed(4) + ')';
+      }
+    }
   }
 
   function requestTick() {
@@ -1789,6 +1797,17 @@ function initHallmarksMotion() {
     }
   }
 
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some(e => e.isIntersecting);
+      if (inView) requestTick();
+    }, { rootMargin: '250px 0px' });
+    io.observe(section);
+  } else {
+    inView = true;
+    requestTick();
+  }
+
   window.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', requestTick, { passive: true });
   window.addEventListener('lenisScroll', requestTick, { passive: true });
@@ -1796,8 +1815,6 @@ function initHallmarksMotion() {
   if (window.globalLenis && typeof window.globalLenis.on === 'function') {
     window.globalLenis.on('scroll', requestTick);
   }
-
-  requestTick();
 }
 
 
@@ -1838,13 +1855,20 @@ function initHeroTextRotator() {
     }
   }
 
-  startRotator();
+  // Start rotation after initial load settles so above-the-fold stays steady
+  let startTimer = setTimeout(startRotator, 5000);
 
   // Expose hero rotator controls on window
   window.heroRotator = {
     cycleNextText,
     startRotator,
-    stopRotator,
+    stopRotator: function() {
+      if (startTimer) {
+        clearTimeout(startTimer);
+        startTimer = null;
+      }
+      stopRotator();
+    },
     goToIndex: function(idx) {
       stopRotator();
       texts.forEach((t, i) => {
@@ -2132,7 +2156,7 @@ function initLazyRecruiterMarquees() {
           hydrateAccred();
           aObs.disconnect();
         }
-      }, { rootMargin: '900px 0px' });
+      }, { rootMargin: '250px 0px' });
       aObs.observe(accred);
     }
     if (alumni) {
@@ -2141,7 +2165,7 @@ function initLazyRecruiterMarquees() {
           hydrateAlumni();
           tObs.disconnect();
         }
-      }, { rootMargin: '900px 0px' });
+      }, { rootMargin: '400px 0px' });
       tObs.observe(alumni);
     }
     if (section) {
@@ -2150,29 +2174,18 @@ function initLazyRecruiterMarquees() {
           hydrateMarquees();
           obs.disconnect();
         }
-      }, { rootMargin: '900px 0px' });
+      }, { rootMargin: '400px 0px' });
       obs.observe(section);
     }
-
-    const onScrollCheck = () => {
-      const vh = window.innerHeight || 900;
-      if (accred && !accredCloned && accred.getBoundingClientRect().top <= vh + 900) hydrateAccred();
-      if (alumni && !alumniHydrated && alumni.getBoundingClientRect().top <= vh + 900) hydrateAlumni();
-      if (section && !cloned && section.getBoundingClientRect().top <= vh + 900) hydrateMarquees();
-      if ((!accred || accredCloned) && (!alumni || alumniHydrated) && (!section || cloned)) {
-        window.removeEventListener('scroll', onScrollCheck);
-      }
-    };
-    window.addEventListener('scroll', onScrollCheck, { passive: true });
   } else {
     hydrateAll();
   }
 
   if (document.readyState === 'complete') {
-    setTimeout(hydrateAll, 2500);
+    setTimeout(hydrateAll, 5000);
   } else {
     window.addEventListener('load', () => {
-      setTimeout(hydrateAll, 2500);
+      setTimeout(hydrateAll, 5000);
     }, { once: true });
   }
 }
