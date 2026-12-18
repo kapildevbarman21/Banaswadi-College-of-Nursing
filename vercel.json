@@ -4,6 +4,16 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/clinical-training.html",
+      "destination": "/placements.html",
+      "permanent": true
+    },
+    {
+      "source": "/robot.txt",
+      "destination": "/robots.txt",
+      "permanent": true
     }
   ],
   "headers": [
