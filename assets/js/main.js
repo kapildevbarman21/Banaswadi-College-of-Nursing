@@ -989,15 +989,22 @@ function playMobileApplyFlight(triggerEl, onComplete) {
 
   const overlay = document.createElement('div');
   overlay.className = 'apply-flight-overlay';
+
+  const ripple = document.createElement('span');
+  ripple.className = 'apply-launch-ripple';
+  ripple.style.left = `${sx.toFixed(1)}px`;
+  ripple.style.top = `${sy.toFixed(1)}px`;
+
   const svgNS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('class', 'apply-flight-trails');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
+  // BGI matching cream-white & warm gold shimmer ribbon trails
   const trailSpecs = [
-    { fill: 'rgba(255, 255, 255, 0.92)', maxLen: 22, width: 2.5, baseOff: -1.5, braid: 0.0 },
-    { fill: 'rgba(219, 234, 254, 0.78)', maxLen: 18, width: 1.9, baseOff: -6.5, braid: 5.5 },
-    { fill: 'rgba(191, 219, 254, 0.62)', maxLen: 15, width: 1.7, baseOff: 6.5, braid: -3.2 }
+    { fill: 'rgba(255, 255, 255, 0.94)', maxLen: 22, width: 2.6, baseOff: -1.5, braid: 0.0 },
+    { fill: 'rgba(253, 230, 138, 0.84)', maxLen: 18, width: 2.0, baseOff: -6.5, braid: 5.5 },
+    { fill: 'rgba(254, 243, 199, 0.66)', maxLen: 15, width: 1.7, baseOff: 6.5, braid: -3.2 }
   ];
   const trailPaths = trailSpecs.map((spec) => {
     const pathEl = document.createElementNS(svgNS, 'path');
@@ -1011,21 +1018,21 @@ function playMobileApplyFlight(triggerEl, onComplete) {
   planeEl.alt = '';
   planeEl.className = 'apply-flight-plane';
 
+  overlay.appendChild(ripple);
   overlay.appendChild(svg);
   overlay.appendChild(planeEl);
   document.body.appendChild(overlay);
   requestAnimationFrame(() => overlay.classList.add('is-active'));
 
-  // Control points inspired by Pinterest 4B6OrLPUW: launch -> steep center climb -> counterclockwise upper-left arch -> dive -> high-speed right exit
+  // Smooth continuous flight path from top-right Apply icon -> upper-left arch -> counterclockwise dive -> center focal crest -> right exit
   const pts = [
     [sx, sy],
-    [W * 0.56, H * 0.57],
-    [W * 0.50, H * 0.42],
-    [W * 0.37, H * 0.22],
-    [W * 0.18, H * 0.33],
-    [W * 0.21, H * 0.56],
-    [W * 0.40, H * 0.71],
-    [W * 1.18, H * 0.54]
+    [W * 0.60, H * 0.22],
+    [W * 0.34, H * 0.19],
+    [W * 0.16, H * 0.35],
+    [W * 0.24, H * 0.57],
+    [W * 0.52, H * 0.56],
+    [W * 1.16, H * 0.34]
   ];
 
   function catmullRom(p0, p1, p2, p3, t) {
@@ -1049,12 +1056,17 @@ function playMobileApplyFlight(triggerEl, onComplete) {
     return catmullRom(p0, p1, p2, p3, lt);
   }
 
-  // Piecewise time-warp matching Pinterest easing: brisk entry -> buoyant hang-time in upper-left dive -> strong acceleration on exit
+  // Smooth non-linear timing: snappy launch -> buoyant hang-time in left turn -> brisk accelerating sweep out
   function warpTime(t) {
-    if (t < 0.42) return (t / 0.42) * 0.44;
-    if (t < 0.74) return 0.44 + ((t - 0.42) / 0.32) * 0.28;
-    const k = (t - 0.74) / 0.26;
-    return 0.72 + (k * k * 0.65 + k * 0.35) * 0.28;
+    if (t < 0.36) return (t / 0.36) * 0.42;
+    if (t < 0.68) return 0.42 + ((t - 0.36) / 0.32) * 0.28;
+    const k = (t - 0.68) / 0.32;
+    return 0.70 + (k * k * 0.62 + k * 0.38) * 0.30;
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
   }
 
   function buildRibbonD(points, maxLen, halfW, baseOff, braid, uNow) {
@@ -1076,28 +1088,36 @@ function playMobileApplyFlight(triggerEl, onComplete) {
     return `M${leftPts.join('L')}L${rightPts.join('L')}Z`;
   }
 
-  const duration = 1360;
+  const duration = 1120;
   const startTime = performance.now();
   const trailHistory = [];
+  let modalOpened = false;
   let finished = false;
 
-  function cleanupAndOpen() {
+  function triggerHandoffModal() {
+    if (modalOpened) return;
+    modalOpened = true;
+    overlay.classList.add('is-handoff');
+    if (typeof onComplete === 'function') onComplete();
+  }
+
+  function cleanup() {
     if (finished) return;
     finished = true;
+    triggerHandoffModal();
     overlay.classList.remove('is-active');
     if (triggerEl) triggerEl.classList.remove('is-launching');
     setTimeout(() => {
       overlay.remove();
       isApplyFlightPlaying = false;
     }, 180);
-    if (typeof onComplete === 'function') onComplete();
   }
 
   function frame(now) {
     const rawT = Math.min(1, (now - startTime) / duration);
     const u = warpTime(rawT);
     const [px, py] = samplePath(u);
-    const [px2, py2] = samplePath(Math.min(1, u + 0.014));
+    const [px2, py2] = samplePath(Math.min(1, u + 0.015));
     const dx = px2 - px;
     const dy = py2 - py;
     const len = Math.hypot(dx, dy) || 1;
@@ -1107,30 +1127,35 @@ function playMobileApplyFlight(triggerEl, onComplete) {
     const ny = ux;
 
     const deg = (Math.atan2(dy, dx) * 180) / Math.PI + 168.35;
-    const bankWindow = u > 0.36 && u < 0.78 ? Math.sin(((u - 0.36) / 0.42) * Math.PI) : 0;
-    const rotX = bankWindow * 46;
-    const rotY = bankWindow * 22;
-    const scale = u < 0.18 ? 0.48 + (u / 0.18) * 0.68 : 1.16 - Math.max(0, u - 0.78) * 0.65;
+    // Continuous 0 -> 180 deg 3D roll through the counterclockwise bank keeps plane right-side-up on exit
+    const rotX = smoothstep(0.36, 0.72, u) * 180;
+    const rotY = Math.sin(smoothstep(0.32, 0.76, u) * Math.PI) * 24;
+    const scale = u < 0.16 ? 0.44 + (u / 0.16) * 0.72 : 1.16 - Math.max(0, u - 0.76) * 0.55;
 
     planeEl.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) perspective(620px) rotateZ(${deg.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-    planeEl.style.opacity = rawT > 0.9 ? String(Math.max(0, (1 - rawT) / 0.1)) : '1';
+    planeEl.style.opacity = rawT > 0.88 ? String(Math.max(0, (1 - rawT) / 0.12)) : '1';
 
     const tailX = px - ux * 22 * scale;
     const tailY = py - uy * 22 * scale;
     trailHistory.push({ x: tailX, y: tailY, nx, ny });
     if (trailHistory.length > 26) trailHistory.shift();
 
-    const stretchBoost = u > 0.74 ? 1.25 : u > 0.44 && u < 0.7 ? 0.78 : 1.0;
+    const stretchBoost = u > 0.72 ? 1.25 : u > 0.42 && u < 0.7 ? 0.82 : 1.0;
     for (let i = 0; i < trailSpecs.length; i++) {
       const spec = trailSpecs[i];
       const maxLen = Math.max(6, Math.round(spec.maxLen * stretchBoost));
       trailPaths[i].setAttribute('d', buildRibbonD(trailHistory, maxLen, spec.width, spec.baseOff, spec.braid, u));
     }
 
+    // Open admission modal cleanly right as plane sweeps through screen center toward right exit
+    if (rawT >= 0.70 && !modalOpened) {
+      triggerHandoffModal();
+    }
+
     if (rawT < 1) {
       requestAnimationFrame(frame);
     } else {
-      cleanupAndOpen();
+      cleanup();
     }
   }
 
@@ -1150,7 +1175,7 @@ function initModals() {
         window.innerWidth <= 768 &&
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {
-        playMobileApplyFlight(trigger, () => openModal('admissionModal'));
+        playMobileApplyFlight(trigger, () => openModal('admissionModal', { fromFlight: true }));
         return;
       }
       const courseTitle = trigger.getAttribute('data-course-title');
@@ -1196,12 +1221,18 @@ window.openModal = function(modalId, options) {
     ensureFeeScheduleContent();
   }
   const modal = document.getElementById(modalId);
-  if (modal) modal.classList.add('open');
+  if (modal) {
+    modal.classList.toggle('flight-handoff', Boolean(options && options.fromFlight));
+    if (options && options.fromFlight) {
+      void modal.offsetWidth;
+    }
+    modal.classList.add('open');
+  }
 };
 
 window.closeModal = function(modalId) {
   const modal = document.getElementById(modalId);
-  if (modal) modal.classList.remove('open');
+  if (modal) modal.classList.remove('open', 'flight-handoff');
 };
 
 /* ==========================================================================
