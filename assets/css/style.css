@@ -5659,7 +5659,7 @@ html, body {
     letter-spacing: 0.036em;
   }
 
-  /* Header action buttons on mobile: compact matching gold icon-only Apply button + hamburger */
+  /* Header action buttons on mobile: compact matching navy/gold icon-only paper-plane button + hamburger */
   .header-actions {
     gap: 0.35rem !important;
     margin-left: auto !important;
@@ -5670,16 +5670,22 @@ html, body {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: linear-gradient(135deg, #e5b73b, #d4af37) !important;
-    color: #071a36 !important;
-    border: 1px solid rgba(255, 243, 199, 0.45) !important;
+    background: linear-gradient(145deg, #0f3b76, #071a36) !important;
+    color: #ffffff !important;
+    border: 1.5px solid #e5b73b !important;
     border-radius: 50% !important;
-    width: 32px !important;
-    height: 32px !important;
-    min-height: 32px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
     padding: 0 !important;
     gap: 0 !important;
-    box-shadow: 0 2px 8px rgba(7, 26, 54, 0.3) !important;
+    box-shadow: 0 2px 10px rgba(229, 183, 59, 0.28) !important;
+    transition: transform 0.2s ease, opacity 0.2s ease !important;
+  }
+
+  .header-actions .btn-primary-apply.is-launching {
+    transform: scale(0.85) !important;
+    opacity: 0.45 !important;
   }
 
   .header-apply-desktop,
@@ -5689,8 +5695,11 @@ html, body {
 
   .header-apply-icon {
     display: block !important;
-    width: 14px !important;
-    height: 14px !important;
+    width: 22px !important;
+    height: auto !important;
+    transform: scaleX(-1) rotate(-14deg);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
   }
 
   .btn-search-trigger {
@@ -6260,14 +6269,14 @@ html, body {
     height: 32px !important;
   }
   .header-actions .btn-primary-apply {
-    width: 30px !important;
-    height: 30px !important;
-    min-height: 30px !important;
+    width: 31px !important;
+    height: 31px !important;
+    min-height: 31px !important;
     padding: 0 !important;
   }
   .header-apply-icon {
-    width: 13px !important;
-    height: 13px !important;
+    width: 19px !important;
+    height: auto !important;
   }
   .hero-title {
     font-size: 1.6rem !important;
@@ -6338,6 +6347,44 @@ html.lenis, html.lenis body {
     background: linear-gradient(to right, rgba(229, 183, 59, 0.45) 0%, #f3c64c 70%, #ffffff 100%);
     box-shadow: 0 0 8px rgba(229, 183, 59, 0.55);
   }
+}
+
+/* Mobile Apply Paper-Plane Loop Flight Overlay */
+.apply-flight-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  pointer-events: none;
+  background: rgba(15, 43, 98, 0.24);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  overflow: hidden;
+}
+
+.apply-flight-overlay.is-active {
+  opacity: 1;
+}
+
+.apply-flight-trails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.apply-flight-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 76px;
+  height: auto;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 10px 18px rgba(7, 26, 54, 0.36));
+  user-select: none;
 }
 
 /* Scroll-Driven Entrance & Stagger System */

@@ -974,6 +974,169 @@ function openLightbox(imgSrc, title) {
 /* ==========================================================================
    6. MODALS MANAGEMENT
    ========================================================================== */
+let isApplyFlightPlaying = false;
+
+function playMobileApplyFlight(triggerEl, onComplete) {
+  if (isApplyFlightPlaying) return;
+  isApplyFlightPlaying = true;
+  if (triggerEl) triggerEl.classList.add('is-launching');
+
+  const W = window.innerWidth || 390;
+  const H = window.innerHeight || 844;
+  const rect = triggerEl ? triggerEl.getBoundingClientRect() : { left: W - 64, top: 18, width: 34, height: 34 };
+  const sx = rect.left + rect.width / 2;
+  const sy = rect.top + rect.height / 2;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'apply-flight-overlay';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('class', 'apply-flight-trails');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  const trailSpecs = [
+    { fill: 'rgba(255, 255, 255, 0.92)', maxLen: 22, width: 2.5, baseOff: -1.5, braid: 0.0 },
+    { fill: 'rgba(219, 234, 254, 0.78)', maxLen: 18, width: 1.9, baseOff: -6.5, braid: 5.5 },
+    { fill: 'rgba(191, 219, 254, 0.62)', maxLen: 15, width: 1.7, baseOff: 6.5, braid: -3.2 }
+  ];
+  const trailPaths = trailSpecs.map((spec) => {
+    const pathEl = document.createElementNS(svgNS, 'path');
+    pathEl.setAttribute('fill', spec.fill);
+    svg.appendChild(pathEl);
+    return pathEl;
+  });
+
+  const planeEl = document.createElement('img');
+  planeEl.src = 'assets/images/apply-paper-plane.webp?v=20261218f';
+  planeEl.alt = '';
+  planeEl.className = 'apply-flight-plane';
+
+  overlay.appendChild(svg);
+  overlay.appendChild(planeEl);
+  document.body.appendChild(overlay);
+  requestAnimationFrame(() => overlay.classList.add('is-active'));
+
+  // Control points inspired by Pinterest 4B6OrLPUW: launch -> steep center climb -> counterclockwise upper-left arch -> dive -> high-speed right exit
+  const pts = [
+    [sx, sy],
+    [W * 0.56, H * 0.57],
+    [W * 0.50, H * 0.42],
+    [W * 0.37, H * 0.22],
+    [W * 0.18, H * 0.33],
+    [W * 0.21, H * 0.56],
+    [W * 0.40, H * 0.71],
+    [W * 1.18, H * 0.54]
+  ];
+
+  function catmullRom(p0, p1, p2, p3, t) {
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return [
+      0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+      0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+    ];
+  }
+
+  function samplePath(u) {
+    const segs = pts.length - 1;
+    const scaled = Math.max(0, Math.min(segs - 0.0001, u * segs));
+    const idx = Math.floor(scaled);
+    const lt = scaled - idx;
+    const p0 = pts[Math.max(0, idx - 1)];
+    const p1 = pts[idx];
+    const p2 = pts[Math.min(segs, idx + 1)];
+    const p3 = pts[Math.min(segs, idx + 2)];
+    return catmullRom(p0, p1, p2, p3, lt);
+  }
+
+  // Piecewise time-warp matching Pinterest easing: brisk entry -> buoyant hang-time in upper-left dive -> strong acceleration on exit
+  function warpTime(t) {
+    if (t < 0.42) return (t / 0.42) * 0.44;
+    if (t < 0.74) return 0.44 + ((t - 0.42) / 0.32) * 0.28;
+    const k = (t - 0.74) / 0.26;
+    return 0.72 + (k * k * 0.65 + k * 0.35) * 0.28;
+  }
+
+  function buildRibbonD(points, maxLen, halfW, baseOff, braid, uNow) {
+    const slice = points.slice(-maxLen);
+    if (slice.length < 3) return '';
+    const leftPts = [];
+    const rightPts = [];
+    const n = slice.length;
+    for (let i = 0; i < n; i++) {
+      const p = slice[i];
+      const frac = i / (n - 1);
+      const taper = Math.pow(frac, 1.35) * halfW;
+      const lat = baseOff * (0.45 + 0.55 * frac) + braid * Math.sin(frac * 4.2 - uNow * 11.0);
+      const cx = p.x + p.nx * lat;
+      const cy = p.y + p.ny * lat;
+      leftPts.push(`${(cx + p.nx * taper).toFixed(1)},${(cy + p.ny * taper).toFixed(1)}`);
+      rightPts.unshift(`${(cx - p.nx * taper).toFixed(1)},${(cy - p.ny * taper).toFixed(1)}`);
+    }
+    return `M${leftPts.join('L')}L${rightPts.join('L')}Z`;
+  }
+
+  const duration = 1360;
+  const startTime = performance.now();
+  const trailHistory = [];
+  let finished = false;
+
+  function cleanupAndOpen() {
+    if (finished) return;
+    finished = true;
+    overlay.classList.remove('is-active');
+    if (triggerEl) triggerEl.classList.remove('is-launching');
+    setTimeout(() => {
+      overlay.remove();
+      isApplyFlightPlaying = false;
+    }, 180);
+    if (typeof onComplete === 'function') onComplete();
+  }
+
+  function frame(now) {
+    const rawT = Math.min(1, (now - startTime) / duration);
+    const u = warpTime(rawT);
+    const [px, py] = samplePath(u);
+    const [px2, py2] = samplePath(Math.min(1, u + 0.014));
+    const dx = px2 - px;
+    const dy = py2 - py;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const nx = -uy;
+    const ny = ux;
+
+    const deg = (Math.atan2(dy, dx) * 180) / Math.PI + 168.35;
+    const bankWindow = u > 0.36 && u < 0.78 ? Math.sin(((u - 0.36) / 0.42) * Math.PI) : 0;
+    const rotX = bankWindow * 46;
+    const rotY = bankWindow * 22;
+    const scale = u < 0.18 ? 0.48 + (u / 0.18) * 0.68 : 1.16 - Math.max(0, u - 0.78) * 0.65;
+
+    planeEl.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) perspective(620px) rotateZ(${deg.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+    planeEl.style.opacity = rawT > 0.9 ? String(Math.max(0, (1 - rawT) / 0.1)) : '1';
+
+    const tailX = px - ux * 22 * scale;
+    const tailY = py - uy * 22 * scale;
+    trailHistory.push({ x: tailX, y: tailY, nx, ny });
+    if (trailHistory.length > 26) trailHistory.shift();
+
+    const stretchBoost = u > 0.74 ? 1.25 : u > 0.44 && u < 0.7 ? 0.78 : 1.0;
+    for (let i = 0; i < trailSpecs.length; i++) {
+      const spec = trailSpecs[i];
+      const maxLen = Math.max(6, Math.round(spec.maxLen * stretchBoost));
+      trailPaths[i].setAttribute('d', buildRibbonD(trailHistory, maxLen, spec.width, spec.baseOff, spec.braid, u));
+    }
+
+    if (rawT < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      cleanupAndOpen();
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
 function initModals() {
   // Delegated trigger for all static & dynamic [data-open-modal] buttons
   document.addEventListener('click', (e) => {
@@ -981,6 +1144,15 @@ function initModals() {
     if (trigger) {
       e.preventDefault();
       const modalId = trigger.getAttribute('data-open-modal');
+      if (
+        modalId === 'admissionModal' &&
+        trigger.closest('.header-actions') &&
+        window.innerWidth <= 768 &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        playMobileApplyFlight(trigger, () => openModal('admissionModal'));
+        return;
+      }
       const courseTitle = trigger.getAttribute('data-course-title');
       if (modalId === 'admissionModal' && courseTitle) {
         const deptTitle = trigger.getAttribute('data-course-dept') || '';
