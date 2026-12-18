@@ -2,7 +2,7 @@
  * Banaswadi Group of Institutions (BGI) - Form Submission, Lead Delivery & Attribution Handler
  */
 
-const BGI_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzguH6SgbXM9hJrhF_ug6hedrJY4jo_0d-7P-Kl3wdktEACwO24mKQNMIxOOMZ1pJLE/exec';
+const BGI_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwVHKF726pRRmOb_6ZWTDuYEsZMxx8AYt0tfZrYXBcYj0ghksOPIHuRyEVmsGACZCeo/exec';
 const BGI_LEAD_ENDPOINT = 'https://formsubmit.co/ajax/info@banaswadigroupofinstitutions.com';
 const BGI_WHATSAPP_NUMBER = '919366194139';
 
